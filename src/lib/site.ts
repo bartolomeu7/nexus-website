@@ -4,10 +4,10 @@ import faqData from "./faq.json";
 const env = import.meta.env;
 
 const trim = (u: string) => u.replace(/\/+$/, "");
-/** Onde o app, o instalador e a API do Sistema Nexus estao hospedados (padrao atual: DuckDNS). */
-const appUrl = trim(env.VITE_APP_URL || "https://nexusqg.duckdns.org");
-/** URL publica deste site (canonical, sitemap, og:image). Se o site ficar em outro dominio que o app, defina VITE_SITE_URL. */
-export const siteUrl = trim(env.VITE_SITE_URL || appUrl);
+/** Onde o app, o instalador e a API do Sistema Nexus estao hospedados (servidor em casa: app.nexusqg.tech). */
+const appUrl = trim(env.VITE_APP_URL || "https://app.nexusqg.tech");
+/** URL publica deste site (canonical, sitemap, og:image). O site (Vercel) fica no dominio raiz; o app/servidor em app.nexusqg.tech. */
+export const siteUrl = trim(env.VITE_SITE_URL || "https://nexusqg.tech");
 
 export const site = {
   name: "Nexus QG",

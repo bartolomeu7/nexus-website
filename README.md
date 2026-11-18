@@ -27,17 +27,17 @@ npm run preview
 ```
 
 Variáveis (todas opcionais, veja `.env.example`; copie para `.env.local`): `VITE_SITE_URL`, `VITE_APP_URL`, `VITE_DOWNLOAD_URL`, `VITE_WEB_APP_URL`, `VITE_STATUS_URL`, `VITE_APP_VERSION`, `VITE_DOWNLOAD_SIZE_MB`, `VITE_CONTACT_EMAIL`, `VITE_LEGAL_NAME`, `VITE_REPO_URL`.
-Os padrões apontam para `https://nexusqg.duckdns.org` (instalador em `/downloads/Nexus-QG-Setup-<versão>.exe`, publicado por `publish-desktop.ps1`).
+Os padrões: site em `https://nexusqg.tech` e servidor (app, instalador, API de status) em `https://app.nexusqg.tech` (instalador em `/downloads/Nexus-QG-Setup-<versão>.exe`, publicado por `publish-desktop.ps1`). O domínio raiz fica com o site (Vercel); o servidor em casa usa o subdomínio `app`.
 
 ## Configurar o domínio real (SEO)
 
 O domínio é lido **no build**. Para trocar:
 
-1. Defina `VITE_SITE_URL=https://www.seudominio.com.br` (URL pública deste site, sem barra final) no painel do Vercel (*Settings → Environment Variables*) ou em `.env.production`.
-2. Se o app/instalador/API ficam em **outro** domínio, defina também `VITE_APP_URL=https://app.seudominio.com.br` (usado em download, "Abrir no navegador", `/status` e `downloadUrl` do JSON-LD). Se for o mesmo domínio, basta `VITE_SITE_URL`.
+1. Os padrões já são `VITE_SITE_URL=https://nexusqg.tech` e `VITE_APP_URL=https://app.nexusqg.tech`. Para outro domínio, defina `VITE_SITE_URL` (URL pública deste site, sem barra final) no painel do Vercel (*Settings → Environment Variables*) ou em `.env.production`.
+2. `VITE_APP_URL` é onde ficam app, instalador e API (download, "Abrir no navegador", `/status` e `downloadUrl` do JSON-LD).
 3. Rode `npm run build` (ou faça novo deploy). Isso atualiza automaticamente `canonical`, `og:url`, `og:image`, JSON-LD, `sitemap.xml` e `robots.txt`.
 4. Confira: `grep canonical dist/download/index.html`, `dist/sitemap.xml`, `dist/robots.txt`.
-5. Aponte o DNS/domínio no Vercel. (Cadastro no Google Search Console é um passo manual à parte e não está feito.)
+5. DNS no Hostinger e domínio no Vercel: veja `../DOMINIO.md` (apex e `www` para o Vercel, `app` para o servidor em casa, `admin` para o painel). Cadastro no Google Search Console é um passo manual à parte e não está feito.
 
 ## SEO e pré-renderização (SSG)
 
