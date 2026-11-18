@@ -60,7 +60,7 @@ function Navbar() {
 
 function Footer() {
   return (
-    <footer className="mt-24 border-t border-border bg-card/40">
+    <footer className="mt-24 border-t border-border bg-black/40">
       <div className="container py-12 grid gap-10 md:grid-cols-4">
         <div className="md:col-span-2 space-y-4">
           <Logo className="h-9 w-auto" />

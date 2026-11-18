@@ -1,0 +1,42 @@
+[
+  {
+    "q": "O Nexus QG é gratuito?",
+    "a": "Sim. O app, a voz, o chat e todos os recursos de personalização de servidor são gratuitos. Servidores podem ter planos com limites de qualidade (por exemplo, o plano gratuito limita a qualidade do compartilhamento de tela)."
+  },
+  {
+    "q": "Preciso de bots para ter tickets, níveis, loja e moderação?",
+    "a": "Não. Tudo isso é nativo: vem pronto no servidor e é configurado pela própria tela de configurações, sem convidar bots externos nem pagar por recursos premium."
+  },
+  {
+    "q": "Em quais sistemas funciona?",
+    "a": "O app desktop está disponível para Windows 10 e 11 (64 bits). Você também pode usar pelo navegador. Versões para outros sistemas ainda não têm data."
+  },
+  {
+    "q": "A economia usa dinheiro de verdade?",
+    "a": "Não. A moeda do servidor é virtual: você ganha participando (mensagens, voz, recompensa diária) e gasta na loja do próprio servidor. Não há compra nem venda por dinheiro real."
+  },
+  {
+    "q": "Vocês leem minhas conversas ou gravam minhas chamadas?",
+    "a": "As chamadas não são gravadas. As mensagens ficam visíveis só para quem participa do servidor ou da conversa. Detalhes na Política de privacidade."
+  },
+  {
+    "q": "O que é a opção de atividades de jogo?",
+    "a": "Um recurso opcional, desligado por padrão. Se você ligar, o app reconhece o jogo em execução e mostra no seu perfil, para quem você escolher (só você, amigos ou público). Só enviamos o nome do jogo."
+  },
+  {
+    "q": "Como me diferencio de alguém com o mesmo nome?",
+    "a": "Cada nome tem um número depois do # (ex.: Nome#1234). Nas configurações de Aparência você pode esconder esse número nos perfis."
+  },
+  {
+    "q": "Posso hospedar meu próprio Nexus QG?",
+    "a": "O Nexus QG é baseado no Stoat e distribuído sob a licença AGPL-3.0, então o código-fonte é aberto. Veja os Termos de uso para o link do repositório."
+  },
+  {
+    "q": "O instalador pede permissão de administrador?",
+    "a": "Não. A instalação é por usuário e o app se atualiza sozinho quando sai uma versão nova."
+  },
+  {
+    "q": "Encontrei um problema ou quero denunciar alguém. E agora?",
+    "a": "Dentro do app, use Denunciar no menu da mensagem, pessoa ou servidor. Para outros assuntos, fale com a gente pelo e-mail de contato."
+  }
+]

@@ -3,36 +3,36 @@
 @tailwind utilities;
 
 /* Nexus QG - identidade oficial. Escuro por padrao (e unico tema).
-   #0F1115 fundo | #1A1D23 superficie | #F0F2F5 texto | #A0A6B0 muted | #6D5EF7 roxo | #00D4AA teal */
+   #0B0D10 fundo (mais escuro que o #0F1115 oficial) | #12151A superficie | #F0F2F5 texto | #A0A6B0 muted | #6D5EF7 roxo | #00D4AA teal */
 @layer base {
   :root,
   .dark {
-    --background: 222 18% 7%;
+    --background: 216 22% 5.5%;
     --foreground: 216 22% 95%;
 
-    --card: 218 15% 12%;
+    --card: 216 20% 8.5%;
     --card-foreground: 216 22% 95%;
 
-    --popover: 218 15% 12%;
+    --popover: 216 20% 8.5%;
     --popover-foreground: 216 22% 95%;
 
     --primary: 247 91% 67%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 218 14% 17%;
+    --secondary: 216 16% 12.5%;
     --secondary-foreground: 216 22% 95%;
 
-    --muted: 218 14% 17%;
+    --muted: 216 16% 12.5%;
     --muted-foreground: 218 10% 66%;
 
     --accent: 168 100% 42%;
-    --accent-foreground: 222 18% 7%;
+    --accent-foreground: 216 22% 5.5%;
 
     --destructive: 0 72% 55%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 220 13% 21%;
-    --input: 220 13% 21%;
+    --border: 216 14% 16%;
+    --input: 216 14% 16%;
     --ring: 247 91% 67%;
 
     --radius: 0.75rem;
@@ -64,8 +64,8 @@
     color: transparent;
   }
   .bg-hero {
-    background: radial-gradient(60rem 30rem at 15% -10%, rgb(109 94 247 / 0.28), transparent 60%),
-      radial-gradient(50rem 28rem at 95% 10%, rgb(0 212 170 / 0.16), transparent 60%);
+    background: radial-gradient(60rem 30rem at 15% -10%, rgb(109 94 247 / 0.22), transparent 60%),
+      radial-gradient(50rem 28rem at 95% 10%, rgb(0 212 170 / 0.11), transparent 60%);
   }
   .glow {
     box-shadow: 0 0 0 1px rgb(109 94 247 / 0.35), 0 20px 60px -20px rgb(109 94 247 / 0.5);

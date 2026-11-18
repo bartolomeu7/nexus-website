@@ -1,10 +1,7 @@
-import { useEffect, type ReactNode } from "react";
+import type { ReactNode } from "react";
 
 /** Moldura padrão das páginas internas: título, subtítulo e conteúdo centralizado. */
 export function Page({ title, lead, children, wide = false }: { title: string; lead?: string; children: ReactNode; wide?: boolean }) {
-  useEffect(() => {
-    document.title = `${title} • Nexus QG`;
-  }, [title]);
   return (
     <div className="bg-hero">
       <div className={`container py-14 md:py-20 ${wide ? "" : "max-w-3xl"}`}>

@@ -4,7 +4,7 @@ import { features, groups, type FeatureGroup } from "@/lib/site";
 
 export default function Features() {
   return (
-    <Page wide title="Funcionalidades" lead="Tudo isto já vem no servidor, sem bots e sem plano premium.">
+    <Page wide title="Funcionalidades" lead="Voz e screen share, chat para gamers, tickets, níveis e moderação: tudo já vem no servidor, sem bots e sem plano premium.">
       <div className="space-y-14">
         {(Object.keys(groups) as FeatureGroup[]).map((g) => (
           <section key={g} aria-labelledby={`g-${g}`}>

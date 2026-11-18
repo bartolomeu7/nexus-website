@@ -20,7 +20,7 @@ const steps = [
 
 export default function Download() {
   return (
-    <Page title="Baixar o Nexus QG" lead="Gratuito, em português e se atualiza sozinho.">
+    <Page title="Baixar o Nexus QG" lead="Baixe grátis o chat e servidor de voz para jogos: em português, para Windows 10 e 11, com atualização automática.">
       <div className="rounded-2xl border border-primary/40 bg-hero p-8 text-center flex flex-col items-center gap-4">
         <a href={site.downloadUrl} className={`${buttonVariants({ size: "lg" })} glow text-base`} download>
           <DownloadIcon className="mr-2 h-5 w-5" aria-hidden="true" /> Baixar para Windows

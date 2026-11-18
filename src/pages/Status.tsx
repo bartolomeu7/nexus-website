@@ -48,7 +48,7 @@ export default function Status() {
   const Icon = v?.icon ?? HelpCircle;
 
   return (
-    <Page title="Status do serviço" lead="Estado atual do chat, da voz e do Sistema Nexus.">
+    <Page title="Status do serviço" lead="Estado atual do chat, do servidor de voz e do Sistema Nexus.">
       <div aria-live="polite">
         {error && !data ? (
           <div className="rounded-xl border border-destructive/50 p-6 flex gap-4">

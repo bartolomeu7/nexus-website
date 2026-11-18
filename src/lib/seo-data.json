@@ -1,0 +1,59 @@
+{
+  "siteName": "Nexus QG",
+  "defaultKeywords": "Nexus QG, alternativa ao Discord, chat para gamers, voz e screen share, comunidade gamer brasileira, servidor de voz para jogos",
+  "routes": {
+    "/": {
+      "title": "Nexus QG – Alternativa ao Discord para gamers brasileiros",
+      "description": "Alternativa ao Discord para gamers BR: chat, voz e screen share de baixa latência, com tickets, níveis e moderação nativos. Grátis para Windows.",
+      "keywords": "Nexus QG, alternativa ao Discord, chat para gamers, voz e screen share, comunidade gamer brasileira, servidor de voz para jogos",
+      "changefreq": "weekly",
+      "priority": "1.0"
+    },
+    "/download": {
+      "title": "Baixar Nexus QG grátis para Windows 10 e 11",
+      "description": "Baixe o Nexus QG, chat e servidor de voz para jogos, grátis para Windows 10 e 11. Instalação sem administrador, em português e com atualização automática.",
+      "keywords": "baixar Nexus QG, download chat para gamers, alternativa ao Discord Windows, servidor de voz para jogos",
+      "changefreq": "weekly",
+      "priority": "0.9"
+    },
+    "/features": {
+      "title": "Funcionalidades: voz, screen share, tickets e mais – Nexus QG",
+      "description": "Recursos do Nexus QG: voz de baixa latência, compartilhamento de tela, LFG, calendário de eventos, tickets, AutoMod, níveis e loja virtual, sem bots pagos.",
+      "keywords": "voz e screen share, chat para gamers, LFG, tickets, AutoMod, níveis e ranking, comunidade gamer brasileira",
+      "changefreq": "monthly",
+      "priority": "0.8"
+    },
+    "/faq": {
+      "title": "Perguntas frequentes – Nexus QG, alternativa ao Discord",
+      "description": "Dúvidas sobre o Nexus QG: é grátis? Precisa de bots? Funciona em quais sistemas? Privacidade, economia virtual, atividades de jogo e como hospedar.",
+      "keywords": "Nexus QG FAQ, alternativa ao Discord grátis, chat para gamers, dúvidas",
+      "changefreq": "monthly",
+      "priority": "0.7"
+    },
+    "/status": {
+      "title": "Status do serviço – chat e voz do Nexus QG",
+      "description": "Veja em tempo real se o chat, a voz e a API do Nexus QG estão operando normalmente.",
+      "keywords": "status Nexus QG, servidor de voz online",
+      "changefreq": "always",
+      "priority": "0.4"
+    },
+    "/terms": {
+      "title": "Termos de uso – Nexus QG",
+      "description": "Termos de uso do Nexus QG, plataforma de chat e voz para a comunidade gamer brasileira: regras, responsabilidades e licença AGPL-3.0.",
+      "keywords": "termos de uso Nexus QG",
+      "changefreq": "yearly",
+      "priority": "0.3"
+    },
+    "/privacy": {
+      "title": "Política de privacidade – Nexus QG",
+      "description": "Saiba quais dados o Nexus QG coleta e como são tratados: chamadas não gravadas, atividades de jogo opcionais e controle da sua privacidade.",
+      "keywords": "política de privacidade Nexus QG",
+      "changefreq": "yearly",
+      "priority": "0.3"
+    }
+  },
+  "notFound": {
+    "title": "Página não encontrada – Nexus QG",
+    "description": "A página que você procura não existe. Volte ao início do Nexus QG."
+  }
+}

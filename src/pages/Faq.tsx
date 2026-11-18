@@ -4,7 +4,7 @@ import { faq, site } from "@/lib/site";
 
 export default function Faq() {
   return (
-    <Page title="Perguntas frequentes" lead="As dúvidas mais comuns sobre o Nexus QG.">
+    <Page title="Perguntas frequentes" lead="As dúvidas mais comuns sobre o Nexus QG, a alternativa ao Discord para a comunidade gamer brasileira.">
       <Accordion type="single" collapsible className="w-full">
         {faq.map((f, i) => (
           <AccordionItem key={f.q} value={`q${i}`}>

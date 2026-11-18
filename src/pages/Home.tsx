@@ -26,10 +26,10 @@ export default function Home() {
         <div className="container relative py-20 md:py-28 text-center flex flex-col items-center gap-8">
           <Logo className="logo-glow h-14 md:h-20 w-auto" />
           <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight max-w-3xl">
-            A sua comunidade gamer, <span className="text-gradient">com tudo nativo</span>.
+            Nexus QG, a alternativa ao Discord para <span className="text-gradient">gamers brasileiros</span>
           </h1>
           <p className="max-w-2xl text-lg text-muted-foreground">
-            Chat e voz de baixa latência para jogar junto. Tickets, níveis, loja e moderação já incluídos, sem precisar de bots.
+            Chat para gamers com voz e screen share de baixa latência para jogar junto. Tickets, níveis, loja e moderação já vêm incluídos, sem precisar de bots.
           </p>
           <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.26em] text-muted-foreground">
             Chat <span className="text-accent mx-1">•</span> Voz <span className="text-accent mx-1">•</span> Comunidade <span className="text-accent mx-1">•</span> <span className="text-accent">Gamers BR</span>
@@ -60,6 +60,22 @@ export default function Home() {
           <Link to="/features" className={buttonVariants({ variant: "ghost" })}>
             Ver todas as funcionalidades <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
           </Link>
+        </div>
+      </section>
+
+      <section className="container py-16" aria-labelledby="h-about">
+        <div className="max-w-3xl mx-auto space-y-4 text-muted-foreground leading-relaxed">
+          <h2 id="h-about" className="text-3xl font-bold text-foreground text-center mb-6">O que é o Nexus QG?</h2>
+          <p>
+            O <strong className="text-foreground">Nexus QG</strong> é uma plataforma de <strong className="text-foreground">chat para gamers</strong> criada para a{" "}
+            <strong className="text-foreground">comunidade gamer brasileira</strong>. Se você procura uma <strong className="text-foreground">alternativa ao Discord</strong> em português,
+            com <strong className="text-foreground">voz e screen share</strong> de baixa latência, o Nexus QG reúne tudo em um só app: servidores, canais de texto, conversas diretas e um{" "}
+            <strong className="text-foreground">servidor de voz para jogos</strong> com push-to-talk e overlay.
+          </p>
+          <p>
+            Diferente de montar uma comunidade com vários bots, aqui tickets de atendimento, níveis e ranking, economia virtual, AutoMod, logs, calendário de eventos e procura de grupo (LFG) já vêm nativos no servidor.
+            É grátis para Windows 10 e 11, tem versão no navegador e respeita a sua privacidade: chamadas não são gravadas e as atividades de jogo ficam desligadas até você ativar.
+          </p>
         </div>
       </section>
 

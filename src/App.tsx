@@ -1,4 +1,5 @@
 import { Route, Routes } from "react-router-dom";
+import { RouteSeo } from "@/components/RouteSeo";
 import { Layout } from "@/components/Layout";
 import Home from "@/pages/Home";
 import Download from "@/pages/Download";
@@ -11,6 +12,8 @@ import "./App.css";
 
 export default function App() {
   return (
+    <>
+    <RouteSeo />
     <Routes>
       <Route element={<Layout />}>
         <Route index element={<Home />} />
@@ -23,5 +26,6 @@ export default function App() {
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>
+    </>
   );
 }
