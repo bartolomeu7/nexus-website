@@ -84,7 +84,10 @@ export default function Home() {
         <div className="grid gap-6 md:grid-cols-3">
           {shots.map((s) => (
             <figure key={s.src} className="rounded-xl border border-border bg-card overflow-hidden">
-              <img src={s.src} alt={s.alt} loading="lazy" className="w-full aspect-[16/10] object-cover object-top" />
+              <picture>
+                <source srcSet={s.src.replace(/\.png$/, ".webp")} type="image/webp" />
+                <img src={s.src} alt={s.alt} width={1184} height={761} loading="lazy" decoding="async" className="w-full aspect-[16/10] object-cover object-top" />
+              </picture>
               <figcaption className="p-3 text-sm text-muted-foreground">{s.title}</figcaption>
             </figure>
           ))}

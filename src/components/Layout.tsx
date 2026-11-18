@@ -83,7 +83,7 @@ function Footer() {
           <p className="font-semibold">Legal</p>
           <Link to="/terms" className="block text-muted-foreground hover:text-foreground">Termos de uso</Link>
           <Link to="/privacy" className="block text-muted-foreground hover:text-foreground">Política de privacidade</Link>
-          <a href={`mailto:${site.contactEmail}`} className="block text-muted-foreground hover:text-foreground">Contato</a>
+          {site.contactEmail && <a href={`mailto:${site.contactEmail}`} className="block text-muted-foreground hover:text-foreground">Contato</a>}
         </nav>
       </div>
       <div className="container pb-10 flex flex-col items-center gap-6">

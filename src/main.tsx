@@ -2,17 +2,19 @@ import React from "react";
 import ReactDOM from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
 import App from "./App.tsx";
-import { ThemeProvider } from "@/components/theme-provider.tsx";
 import "./index.css";
 
 document.documentElement.classList.add("dark"); // tema escuro e o unico
 
-ReactDOM.createRoot(document.getElementById("root")!).render(
+const tree = (
   <React.StrictMode>
-    <ThemeProvider defaultTheme="dark" storageKey="nexusqg-theme">
-      <BrowserRouter>
-        <App />
-      </BrowserRouter>
-    </ThemeProvider>
+    <BrowserRouter>
+      <App />
+    </BrowserRouter>
   </React.StrictMode>
 );
+
+// O HTML de cada rota ja vem pre-renderizado no build (SSG): hidrata em vez de recriar.
+const root = document.getElementById("root")!;
+if (root.hasChildNodes()) ReactDOM.hydrateRoot(root, tree);
+else ReactDOM.createRoot(root).render(tree);

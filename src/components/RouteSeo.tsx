@@ -1,12 +1,11 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import seo from "@/lib/seo-data.json";
+import { siteUrl } from "@/lib/site";
 
 type RouteMeta = { title: string; description: string; keywords?: string };
 const routes = seo.routes as Record<string, RouteMeta>;
 
-/** URL pública do site (sem barra final). Em produção defina VITE_SITE_URL. */
-const siteUrl = (import.meta.env.VITE_SITE_URL || "https://nexusqg.duckdns.org").replace(/\/+$/, "");
 
 function setMeta(selector: string, attr: "name" | "property", key: string, content: string) {
   let el = document.head.querySelector<HTMLMetaElement>(selector);

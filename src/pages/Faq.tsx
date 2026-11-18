@@ -9,13 +9,19 @@ export default function Faq() {
         {faq.map((f, i) => (
           <AccordionItem key={f.q} value={`q${i}`}>
             <AccordionTrigger className="text-left text-base">{f.q}</AccordionTrigger>
-            <AccordionContent className="text-muted-foreground leading-relaxed">{f.a}</AccordionContent>
+            <AccordionContent forceMount className="text-muted-foreground leading-relaxed">{f.a}</AccordionContent>
           </AccordionItem>
         ))}
       </Accordion>
       <p className="mt-10 text-sm text-muted-foreground">
-        Não achou o que procurava? Escreva para{" "}
-        <a className="text-[#8f84ff] underline underline-offset-4" href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>.
+        Não achou o que procurava?{" "}
+        {site.contactEmail ? (
+          <>
+            Escreva para <a className="text-[#8f84ff] underline underline-offset-4" href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>.
+          </>
+        ) : (
+          <>Use a opção Denunciar ou Ajuda dentro do app. O e-mail de contato será divulgado aqui.</>
+        )}
       </p>
     </Page>
   );

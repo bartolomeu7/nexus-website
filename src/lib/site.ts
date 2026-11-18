@@ -3,17 +3,26 @@ import faqData from "./faq.json";
 
 const env = import.meta.env;
 
+const trim = (u: string) => u.replace(/\/+$/, "");
+/** Onde o app, o instalador e a API do Sistema Nexus estao hospedados (padrao atual: DuckDNS). */
+const appUrl = trim(env.VITE_APP_URL || "https://nexusqg.duckdns.org");
+/** URL publica deste site (canonical, sitemap, og:image). Se o site ficar em outro dominio que o app, defina VITE_SITE_URL. */
+export const siteUrl = trim(env.VITE_SITE_URL || appUrl);
+
 export const site = {
   name: "Nexus QG",
   tagline: "CHAT • VOZ • COMUNIDADE • GAMERS BR",
   version: env.VITE_APP_VERSION || "1.3.0",
   sizeMb: Number(env.VITE_DOWNLOAD_SIZE_MB || 111),
   // instalador Windows (servido pelo Caddy em /downloads, veja publish-desktop.ps1)
-  downloadUrl: env.VITE_DOWNLOAD_URL || "https://nexusqg.duckdns.org/downloads/Nexus-QG-Setup-1.3.0.exe",
-  webAppUrl: env.VITE_WEB_APP_URL || "https://nexusqg.duckdns.org",
+  downloadUrl: env.VITE_DOWNLOAD_URL || `${appUrl}/downloads/Nexus-QG-Setup-${env.VITE_APP_VERSION || "1.3.0"}.exe`,
+  webAppUrl: env.VITE_WEB_APP_URL || appUrl,
   // API do Sistema Nexus (so o endpoint publico de status e usado pelo site)
-  statusUrl: env.VITE_STATUS_URL || "https://nexusqg.duckdns.org/nexus/admin/v1/public/status",
-  contactEmail: env.VITE_CONTACT_EMAIL || "contato@nexusqg.example",
+  statusUrl: env.VITE_STATUS_URL || `${appUrl}/nexus/admin/v1/public/status`,
+  /** Vazio enquanto nao definido: a interface mostra "a definir" em vez de um e-mail falso. */
+  contactEmail: env.VITE_CONTACT_EMAIL || "",
+  legalName: env.VITE_LEGAL_NAME || "",
+  repoUrl: env.VITE_REPO_URL || "",
 };
 
 export const nav = [

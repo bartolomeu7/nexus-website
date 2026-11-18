@@ -1,13 +1,20 @@
-// Pos-build: gera um index.html por rota com as tags de SEO ja no HTML (Google e redes sociais leem isso
-// antes de executar JavaScript), alem de sitemap.xml e robots.txt. Dados em src/lib/seo-data.json.
-// URL do site: SITE_URL (ou VITE_SITE_URL). Padrao: https://nexusqg.duckdns.org
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+// Pos-build (SSG + SEO): renderiza cada rota para HTML estatico (conteudo no HTML sem JavaScript), injeta as tags de SEO,
+// gera 404.html (servido com status 404 real pelo host), sitemap.xml e robots.txt. Dados em src/lib/seo-data.json.
+// Variaveis: as mesmas VITE_* do build (.env, .env.production ou ambiente). VITE_SITE_URL = URL publica deste site;
+// VITE_APP_URL = onde ficam app/instalador/API (padrao https://nexusqg.duckdns.org; o site assume o mesmo dominio se VITE_SITE_URL faltar).
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { pathToFileURL } from "node:url";
+import { loadEnv } from "vite";
 
 const dist = "dist";
-const siteUrl = (process.env.SITE_URL || process.env.VITE_SITE_URL || "https://nexusqg.duckdns.org").replace(/\/+$/, "");
-const version = process.env.VITE_APP_VERSION || "1.3.0";
-const downloadUrl = process.env.VITE_DOWNLOAD_URL || `${siteUrl}/downloads/Nexus-QG-Setup-${version}.exe`;
+const env = { ...loadEnv("production", process.cwd(), "VITE_"), ...process.env };
+const trim = (u) => u.replace(/\/+$/, "");
+const appUrl = trim(env.VITE_APP_URL || "https://nexusqg.duckdns.org");
+const siteUrl = trim(env.VITE_SITE_URL || appUrl);
+const version = env.VITE_APP_VERSION || "1.3.0";
+const downloadUrl = env.VITE_DOWNLOAD_URL || `${appUrl}/downloads/Nexus-QG-Setup-${version}.exe`;
+const { render } = await import(pathToFileURL(join(process.cwd(), "dist-ssr", "entry-server.js")).href);
 const seo = JSON.parse(readFileSync("src/lib/seo-data.json", "utf8"));
 const faq = JSON.parse(readFileSync("src/lib/faq.json", "utf8"));
 const base = readFileSync(join(dist, "index.html"), "utf8");
@@ -69,10 +76,12 @@ function head(path, m) {
 }
 
 const block = /<!--seo:start-->[\s\S]*?<!--seo:end-->/;
-const out = (path, m) => base.replace(block, `<!--seo:start-->\n    ${head(path, m)}\n    <!--seo:end-->`);
+const page = (seoHead, path) => base.replace(block, `<!--seo:start-->
+    ${seoHead}
+    <!--seo:end-->`).replace('<div id="root"></div>', `<div id="root">${render(path)}</div>`);
 
 for (const [path, m] of Object.entries(seo.routes)) {
-  const html = out(path, m);
+  const html = page(head(path, m), path);
   if (path === "/") writeFileSync(join(dist, "index.html"), html);
   else {
     mkdirSync(join(dist, path), { recursive: true });
@@ -80,15 +89,38 @@ for (const [path, m] of Object.entries(seo.routes)) {
   }
 }
 
+// 404.html: o host (Vercel, Caddy, Netlify...) serve este arquivo com status 404 para rotas desconhecidas. noindex, sem canonical.
+const nf = seo.notFound;
+const nfHead = [
+  `<title>${esc(nf.title)}</title>`,
+  `<meta name="description" content="${esc(nf.description)}" />`,
+  `<meta name="robots" content="noindex, follow" />`,
+].join("\n    ");
+writeFileSync(join(dist, "404.html"), page(nfHead, "/pagina-nao-encontrada"));
+rmSync("dist-ssr", { recursive: true, force: true });
+
 const today = new Date().toISOString().slice(0, 10);
 const urls = Object.entries(seo.routes)
-  .map(([p, m]) => `  <url>\n    <loc>${siteUrl}${p === "/" ? "/" : p}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>${m.changefreq}</changefreq>\n    <priority>${m.priority}</priority>\n  </url>`)
+  .map(([p, m]) => `  <url>
+    <loc>${siteUrl}${p === "/" ? "/" : p}</loc>
+    <lastmod>${today}</lastmod>
+    <changefreq>${m.changefreq}</changefreq>
+    <priority>${m.priority}</priority>
+  </url>`)
   .join("\n");
-writeFileSync(join(dist, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`);
-writeFileSync(join(dist, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${siteUrl}/sitemap.xml\n`);
+writeFileSync(join(dist, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls}
+</urlset>
+`);
+writeFileSync(join(dist, "robots.txt"), `User-agent: *
+Allow: /
+
+Sitemap: ${siteUrl}/sitemap.xml
+`);
 
 for (const [p, m] of Object.entries(seo.routes)) {
   if (m.title.length > 65) console.warn(`[seo] title longo (${m.title.length}) em ${p}`);
   if (m.description.length > 165) console.warn(`[seo] description longa (${m.description.length}) em ${p}`);
 }
-console.log(`[seo] ${Object.keys(seo.routes).length} rotas, sitemap.xml e robots.txt gerados para ${siteUrl}`);
+console.log(`[seo] ${Object.keys(seo.routes).length} rotas pre-renderizadas + 404.html, sitemap.xml e robots.txt para ${siteUrl}`);
