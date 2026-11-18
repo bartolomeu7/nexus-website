@@ -47,5 +47,6 @@
       "destination": "https://nexusqg.tech/$1",
       "permanent": true
     }
-  ]
+  ],
+  "installCommand": "npm ci"
 }
