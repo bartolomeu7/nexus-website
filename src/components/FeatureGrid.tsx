@@ -8,7 +8,7 @@ const icons: Record<string, LucideIcon> = { Mic, ScreenShare, MessagesSquare, Ga
 export function FeatureCard({ f }: { f: Feature }) {
   const Icon = icons[f.icon] ?? Sparkles;
   return (
-    <Card className="h-full bg-card/70 transition-colors hover:border-primary/60">
+    <Card className="card-lift h-full bg-card/70 hover:border-primary/60">
       <CardContent className="p-6 space-y-3">
         <span className="inline-flex h-11 w-11 items-center justify-center rounded-lg bg-primary/15 text-[#8f84ff]">
           <Icon className="h-6 w-6" aria-hidden="true" />

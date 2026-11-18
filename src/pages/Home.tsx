@@ -21,9 +21,10 @@ const difs = [
 export default function Home() {
   return (
     <>
-      <section className="bg-hero">
-        <div className="container py-20 md:py-28 text-center flex flex-col items-center gap-8">
-          <Logo className="h-14 md:h-20 w-auto" />
+      <section className="bg-hero relative overflow-hidden">
+        <div className="bg-grid pointer-events-none absolute inset-0" aria-hidden="true" />
+        <div className="container relative py-20 md:py-28 text-center flex flex-col items-center gap-8">
+          <Logo className="logo-glow h-14 md:h-20 w-auto" />
           <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight max-w-3xl">
             A sua comunidade gamer, <span className="text-gradient">com tudo nativo</span>.
           </h1>
