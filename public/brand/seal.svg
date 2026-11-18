@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 48 56" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Selo Nexus QG">
+  <defs><linearGradient id="nxs" gradientUnits="userSpaceOnUse" x1="4" y1="0" x2="44" y2="0"><stop offset="0" stop-color="#6D5EF7"/><stop offset="1" stop-color="#00D4AA"/></linearGradient></defs>
+  <path d="M24 3 L36 8 V11 L43 14 V29 Q43 43 24 53 Q5 43 5 29 V14 L12 11 V8 Z" fill="none" stroke="url(#nxs)" stroke-width="3.2" stroke-linejoin="miter"/>
+  <path d="M15 38 V19 L24 29 L33 19 V38" fill="none" stroke="url(#nxs)" stroke-width="3.6" stroke-linejoin="miter" stroke-linecap="butt"/>
+</svg>

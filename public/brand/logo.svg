@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 631 129" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Nexus QG">
+  <defs><linearGradient id="nxl" gradientUnits="userSpaceOnUse" x1="112" y1="0" x2="400" y2="0"><stop offset="0" stop-color="#6D5EF7"/><stop offset="1" stop-color="#00D4AA"/></linearGradient></defs>
+  <g transform="translate(-26.240000000000002 -4.720000000000001) scale(0.27)">
+  <path d="M256 36 L330 70 V92 L400 120 V270 Q400 372 256 476 Q112 372 112 270 V120 L182 92 V70 Z" fill="#0F1115" fill-opacity="0.55" stroke="url(#nxl)" stroke-width="26" stroke-linejoin="miter" stroke-miterlimit="4"/>
+  <path d="M196 340 V190 L316 340 V190" fill="none" stroke="url(#nxl)" stroke-width="22" stroke-linejoin="bevel" stroke-linecap="butt"/>
+  <circle cx="196" cy="190" r="23" fill="#6D5EF7"/>
+  <circle cx="196" cy="340" r="23" fill="#6D5EF7"/>
+  <circle cx="316" cy="190" r="23" fill="#00D4AA"/>
+  <circle cx="316" cy="340" r="23" fill="#00D4AA"/>
+  <circle cx="256" cy="265" r="17" fill="#F0F2F5"/>
+  <circle cx="256" cy="118" r="14" fill="#F0F2F5" fill-opacity="0.9"/></g>
+  <g transform="translate(104 22.4) scale(0.78)">
+  <polygon points="0,0 23,0 63,62 63,0 80,0 80,100 57,100 17,38 17,100 0,100" fill="#6D5EF7"/>
+  <polygon points="96,0 168,0 168,17 113,17 113,41.5 160,41.5 160,58.5 113,58.5 113,83 168,83 168,100 96,100" fill="#6D5EF7"/>
+  <polygon points="178,0 203,0 268,100 243,100" fill="#6D5EF7"/>
+  <polygon points="268,0 243,0 178,100 203,100" fill="#6D5EF7"/>
+  <polygon points="278,0 295,0 295,83 341,83 341,0 358,0 358,91 349,100 287,100 278,91" fill="#6D5EF7"/>
+  <polygon points="374,0 454,0 454,17 391,17 391,41.5 454,41.5 454,100 374,100 374,83 437,83 437,58.5 374,58.5" fill="#6D5EF7"/>
+  <path d="M493 0 L555 0 L564 9 L564 91 L555 100 L493 100 L484 91 L484 9 Z M501 17 L547 17 L547 83 L501 83 Z" fill="#00D4AA" fill-rule="evenodd"/>
+  <polygon points="526,70 546,70 570,106 550,106" fill="#00D4AA"/>
+  <polygon points="580,0 660,0 660,17 597,17 597,83 643,83 643,54 618,54 618,37 660,37 660,100 580,100" fill="#00D4AA"/>
+  </g>
+</svg>
