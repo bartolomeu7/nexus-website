@@ -79,7 +79,6 @@ function Footer() {
           <a href={nav[3].href}>{nav[3].label}</a>
           <a href="/terms">Termos de Uso</a>
           <a href="/privacy">Privacidade</a>
-          <a href="https://github.com/Xtr126/XtMapper">XtMapper (GPL-3.0)</a>
         </div>
       </div>
       <p className="giant" aria-hidden="true">NEXUS QG</p>

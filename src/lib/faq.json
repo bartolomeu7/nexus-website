@@ -2,6 +2,5 @@
   { "q": "Posso levar ban?", "a": "Existe risco. Cada jogo tem as próprias regras e pode punir o uso de teclado e mouse. Use por sua conta." },
   { "q": "Precisa de root?", "a": "Não. No Android 11 ou mais novo a ativação é feita no próprio aparelho. Em versões anteriores, use root ou ative por um computador." },
   { "q": "Funciona com HUD personalizada?", "a": "Funciona. Os controles prontos seguem o HUD padrão; com HUD personalizada, você ajusta as posições dos botões no editor do app." },
-  { "q": "É baseado em quê?", "a": "No XtMapper, um projeto de código aberto com licença GPL-3.0." },
   { "q": "Já posso baixar?", "a": "Ainda não. O download vai ser liberado nesta página." }
 ]

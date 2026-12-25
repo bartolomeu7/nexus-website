@@ -160,15 +160,6 @@ export default function Home() {
             <p className="big">11<small>+</small></p>
             <p className="muted">versão do Android</p>
           </article>
-          <article className="card full" data-card>
-            <h3>Base de código aberto</h3>
-            <p>Construído sobre o <a href="https://github.com/Xtr126/XtMapper">XtMapper</a>, projeto com licença GPL-3.0 que você pode ler linha por linha.</p>
-            <pre className="term">
-              <span>$</span> base      XtMapper 2.6.1{"\n"}
-              <span>$</span> licença   GPL-3.0{"\n"}
-              <span>$</span> root      opcional
-            </pre>
-          </article>
         </div>
       </section>
 

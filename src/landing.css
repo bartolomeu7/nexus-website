@@ -83,16 +83,14 @@
 .lp .bento{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .lp .card{position:relative;display:flex;flex-direction:column;gap:8px;padding:26px;border:1px solid var(--line);border-radius:22px;background:radial-gradient(420px circle at var(--mx,50%) var(--my,-40%),#22e4c016,transparent 60%),var(--card);transition:border-color .25s;min-width:0}
 .lp .card:hover{border-color:#22e4c055}
-.lp .card.wide{grid-column:span 2}.lp .card.full{grid-column:1/-1}
+.lp .card.wide{grid-column:span 2}
 .lp .card h3{font-size:20px}
 .lp .card>p{color:var(--dim);font-size:14.5px}
-.lp .card a{color:var(--teal);text-decoration:underline;text-underline-offset:3px}
 .lp .editor{display:grid;grid-template-columns:1fr 170px;gap:12px;margin-top:14px;flex:1}
 .lp .board{position:relative;min-height:210px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(#ffffff08 1px,transparent 1px) 0 0/26px 26px,linear-gradient(90deg,#ffffff08 1px,transparent 1px) 0 0/26px 26px,#060a10;overflow:hidden}
 .lp .board button{position:absolute;translate:-50% -50%;display:grid;place-items:center;min-width:44px;height:44px;padding:0 10px;border-radius:99px;border:1.5px solid var(--teal);background:#22e4c022;font:600 12px var(--mono);cursor:grab;touch-action:none;user-select:none}
 .lp .board button:active{cursor:grabbing;background:var(--teal);color:#021a14}
 :where(.lp) pre{font:400 12px/2 var(--mono);color:var(--dim);background:#04060a;border:1px solid var(--line);border-radius:16px;padding:14px 16px;overflow:auto}
-.lp .term{margin-top:14px}.lp .term span{color:var(--teal)}
 .lp .aimbox{position:relative;height:120px;margin:10px 0 4px;border-radius:16px;border:1px solid var(--line);background:repeating-radial-gradient(circle at 50% 50%,transparent 0 23px,#ffffff0d 23px 24px),#060a10;overflow:hidden;cursor:none;touch-action:none}
 .lp .aimbox i{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px;border:2px solid var(--teal);border-radius:50%}
 .lp .aimbox i::after{content:"";position:absolute;inset:9px;border-radius:50%;background:var(--coral)}
@@ -177,7 +175,7 @@
  .lp .card{padding:20px}.lp .board{min-height:180px}
  .lp .handset{display:none}
  .lp .final{margin-top:80px;padding:56px 20px}:where(.lp) footer{margin-top:72px}
- .lp .card.wide,.lp .card.full{grid-column:auto}
+ .lp .card.wide{grid-column:auto}
  .lp .stage-bar .stat{display:none}
  .lp .stage-body{padding:8px;gap:8px}
  .lp .device{padding:5px;border-radius:18px}.lp .screen{border-radius:13px}

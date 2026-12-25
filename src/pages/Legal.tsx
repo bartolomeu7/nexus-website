@@ -55,9 +55,8 @@ export function Terms() {
       <S title="6. O que não é permitido">
         <p>Usar o site para fraude, burlar proteções, sobrecarregar o serviço, acessar contas de outras pessoas ou descumprir a lei.</p>
       </S>
-      <S title="7. Marcas e código aberto">
+      <S title="7. Marcas">
         <p>Free Fire, PUBG Mobile e Call of Duty Mobile são marcas dos respectivos donos. O Nexus QG Mobile não tem vínculo, patrocínio nem aprovação dessas empresas.</p>
-        <p>O aplicativo é baseado no XtMapper, distribuído sob a licença GPL-3.0. Estes termos não reduzem os direitos que essa licença dá a você.</p>
       </S>
       <S title="8. Disponibilidade e responsabilidade">
         <p>O site é oferecido como está e pode mudar, ficar fora do ar ou ser encerrado. Não prometemos data de lançamento. Nossa responsabilidade segue a lei brasileira, e nada aqui retira direitos garantidos pelo Código de Defesa do Consumidor.</p>
