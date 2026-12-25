@@ -1,6 +1,7 @@
 html {
   scroll-behavior: smooth;
   color-scheme: dark;
+  scroll-padding-top: 88px;
 }
 @media (prefers-reduced-motion: reduce) {
   html {

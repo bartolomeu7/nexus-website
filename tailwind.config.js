@@ -16,7 +16,7 @@ module.exports = {
       },
     },
     extend: {
-      fontFamily: { display: ['"Space Grotesk Variable"', "Segoe UI", "system-ui", "sans-serif"] },
+      fontFamily: { display: ['"Sora Variable"', "Segoe UI", "system-ui", "sans-serif"] },
       screens: { "pointer-fine": { raw: "(pointer: fine)" } },
       colors: {
         border: "hsl(var(--border))",

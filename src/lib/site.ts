@@ -9,32 +9,22 @@ export const site = {
   tagline: "TECLADO • MOUSE • CELULAR • GAMERS BR",
 };
 
+// Publicados nos Termos e na Privacidade. Preencha o e-mail antes de publicar o site.
+export const owner = "NEXORA GROUP";
+export const contact: string = "";
+
 export const nav = [
+  { href: "/#como", label: "Como funciona" },
   { href: "/#recursos", label: "Recursos" },
-  { href: "/#ativar", label: "Como ativar" },
+  { href: "/#ativar", label: "Ativar" },
   { href: "/#duvidas", label: "Dúvidas" },
 ];
 
 // Icones oficiais da Google Play (marcas dos respectivos donos).
 export const games = [
-  { name: "Free Fire", icon: "/games/free-fire.png" },
-  { name: "PUBG Mobile", icon: "/games/pubg-mobile.png" },
-  { name: "Call of Duty Mobile", icon: "/games/cod-mobile.jpg" },
-];
-
-export interface Feature {
-  icon: string;
-  title: string;
-  text: string;
-}
-
-export const features: Feature[] = [
-  { icon: "Keyboard", title: "Teclado vira toque", text: "Mapeie as teclas sobre os botões do jogo, com direcional em WASD e tecla de deslizar." },
-  { icon: "Mouse", title: "Mira no mouse", text: "Sensibilidade separada para X e Y e limite da área de mira." },
-  { icon: "Gamepad2", title: "Controles prontos", text: "Free Fire, PUBG Mobile e Call of Duty Mobile já vêm configurados para o HUD padrão." },
-  { icon: "Layers", title: "Um perfil por jogo", text: "Cada jogo guarda o próprio mapeamento. Dá para exportar e importar em texto." },
-  { icon: "Zap", title: "Macros", text: "Grave uma ação e dispare com uma tecla." },
-  { icon: "Smartphone", title: "Sem root", text: "Ativação no próprio aparelho no Android 11 ou mais novo. Quem tem root também pode usar." },
+  { id: "ff", name: "Free Fire", icon: "/games/free-fire.png" },
+  { id: "pubg", name: "PUBG Mobile", icon: "/games/pubg-mobile.png" },
+  { id: "cod", name: "Call of Duty Mobile", icon: "/games/cod-mobile.jpg" },
 ];
 
 export const steps = [

@@ -8,6 +8,18 @@
       "keywords": "Nexus QG Mobile, mobilador, teclado e mouse no celular, mapeador de teclas Android, mobilador Free Fire",
       "changefreq": "weekly",
       "priority": "1.0"
+    },
+    "/terms": {
+      "title": "Termos de Uso – Nexus QG Mobile",
+      "description": "As regras para usar o site do Nexus QG Mobile e a sua conta.",
+      "changefreq": "yearly",
+      "priority": "0.3"
+    },
+    "/privacy": {
+      "title": "Política de Privacidade – Nexus QG Mobile",
+      "description": "Quais dados o site do Nexus QG Mobile trata, para quê e como você controla isso.",
+      "changefreq": "yearly",
+      "priority": "0.3"
     }
   },
   "notFound": {
