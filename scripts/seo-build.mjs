@@ -1,7 +1,6 @@
 // Pos-build (SSG + SEO): renderiza cada rota para HTML estatico (conteudo no HTML sem JavaScript), injeta as tags de SEO,
 // gera 404.html (servido com status 404 real pelo host), sitemap.xml e robots.txt. Dados em src/lib/seo-data.json.
-// Variaveis: as mesmas VITE_* do build (.env, .env.production ou ambiente). VITE_SITE_URL = URL publica deste site;
-// VITE_APP_URL = onde ficam app/instalador/API (padrao https://app.nexusqg.tech); VITE_SITE_URL padrao https://nexusqg.tech.
+// Variavel: VITE_SITE_URL = URL publica deste site (padrao https://nexusqg.tech).
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -10,10 +9,7 @@ import { loadEnv } from "vite";
 const dist = "dist";
 const env = { ...loadEnv("production", process.cwd(), "VITE_"), ...process.env };
 const trim = (u) => u.replace(/\/+$/, "");
-const appUrl = trim(env.VITE_APP_URL || "https://app.nexusqg.tech");
 const siteUrl = trim(env.VITE_SITE_URL || "https://nexusqg.tech");
-const version = env.VITE_APP_VERSION || "1.3.0";
-const downloadUrl = env.VITE_DOWNLOAD_URL || `${appUrl}/downloads/Nexus-QG-Setup-${version}.exe`;
 const { render } = await import(pathToFileURL(join(process.cwd(), "dist-ssr", "entry-server.js")).href);
 const seo = JSON.parse(readFileSync("src/lib/seo-data.json", "utf8"));
 const faq = JSON.parse(readFileSync("src/lib/faq.json", "utf8"));
@@ -28,16 +24,13 @@ const homeLd = [
   {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    name: "Nexus QG",
+    name: "Nexus QG Mobile",
     description: seo.routes["/"].description,
-    applicationCategory: "SocialNetworkingApplication",
-    operatingSystem: "Windows 10, Windows 11",
-    softwareVersion: version,
+    applicationCategory: "UtilitiesApplication",
+    operatingSystem: "Android",
     inLanguage: "pt-BR",
     url: `${siteUrl}/`,
-    downloadUrl,
     image: `${siteUrl}/og-image.png`,
-    offers: { "@type": "Offer", price: "0", priceCurrency: "BRL" },
     publisher: { "@id": `${siteUrl}/#org` },
   },
 ];
@@ -64,14 +57,13 @@ function head(path, m) {
     `<meta property="og:image" content="${siteUrl}/og-image.png" />`,
     `<meta property="og:image:width" content="1200" />`,
     `<meta property="og:image:height" content="630" />`,
-    `<meta property="og:image:alt" content="Nexus QG: chat, voz e comunidade para gamers BR" />`,
+    `<meta property="og:image:alt" content="Nexus QG Mobile: teclado e mouse no celular" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:title" content="${esc(m.title)}" />`,
     `<meta name="twitter:description" content="${esc(m.description)}" />`,
     `<meta name="twitter:image" content="${siteUrl}/og-image.png" />`,
   ];
-  if (path === "/") homeLd.forEach((o) => lines.push(ld(o)));
-  if (path === "/faq") lines.push(ld(faqLd));
+  if (path === "/") [...homeLd, faqLd].forEach((o) => lines.push(ld(o)));
   return lines.join("\n    ");
 }
 

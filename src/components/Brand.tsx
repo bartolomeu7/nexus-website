@@ -14,7 +14,7 @@ export function Shield({ className = "h-10 w-10" }: { className?: string }) {
 export function Signature({ className = "" }: { className?: string }) {
   const parts = site.tagline.split(" • ");
   return (
-    <div className={`flex flex-col items-center gap-3 ${className}`} role="img" aria-label="Chat, voz, comunidade, gamers BR">
+    <div className={`flex flex-col items-center gap-3 ${className}`} role="img" aria-label={site.tagline}>
       <p aria-hidden="true" className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.26em] text-muted-foreground whitespace-nowrap">
         {parts.map((p, i) => (
           <span key={p}>

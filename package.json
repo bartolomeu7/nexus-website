@@ -1,6 +1,6 @@
 {
   "name": "nexus-website",
-  "description": "Site publico do Nexus QG (base: shadcn-landing-page, MIT)",
+  "description": "Site do Nexus QG Mobile (base: shadcn-landing-page, MIT)",
   "author": {
     "name": "Leopoldo Miranda",
     "email": "leomirandadev@gmail.com",

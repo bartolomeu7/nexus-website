@@ -1,9 +1,9 @@
-import { Mic, ScreenShare, MessagesSquare, Gamepad2, CalendarDays, Users, AudioLines, BookOpen, Ticket, ShieldCheck, ScrollText, BadgeCheck, Trophy, Coins, Gift, PartyPopper, Sparkles } from "lucide-react";
+import { Keyboard, Mouse, Gamepad2, Layers, Zap, Smartphone, Sparkles } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import type { Feature } from "@/lib/site";
 
-const icons: Record<string, LucideIcon> = { Mic, ScreenShare, MessagesSquare, Gamepad2, CalendarDays, Users, AudioLines, BookOpen, Ticket, ShieldCheck, ScrollText, BadgeCheck, Trophy, Coins, Gift, PartyPopper };
+const icons: Record<string, LucideIcon> = { Keyboard, Mouse, Gamepad2, Layers, Zap, Smartphone };
 
 export function FeatureCard({ f }: { f: Feature }) {
   const Icon = icons[f.icon] ?? Sparkles;
