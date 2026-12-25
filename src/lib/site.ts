@@ -15,6 +15,13 @@ export const nav = [
   { href: "/#duvidas", label: "Dúvidas" },
 ];
 
+// Icones oficiais da Google Play (marcas dos respectivos donos).
+export const games = [
+  { name: "Free Fire", icon: "/games/free-fire.png" },
+  { name: "PUBG Mobile", icon: "/games/pubg-mobile.png" },
+  { name: "Call of Duty Mobile", icon: "/games/cod-mobile.jpg" },
+];
+
 export interface Feature {
   icon: string;
   title: string;

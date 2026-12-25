@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 /* Nexus QG - identidade oficial. Escuro por padrao (e unico tema).
-   #0B0D10 fundo (mais escuro que o #0F1115 oficial) | #12151A superficie | #F0F2F5 texto | #A0A6B0 muted | #6D5EF7 roxo | #00D4AA teal */
+   #0B0D10 fundo (mais escuro que o #0F1115 oficial) | #12151A superficie | #F0F2F5 texto | #A0A6B0 muted | #22E4C0 verde-agua (roxo so dentro do icone do app) */
 @layer base {
   :root,
   .dark {
@@ -16,8 +16,8 @@
     --popover: 216 20% 8.5%;
     --popover-foreground: 216 22% 95%;
 
-    --primary: 247 91% 67%;
-    --primary-foreground: 0 0% 100%;
+    --primary: 168 77% 51%;
+    --primary-foreground: 165 80% 8%;
 
     --secondary: 216 16% 12.5%;
     --secondary-foreground: 216 22% 95%;
@@ -33,7 +33,7 @@
 
     --border: 216 14% 16%;
     --input: 216 14% 16%;
-    --ring: 247 91% 67%;
+    --ring: 168 77% 51%;
 
     --radius: 0.75rem;
   }
@@ -57,38 +57,99 @@
 }
 
 @layer utilities {
-  .text-gradient {
-    background: linear-gradient(90deg, #8f84ff, #00d4aa);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
   .bg-hero {
-    background: radial-gradient(60rem 30rem at 15% -10%, rgb(109 94 247 / 0.22), transparent 60%),
+    background: radial-gradient(60rem 30rem at 15% -10%, rgb(34 211 238 / 0.12), transparent 60%),
       radial-gradient(50rem 28rem at 95% 10%, rgb(0 212 170 / 0.11), transparent 60%);
-  }
-  .glow {
-    box-shadow: 0 0 0 1px rgb(109 94 247 / 0.35), 0 20px 60px -20px rgb(109 94 247 / 0.5);
-  }
-  /* Grade sutil estilo HUD, esmaecida nas bordas (clima gamer sem pesar) */
-  .bg-grid {
-    background-image: linear-gradient(rgb(240 242 245 / 0.045) 1px, transparent 1px),
-      linear-gradient(90deg, rgb(240 242 245 / 0.045) 1px, transparent 1px);
-    background-size: 44px 44px;
-    -webkit-mask-image: radial-gradient(ellipse 70% 80% at 50% 0%, #000 30%, transparent 75%);
-    mask-image: radial-gradient(ellipse 70% 80% at 50% 0%, #000 30%, transparent 75%);
-  }
-  .logo-glow {
-    filter: drop-shadow(0 0 28px rgb(109 94 247 / 0.45));
   }
   .card-lift {
     transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
   }
   .card-lift:hover {
     transform: translateY(-3px);
-    box-shadow: 0 16px 40px -18px rgb(109 94 247 / 0.55);
+    box-shadow: 0 16px 40px -18px rgb(0 212 170 / 0.4);
   }
   @media (prefers-reduced-motion: reduce) {
     .card-lift, .card-lift:hover { transition: none; transform: none; }
   }
+}
+
+/* Topo jogavel: arte de fundo, faixa de jogos e o celular com os botoes virtuais */
+.arena {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100svh - 4rem);
+  overflow: hidden;
+  background: radial-gradient(60rem 34rem at 75% 45%, rgb(34 228 192 / 0.16), transparent 70%),
+    radial-gradient(40rem 26rem at 5% 0%, rgb(34 211 238 / 0.1), transparent 70%);
+}
+.arena-art { position: absolute; inset: 0; pointer-events: none; }
+.arena-art::before {
+  content: "";
+  position: absolute;
+  inset: 62% -40% -20%;
+  background: repeating-linear-gradient(90deg, transparent 0 79px, rgb(34 228 192 / 0.14) 79px 80px),
+    repeating-linear-gradient(transparent 0 43px, rgb(34 228 192 / 0.14) 43px 44px);
+  transform: perspective(300px) rotateX(55deg);
+  transform-origin: top;
+  -webkit-mask-image: linear-gradient(transparent, #000 45%);
+  mask-image: linear-gradient(transparent, #000 45%);
+}
+.cap {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border: 1px solid rgb(34 228 192 / 0.25);
+  border-bottom-width: 5px;
+  border-radius: 14px;
+  font: 700 22px "Space Grotesk Variable", sans-serif;
+  font-style: normal;
+  color: rgb(34 228 192 / 0.35);
+  rotate: -12deg;
+}
+.cap-W { left: 46%; top: 17%; }
+.cap-A { left: 3%; bottom: 8%; rotate: 9deg; }
+.cap-S { right: 3%; top: 19%; rotate: 14deg; }
+.cap-D { right: 9%; bottom: 7%; }
+
+.strip { position: relative; overflow: hidden; border-bottom: 1px solid hsl(var(--border)); background: rgb(255 255 255 / 0.025); }
+.strip-track { display: flex; width: max-content; animation: strip 32s linear infinite; }
+.strip:hover .strip-track, .strip[data-paused="true"] .strip-track { animation-play-state: paused; }
+@keyframes strip { to { transform: translateX(-50%); } }
+.strip-item { display: flex; align-items: center; gap: 12px; padding: 14px 40px; font: 700 17px "Space Grotesk Variable", sans-serif; white-space: nowrap; }
+.strip-item small { display: block; font: 500 12px Inter, "Segoe UI", sans-serif; color: hsl(var(--muted-foreground)); }
+.strip-item img { width: 44px; height: 44px; border-radius: 10px; }
+.strip-pause { position: absolute; right: 8px; top: 50%; translate: 0 -50%; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 10px; background: hsl(var(--background)); color: hsl(var(--muted-foreground)); }
+
+.kbd { padding: 6px 10px; border: 1px solid rgb(255 255 255 / 0.2); border-bottom-width: 3px; border-radius: 7px; font: 700 13px "Space Grotesk Variable", sans-serif; color: hsl(var(--foreground)); }
+.phone { width: 100%; aspect-ratio: 19 / 9.5; padding: 12px; border: 1px solid rgb(255 255 255 / 0.13); border-radius: 34px; background: #0b0f16; box-shadow: 0 40px 90px -30px #000, 0 0 80px -40px rgb(34 228 192 / 0.6); }
+.phone-screen { position: relative; height: 100%; overflow: hidden; border-radius: 23px; cursor: crosshair; background: linear-gradient(#0d2433 0 52%, #14353a 52%, #0a1a1d); }
+.phone-screen::before {
+  content: "";
+  position: absolute;
+  inset: 52% -40% -10%;
+  background: repeating-linear-gradient(90deg, transparent 0 58px, rgb(34 211 238 / 0.15) 58px 59px),
+    repeating-linear-gradient(transparent 0 30px, rgb(34 211 238 / 0.15) 30px 31px);
+  transform: perspective(260px) rotateX(58deg);
+  transform-origin: top;
+}
+.phone-block { position: absolute; bottom: 47%; background: #091620; }
+.phone-aim { position: absolute; left: 50%; top: 48%; width: 44px; height: 44px; margin: -22px; border: 2px solid #fff; border-radius: 50%; pointer-events: none; transition: transform 0.08s; }
+.phone-aim::after { content: ""; position: absolute; inset: 19px; border-radius: 50%; background: #ff4d4d; }
+.vkey { position: absolute; translate: -50% -50%; display: grid; place-items: center; width: 8.2%; min-width: 26px; aspect-ratio: 1; border: 2px solid rgb(255 255 255 / 0.6); border-radius: 50%; background: rgb(0 0 0 / 0.4); font: 700 clamp(9px, 1.1vw, 14px) "Space Grotesk Variable", sans-serif; color: #fff; transition: scale 0.1s, background 0.1s; }
+.vkey-wide { width: 15%; aspect-ratio: 2.2; border-radius: 99px; }
+.vkey.on { border-color: #22e4c0; background: #22e4c0; color: #000; scale: 1.2; box-shadow: 0 0 28px #22e4c0; }
+
+@media (max-width: 1023px) {
+  .arena { min-height: 0; }
+  .cap { display: none; }
+  .phone { padding: 7px; border-radius: 22px; }
+  .phone-screen { border-radius: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .strip-track { animation: none; width: auto; justify-content: center; flex-wrap: wrap; }
+  .strip-track > :nth-child(n + 4), .strip-pause { display: none; }
+  .phone-aim, .vkey { transition: none; }
 }

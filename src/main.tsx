@@ -2,6 +2,7 @@ import React from "react";
 import ReactDOM from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
 import App from "./App.tsx";
+import "@fontsource-variable/space-grotesk";
 import "./index.css";
 
 document.documentElement.classList.add("dark"); // tema escuro e o unico

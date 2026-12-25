@@ -1,12 +1,16 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Nexus QG">
-  <defs><linearGradient id="nx" gradientUnits="userSpaceOnUse" x1="112" y1="0" x2="400" y2="0"><stop offset="0" stop-color="#6D5EF7"/><stop offset="1" stop-color="#00D4AA"/></linearGradient></defs>
-  <path d="M256 36 L330 70 V92 L400 120 V270 Q400 372 256 476 Q112 372 112 270 V120 L182 92 V70 Z" fill="#0F1115" fill-opacity="0.55" stroke="url(#nx)" stroke-width="26" stroke-linejoin="miter" stroke-miterlimit="4"/>
-  <path d="M196 340 V190 L316 340 V190" fill="none" stroke="url(#nx)" stroke-width="22" stroke-linejoin="bevel" stroke-linecap="butt"/>
-  <circle cx="196" cy="190" r="23" fill="#6D5EF7"/>
-  <circle cx="196" cy="340" r="23" fill="#6D5EF7"/>
-  <circle cx="316" cy="190" r="23" fill="#00D4AA"/>
-  <circle cx="316" cy="340" r="23" fill="#00D4AA"/>
-  <circle cx="256" cy="265" r="17" fill="#F0F2F5"/>
-  <circle cx="256" cy="118" r="14" fill="#F0F2F5" fill-opacity="0.9"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="108" y2="108" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#0A1030"/><stop offset="1" stop-color="#1C0A38"/></linearGradient>
+<radialGradient id="glow" cx="54" cy="54" r="40" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#7C3AED" stop-opacity=".75"/><stop offset=".55" stop-color="#2563EB" stop-opacity=".28"/><stop offset="1" stop-color="#2563EB" stop-opacity="0"/></radialGradient>
+<linearGradient id="p0" x1="40" y1="48" x2="40" y2="78" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#173A8F"/><stop offset="1" stop-color="#22D3EE"/></linearGradient>
+<linearGradient id="p1" x1="68" y1="62" x2="68" y2="30" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#4C1D95"/><stop offset="1" stop-color="#F472F6"/></linearGradient>
+<linearGradient id="p2" x1="35" y1="34" x2="73" y2="74" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#22D3EE"/></linearGradient>
+</defs>
+<rect width="108" height="108" rx="24" fill="url(#bg)"/>
+<rect width="108" height="108" rx="24" fill="url(#glow)"/>
+<path d="M62.3,24.6 A30.5,30.5 0 0 1 83.4,45.7 M83.4,62.3 A30.5,30.5 0 0 1 62.3,83.4 M45.7,83.4 A30.5,30.5 0 0 1 24.6,62.3 M24.6,45.7 A30.5,30.5 0 0 1 45.7,24.6" fill="none" stroke="#22D3EE" stroke-opacity=".6" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M54,20 V27 M88,54 H81 M54,88 V81 M20,54 H27" fill="none" stroke="#E879F9" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M35,42 L46,55 V70 L40.5,78 L35,70 Z" fill="url(#p0)"/>
+<path d="M62,38 L67.5,30 L73,38 V66 L62,53 Z" fill="url(#p1)"/>
+<path d="M35,34 H47 L73,66 V74 H61 L35,42 Z" fill="url(#p2)"/>
 </svg>
