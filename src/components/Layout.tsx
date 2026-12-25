@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { Link, Outlet } from "react-router-dom";
 import { Menu } from "lucide-react";
+import { Show, SignInButton, UserButton } from "@clerk/react";
+import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Logo } from "@/components/Brand";
 import { nav } from "@/lib/site";
@@ -16,11 +18,22 @@ function Navbar() {
           <Logo className="h-9 w-auto" />
         </Link>
 
-        <nav aria-label="Principal" className="hidden md:flex items-center gap-1">
+        <nav aria-label="Principal" className="ml-auto hidden md:flex items-center gap-1">
           {nav.map((n) => (
             <a key={n.href} href={n.href} className={link}>{n.label}</a>
           ))}
         </nav>
+
+        <div className="ml-auto mr-2 flex items-center md:ml-4 md:mr-0">
+          <Show when="signed-out">
+            <SignInButton mode="modal">
+              <Button size="sm">Entrar</Button>
+            </SignInButton>
+          </Show>
+          <Show when="signed-in">
+            <UserButton />
+          </Show>
+        </div>
 
         <Sheet open={open} onOpenChange={setOpen}>
           <SheetTrigger className="md:hidden p-2" aria-label="Abrir menu">

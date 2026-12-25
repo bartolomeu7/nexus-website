@@ -1,13 +1,17 @@
 import { Route, Routes } from "react-router-dom";
+import { ClerkProvider } from "@clerk/react";
+import { ptBR } from "@clerk/localizations";
 import { RouteSeo } from "@/components/RouteSeo";
 import { Layout } from "@/components/Layout";
 import Home from "@/pages/Home";
 import NotFound from "@/pages/NotFound";
 import "./App.css";
 
+const clerkKey = import.meta.env.VITE_CLERK_PUBLISHABLE_KEY;
+
 export default function App() {
   return (
-    <>
+    <ClerkProvider publishableKey={clerkKey} localization={ptBR}>
       <RouteSeo />
       <Routes>
         <Route element={<Layout />}>
@@ -15,6 +19,6 @@ export default function App() {
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>
-    </>
+    </ClerkProvider>
   );
 }
