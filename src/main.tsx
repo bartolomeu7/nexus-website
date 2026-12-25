@@ -6,8 +6,10 @@ import "@fontsource-variable/sora";
 import "@fontsource-variable/inter";
 import "@fontsource-variable/jetbrains-mono";
 import "./index.css";
+import { guard } from "./lib/guard.mjs";
 
 document.documentElement.classList.add("dark"); // tema escuro e o unico
+if (import.meta.env.PROD) guard(); // em desenvolvimento o inspecionar continua liberado
 
 const tree = (
   <React.StrictMode>

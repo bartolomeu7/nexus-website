@@ -13,7 +13,7 @@ const clerkKey = import.meta.env.VITE_CLERK_PUBLISHABLE_KEY;
 
 export default function App() {
   return (
-    <ClerkProvider publishableKey={clerkKey} localization={ptBR}>
+    <ClerkProvider publishableKey={clerkKey} localization={ptBR} telemetry={false}>
       <RouteSeo />
       <Routes>
         <Route element={<Layout />}>
