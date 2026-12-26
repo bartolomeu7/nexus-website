@@ -19,6 +19,7 @@ export const nav = [
   { href: "/#ativar", label: "Ativar" },
   { href: "/#precos", label: "Preços" },
   { href: "/#duvidas", label: "Dúvidas" },
+  { href: "/blog", label: "Blog" },
   { href: "/influenciadores", label: "Influenciadores" },
 ];
 

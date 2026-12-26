@@ -44,7 +44,7 @@ function head(path, m) {
     `<meta name="description" content="${esc(m.description)}" />`,
     `<meta name="robots" content="${m.private ? "noindex, follow" : "index, follow, max-image-preview:large"}" />`,
     `<link rel="canonical" href="${url}" />`,
-    `<meta property="og:type" content="website" />`,
+    `<meta property="og:type" content="${m.published ? "article" : "website"}" />`,
     `<meta property="og:site_name" content="Nexus QG" />`,
     `<meta property="og:locale" content="pt_BR" />`,
     `<meta property="og:title" content="${esc(m.title)}" />`,
@@ -60,6 +60,19 @@ function head(path, m) {
     `<meta name="twitter:image" content="${siteUrl}/og-image.png" />`,
   ];
   if (path === "/") homeLd.forEach((o) => lines.push(ld(o)));
+  if (m.published) lines.push(ld({
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: m.title,
+    description: m.description,
+    datePublished: m.published,
+    dateModified: m.lastmod,
+    inLanguage: "pt-BR",
+    mainEntityOfPage: url,
+    image: `${siteUrl}/og-image.png`,
+    author: org,
+    publisher: org,
+  }));
   return lines.join("\n    ");
 }
 
@@ -70,6 +83,8 @@ const page = (seoHead, path) => base.replace(block, `<!--seo:start-->
 
 for (const [path, m] of Object.entries(seo.routes)) {
   const html = page(head(path, m), path);
+  // Texto cadastrado sem corpo em src/posts.tsx sairia como página vazia.
+  if (m.published && !/<article[\s\S]*<h2/.test(html)) throw new Error(`[seo] ${path} sem texto em src/posts.tsx`);
   if (path === "/") writeFileSync(join(dist, "index.html"), html);
   else {
     mkdirSync(join(dist, path), { recursive: true });
