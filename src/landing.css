@@ -135,6 +135,20 @@
 .lp .people a{padding:8px 0;font-size:14px;color:var(--teal)}
 .lp .people a:hover{text-decoration:underline;text-underline-offset:4px}
 
+.lp .account{color:var(--dim)}
+.lp .account section{padding:28px 0;border-top:1px solid var(--line)}
+.lp .account h2{font-size:14px;font-weight:600;letter-spacing:0;color:var(--dim)}
+.lp .account .value{margin:6px 0;font:700 24px/1.25 var(--disp);color:var(--text)}
+.lp .account .btn{margin:14px 10px 0 0}
+.lp .account .btn:disabled{opacity:.6;cursor:default}
+.lp .account .ask{margin-top:14px;padding:18px 20px;border:1px solid var(--line);border-radius:18px;background:var(--card)}
+.lp .account ul{list-style:none}
+.lp .account li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);color:var(--text)}
+.lp .account li span:last-child{text-align:right}
+.lp .account small{display:block;font-size:14px;color:var(--dim)}
+.lp .account [role=alert]{margin-bottom:20px;color:var(--coral)}
+.lp .account [role=alert] button{color:var(--text);text-decoration:underline;text-underline-offset:4px}
+
 .lp .activate{display:grid;grid-template-columns:1fr 340px;gap:40px;align-items:center}
 .lp .steps{list-style:none;display:flex;flex-direction:column;gap:10px;counter-reset:s}
 .lp .steps button{counter-increment:s;width:100%;display:grid;grid-template-columns:44px 1fr;gap:4px 14px;text-align:left;padding:20px;border:1px solid var(--line);border-radius:18px;background:none;color:inherit;font:inherit;cursor:pointer;transition:all .2s}

@@ -28,6 +28,7 @@ function Navbar() {
           </SignInButton>
         </Show>
         <Show when="signed-in">
+          <a href="/conta" className="sign-in">Minha conta</a>
           <UserButton />
         </Show>
         <a className="btn sm" href="/#baixar">Baixar</a>
@@ -50,6 +51,9 @@ function Navbar() {
                 <SignInButton mode="modal">
                   <button type="button" onClick={() => setOpen(false)} className={`${link} text-left`}>Entrar</button>
                 </SignInButton>
+              </Show>
+              <Show when="signed-in">
+                <a href="/conta" className={link}>Minha conta</a>
               </Show>
             </nav>
           </SheetContent>

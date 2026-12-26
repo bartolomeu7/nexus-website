@@ -3,7 +3,7 @@ import { useLocation } from "react-router-dom";
 import seo from "@/lib/seo-data.json";
 import { siteUrl } from "@/lib/site";
 
-type RouteMeta = { title: string; description: string };
+type RouteMeta = { title: string; description: string; private?: boolean };
 const routes = seo.routes as Record<string, RouteMeta>;
 
 
@@ -28,7 +28,7 @@ export function RouteSeo() {
     const url = `${siteUrl}${meta ? path : "/"}`;
     document.title = m.title;
     setMeta('meta[name="description"]', "name", "description", m.description);
-    setMeta('meta[name="robots"]', "name", "robots", meta ? "index, follow" : "noindex, follow");
+    setMeta('meta[name="robots"]', "name", "robots", meta && !meta.private ? "index, follow" : "noindex, follow");
     setMeta('meta[property="og:title"]', "property", "og:title", m.title);
     setMeta('meta[property="og:description"]', "property", "og:description", m.description);
     setMeta('meta[property="og:url"]', "property", "og:url", url);

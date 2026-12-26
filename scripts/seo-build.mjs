@@ -42,7 +42,7 @@ function head(path, m) {
   const lines = [
     `<title>${esc(m.title)}</title>`,
     `<meta name="description" content="${esc(m.description)}" />`,
-    `<meta name="robots" content="index, follow, max-image-preview:large" />`,
+    `<meta name="robots" content="${m.private ? "noindex, follow" : "index, follow, max-image-preview:large"}" />`,
     `<link rel="canonical" href="${url}" />`,
     `<meta property="og:type" content="website" />`,
     `<meta property="og:site_name" content="Nexus QG" />`,
@@ -88,6 +88,7 @@ writeFileSync(join(dist, "404.html"), page(nfHead, "/pagina-nao-encontrada"));
 rmSync("dist-ssr", { recursive: true, force: true });
 
 const urls = Object.entries(seo.routes)
+  .filter(([, m]) => !m.private)
   .map(([p, m]) => `  <url>
     <loc>${siteUrl}${p === "/" ? "/" : p}</loc>
     <lastmod>${m.lastmod}</lastmod>

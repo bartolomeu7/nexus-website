@@ -48,7 +48,7 @@ export function Terms() {
       </S>
       <S title="4. Teste grátis, planos e pagamento">
         <p>O teste grátis dura 15 dias e vale para a primeira conta usada em cada aparelho. Depois dele, o aplicativo precisa de um plano ativo.</p>
-        <p>Os preços são os mostrados no aplicativo na hora da compra. O pagamento é por Pix, processado pela MisticPay. Não há renovação automática. Cada conta funciona em um aparelho por vez, e você pode trocar de aparelho.</p>
+        <p>Os preços são os mostrados no aplicativo na hora da compra. O pagamento é por Pix, processado pela MisticPay. Não há renovação automática. Cada conta funciona em um aparelho por vez, e você pode trocar de aparelho 1 vez a cada 30 dias, no aplicativo ou em Minha conta.</p>
         <p>Compras pela internet podem ser desfeitas em até 7 dias, com devolução do valor, como garante o artigo 49 do Código de Defesa do Consumidor. Peça pelo contato acima.</p>
         <p>Podemos enviar mensagens sobre a sua conta e as suas compras. Outros avisos, só se você aceitar, e você pode parar de receber quando quiser.</p>
       </S>
@@ -87,7 +87,7 @@ export function Privacy() {
             "Ao visitar: endereço IP, navegador, aparelho, páginas e horários, registrados pelos serviços de hospedagem e de login (o serviço de login carrega em todas as páginas).",
             "Ao criar conta: e-mail, senha e, se você informar, nome e sobrenome. A senha é guardada de forma protegida pelo provedor de login; não temos acesso a ela.",
             "Ao entrar com Google ou Microsoft: nome, e-mail e foto de perfil fornecidos por eles.",
-            "No aplicativo: o identificador do aparelho (Android ID), usado para o teste grátis e para vincular a conta a um aparelho, e a assinatura do aplicativo instalado. As teclas, os toques e a tela não são enviados a nós.",
+            "No aplicativo: o identificador do aparelho (Android ID), usado para o teste grátis e para vincular a conta a um aparelho, a data da última troca de aparelho e a assinatura do aplicativo instalado. As teclas, os toques e a tela não são enviados a nós.",
             "Na compra: plano, valor, data e situação do pagamento. O nome completo e o CPF que você digita são repassados à MisticPay para gerar o Pix e não ficam no nosso banco de dados.",
             "Se você for influenciador parceiro e autorizar: nome público, foto da conta, descrição e links das suas redes, mostrados neste site até você pedir para tirar.",
             "Para segurança: sessões, aparelhos usados e tentativas de acesso.",

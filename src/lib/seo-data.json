@@ -20,6 +20,11 @@
       "title": "Política de Privacidade – Nexus QG Mobile",
       "description": "Quais dados o site e o aplicativo Nexus QG Mobile tratam, para quê e como você controla isso.",
       "lastmod": "2026-12-26"
+    },
+    "/conta": {
+      "title": "Minha conta – Nexus QG Mobile",
+      "description": "Seu plano, seu aparelho e suas compras no Nexus QG Mobile.",
+      "private": true
     }
   },
   "notFound": {
