@@ -1,6 +1,6 @@
 // Pos-build (SSG + SEO): renderiza cada rota para HTML estatico (conteudo no HTML sem JavaScript), injeta as tags de SEO,
 // gera 404.html (servido com status 404 real pelo host), sitemap.xml e robots.txt. Dados em src/lib/seo-data.json.
-// Variavel: VITE_SITE_URL = URL publica deste site (padrao https://nexusqg.tech).
+// Variavel: VITE_SITE_URL = URL publica deste site (padrao https://www.nexusqg.tech).
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -9,10 +9,10 @@ import { loadEnv } from "vite";
 const dist = "dist";
 const env = { ...loadEnv("production", process.cwd(), "VITE_"), ...process.env };
 const trim = (u) => u.replace(/\/+$/, "");
-const siteUrl = trim(env.VITE_SITE_URL || "https://nexusqg.tech");
+const siteUrl = trim(env.VITE_SITE_URL || "https://www.nexusqg.tech");
 const { render } = await import(pathToFileURL(join(process.cwd(), "dist-ssr", "entry-server.js")).href);
 const seo = JSON.parse(readFileSync("src/lib/seo-data.json", "utf8"));
-const faq = JSON.parse(readFileSync("src/lib/faq.json", "utf8"));
+const app = JSON.parse(readFileSync("src/lib/app-data.json", "utf8"));
 const base = readFileSync(join(dist, "index.html"), "utf8");
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 const ld = (obj) => `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, "\\u003c")}</script>`;
@@ -32,20 +32,16 @@ const homeLd = [
     url: `${siteUrl}/`,
     image: `${siteUrl}/og-image.png`,
     publisher: { "@id": `${siteUrl}/#org` },
+    ...(app.release && { softwareVersion: app.release.versionName, downloadUrl: app.release.url }),
+    offers: app.plans.map((p) => ({ "@type": "Offer", name: p.name, price: (p.price_cents / 100).toFixed(2), priceCurrency: "BRL" })),
   },
 ];
-const faqLd = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
-};
 
 function head(path, m) {
   const url = `${siteUrl}${path}`;
   const lines = [
     `<title>${esc(m.title)}</title>`,
     `<meta name="description" content="${esc(m.description)}" />`,
-    `<meta name="keywords" content="${esc(m.keywords || seo.defaultKeywords)}" />`,
     `<meta name="robots" content="index, follow, max-image-preview:large" />`,
     `<link rel="canonical" href="${url}" />`,
     `<meta property="og:type" content="website" />`,
@@ -63,7 +59,7 @@ function head(path, m) {
     `<meta name="twitter:description" content="${esc(m.description)}" />`,
     `<meta name="twitter:image" content="${siteUrl}/og-image.png" />`,
   ];
-  if (path === "/") [...homeLd, faqLd].forEach((o) => lines.push(ld(o)));
+  if (path === "/") homeLd.forEach((o) => lines.push(ld(o)));
   return lines.join("\n    ");
 }
 
@@ -91,13 +87,10 @@ const nfHead = [
 writeFileSync(join(dist, "404.html"), page(nfHead, "/pagina-nao-encontrada"));
 rmSync("dist-ssr", { recursive: true, force: true });
 
-const today = new Date().toISOString().slice(0, 10);
 const urls = Object.entries(seo.routes)
   .map(([p, m]) => `  <url>
     <loc>${siteUrl}${p === "/" ? "/" : p}</loc>
-    <lastmod>${today}</lastmod>
-    <changefreq>${m.changefreq}</changefreq>
-    <priority>${m.priority}</priority>
+    <lastmod>${m.lastmod}</lastmod>
   </url>`)
   .join("\n");
 writeFileSync(join(dist, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>

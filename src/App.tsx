@@ -5,6 +5,7 @@ import { RouteSeo } from "@/components/RouteSeo";
 import { Layout } from "@/components/Layout";
 import Home from "@/pages/Home";
 import NotFound from "@/pages/NotFound";
+import Influencers from "@/pages/Influencers";
 import { Privacy, Terms } from "@/pages/Legal";
 import "./App.css";
 import "./landing.css";
@@ -18,6 +19,7 @@ export default function App() {
       <Routes>
         <Route element={<Layout />}>
           <Route index element={<Home />} />
+          <Route path="influenciadores" element={<Influencers />} />
           <Route path="terms" element={<Terms />} />
           <Route path="privacy" element={<Privacy />} />
           <Route path="*" element={<NotFound />} />

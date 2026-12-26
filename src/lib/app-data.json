@@ -1,0 +1,28 @@
+{
+  "release": {
+    "versionCode": 14,
+    "versionName": "2.2",
+    "url": "https://bdzasqzhfiickqqeifbx.supabase.co/storage/v1/object/public/apk/nexus-qg-mobile-1798325273862.apk?download=nexus-qg-mobile-1798325273862.apk"
+  },
+  "plans": [
+    {
+      "id": "monthly",
+      "name": "Mensal",
+      "price_cents": 2599,
+      "duration_days": 30
+    },
+    {
+      "id": "quarterly",
+      "name": "Trimestral",
+      "price_cents": 6990,
+      "duration_days": 90
+    },
+    {
+      "id": "annual",
+      "name": "Anual",
+      "price_cents": 25990,
+      "duration_days": 365
+    }
+  ],
+  "influencers": []
+}

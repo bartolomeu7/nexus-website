@@ -1,6 +1,6 @@
 # Site do Nexus QG Mobile
 
-Página estática (Vite + React) publicada em https://nexusqg.tech. Base: shadcn-landing-page (MIT).
+Página estática (Vite + React) publicada em https://www.nexusqg.tech. Base: shadcn-landing-page (MIT).
 
 ```bash
 npm ci

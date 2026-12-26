@@ -1,7 +1,8 @@
 import { useEffect } from "react";
-import { Avise } from "@/components/Avise";
 import { SPOTS, mount } from "@/lib/landing.mjs";
-import { faq, games, steps } from "@/lib/site";
+import { brl, planNote, type Release } from "@/lib/appData.mjs";
+import { faq, features, games, steps } from "@/lib/site";
+import { useAppData } from "@/lib/useAppData";
 
 const flow = [
   ["Você aperta", "Teclado e mouse ligados ao celular.", "KeyW"],
@@ -11,25 +12,31 @@ const flow = [
 ];
 const deck = ["1", "2", "w", "r", "f", "g", "c", "a", "s", "d", " "];
 const board = [["W", 18, 62], ["R", 80, 72], ["Espaço", 86, 36]] as const;
-const listed = <p className="listed">Pronto: seu e-mail está na lista de aviso.</p>;
+
+const Download = ({ release }: { release: Release | null }) =>
+  release
+    ? <a className="btn" href={release.url}>Baixar a versão {release.versionName}</a>
+    : <p className="listed">Download pausado. Volte em breve.</p>;
 
 export default function Home() {
   useEffect(() => mount(), []);
+  const { release, plans } = useAppData();
 
   return (
     <>
       <section className="hero">
         <p className="pill"><i />Mobilador para Android · sem root no Android 11+</p>
         <h1>
-          Aperte no teclado.
+          Teclado e mouse no celular.
           <br />
           <span>Toque no jogo.</span>
         </h1>
-        <p className="lead">O Nexus QG Mobile transforma cada tecla e cada movimento do mouse em um toque na tela do seu celular. Experimente agora, aqui mesmo.</p>
+        <p className="lead">O Nexus QG Mobile transforma cada tecla e cada movimento do mouse em um toque na tela do Android. Experimente agora, aqui mesmo.</p>
         <div className="cta">
-          <button type="button" className="btn" data-play>Testar no navegador</button>
-          <Avise className="btn ghost" done={listed}>Avise-me quando sair</Avise>
+          <Download release={release} />
+          <button type="button" className="btn ghost" data-play>Testar no navegador</button>
         </div>
+        <p className="terms">15 dias grátis · Android 7.1 ou mais novo · precisa de conta e internet</p>
 
         <div className="stage" id="demo">
           <div className="stage-bar">
@@ -114,7 +121,7 @@ export default function Home() {
         <div className="bento">
           <article className="card wide" data-card>
             <h3>Editor de teclas</h3>
-            <p>Arraste cada tecla para cima do botão do jogo. O perfil pode ser exportado e importado em texto.</p>
+            <p>Arraste cada tecla para cima do botão do jogo e escolha o tamanho dela. A HUD pode ser enviada e colada como texto.</p>
             <div className="editor">
               <div className="board" data-board>
                 {board.map(([k, x, y]) => (
@@ -146,7 +153,7 @@ export default function Home() {
           </article>
           <article className="card" data-card>
             <h3>Macros</h3>
-            <p>Grave uma ação e dispare com uma tecla.</p>
+            <p>Grave toques na tela e dispare com uma tecla.</p>
             <svg className="macro" viewBox="0 0 240 100" aria-hidden="true">
               <path id="mp" d="M14,80 C50,80 50,22 90,28 S140,88 172,62 S206,18 226,24" />
               <circle r="7">
@@ -160,6 +167,18 @@ export default function Home() {
             <p className="big">11<small>+</small></p>
             <p className="muted">versão do Android</p>
           </article>
+        </div>
+        <div className="feats">
+          {features.map((group) => (
+            <div key={group.title}>
+              <h3>{group.title}</h3>
+              <dl>
+                {group.items.map(([name, text]) => (
+                  <div key={name}><dt>{name}</dt><dd>{text}</dd></div>
+                ))}
+              </dl>
+            </div>
+          ))}
         </div>
       </section>
 
@@ -196,6 +215,20 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="sec" id="precos">
+        <header>
+          <p className="eyebrow">Preços</p>
+          <h2>Teste 15 dias. Depois, escolha o prazo</h2>
+          <p className="sub">Todos os planos liberam o app inteiro. Você paga por Pix, dentro do app, e nada é renovado sozinho.</p>
+        </header>
+        <ul className="plans">
+          {plans.map((p) => (
+            <li key={p.id}><h3>{p.name}</h3><b>{brl(p.price_cents)}</b><span>{planNote(p)}</span></li>
+          ))}
+        </ul>
+        <p className="fineprint">O teste vale para a primeira conta usada em cada aparelho. Cada conta funciona em um aparelho por vez.</p>
+      </section>
+
       <section className="sec faq" id="duvidas">
         <header>
           <p className="eyebrow">Dúvidas</p>
@@ -211,13 +244,14 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="final">
+      <section className="final" id="baixar">
         <h2>
           Seu setup já está na mesa.
           <br />
           <span>Falta o app.</span>
         </h2>
-        <Avise className="btn" done={listed}>Avise-me quando sair</Avise>
+        <Download release={release} />
+        <p className="terms">Abra esta página no celular, baixe e autorize a instalação pelo navegador.</p>
       </section>
     </>
   );

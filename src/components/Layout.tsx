@@ -3,7 +3,6 @@ import { Link, Outlet } from "react-router-dom";
 import { Menu } from "lucide-react";
 import { Show, SignInButton, UserButton } from "@clerk/react";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
-import { Avise } from "@/components/Avise";
 import { Logo } from "@/components/Brand";
 import { nav } from "@/lib/site";
 
@@ -31,10 +30,10 @@ function Navbar() {
         <Show when="signed-in">
           <UserButton />
         </Show>
-        <Avise className="btn sm">Avise-me</Avise>
+        <a className="btn sm" href="/#baixar">Baixar</a>
 
         <Sheet open={open} onOpenChange={setOpen}>
-          <SheetTrigger className="md:hidden p-2.5" aria-label="Abrir menu">
+          <SheetTrigger className="menu p-2.5" aria-label="Abrir menu">
             <Menu className="h-6 w-6" aria-hidden="true" />
           </SheetTrigger>
           <SheetContent side="left">
@@ -70,13 +69,15 @@ function Footer() {
         </div>
         <nav aria-label="Rodapé">
           <h2>Produto</h2>
-          {nav.slice(0, 3).map((n) => (
+          {nav.slice(0, 4).map((n) => (
             <a key={n.href} href={n.href}>{n.label}</a>
           ))}
         </nav>
         <div>
           <h2>Projeto</h2>
-          <a href={nav[3].href}>{nav[3].label}</a>
+          {nav.slice(4).map((n) => (
+            <a key={n.href} href={n.href}>{n.label}</a>
+          ))}
           <a href="/terms">Termos de Uso</a>
           <a href="/privacy">Privacidade</a>
         </div>

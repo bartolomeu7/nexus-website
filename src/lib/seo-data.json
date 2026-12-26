@@ -1,25 +1,25 @@
 {
   "siteName": "Nexus QG",
-  "defaultKeywords": "Nexus QG Mobile, mobilador, teclado e mouse no celular, mapeador de teclas Android, mobilador Free Fire",
   "routes": {
     "/": {
-      "title": "Nexus QG Mobile – teclado e mouse no celular",
-      "description": "Mobilador para Android: jogue com teclado e mouse, sem root no Android 11 ou mais novo, com controles prontos para Free Fire, PUBG e CoD Mobile.",
-      "keywords": "Nexus QG Mobile, mobilador, teclado e mouse no celular, mapeador de teclas Android, mobilador Free Fire",
-      "changefreq": "weekly",
-      "priority": "1.0"
+      "title": "Nexus QG Mobile: teclado e mouse no celular sem root",
+      "description": "Mobilador para Android: jogue com teclado e mouse em Free Fire, PUBG Mobile e CoD Mobile. Sem root no Android 11 ou mais novo. Teste grátis por 15 dias.",
+      "lastmod": "2026-12-26"
+    },
+    "/influenciadores": {
+      "title": "Influenciadores do Nexus QG Mobile",
+      "description": "Conheça quem joga com teclado e mouse no celular usando o Nexus QG Mobile e siga os canais de cada um.",
+      "lastmod": "2026-12-26"
     },
     "/terms": {
       "title": "Termos de Uso – Nexus QG Mobile",
-      "description": "As regras para usar o site do Nexus QG Mobile e a sua conta.",
-      "changefreq": "yearly",
-      "priority": "0.3"
+      "description": "As regras para usar o site, o aplicativo e a sua conta do Nexus QG Mobile.",
+      "lastmod": "2026-12-26"
     },
     "/privacy": {
       "title": "Política de Privacidade – Nexus QG Mobile",
-      "description": "Quais dados o site do Nexus QG Mobile trata, para quê e como você controla isso.",
-      "changefreq": "yearly",
-      "priority": "0.3"
+      "description": "Quais dados o site e o aplicativo Nexus QG Mobile tratam, para quê e como você controla isso.",
+      "lastmod": "2026-12-26"
     }
   },
   "notFound": {

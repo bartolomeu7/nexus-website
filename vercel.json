@@ -39,5 +39,11 @@
       ]
     }
   ],
-  "installCommand": "npm ci"
+  "installCommand": "npm ci",
+  "rewrites": [
+    {
+      "source": "/api/app/:name(mobile|plans|influencers)",
+      "destination": "https://api.nexusqg.tech/api/app/:name"
+    }
+  ]
 }
