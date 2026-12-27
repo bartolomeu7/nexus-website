@@ -7,7 +7,7 @@
 :where(.lp) :focus-visible{outline:2px solid var(--teal);outline-offset:3px}
 
 .lp .nav{position:sticky;top:12px;z-index:20;width:min(1100px,100% - 24px);margin:12px auto 0;display:flex;align-items:center;gap:24px;padding:10px 10px 10px 16px;border:1px solid var(--line);border-radius:999px;background:#0a0e15ea;backdrop-filter:blur(16px)}
-.lp .nav nav{margin-inline:auto;display:flex;gap:28px;font-size:14px;color:var(--dim)}
+.lp .nav nav{margin-inline:auto;display:flex;gap:18px;font-size:14px;color:var(--dim)}
 .lp .nav nav a{transition:color .2s}
 .lp .nav nav a:hover,.lp .nav nav a.here{color:var(--text)}
 
@@ -226,9 +226,8 @@
  .lp .handset{width:100%;max-width:320px;margin:0 auto;height:400px}
 }
 .lp .nav nav a{white-space:nowrap}
-@media(max-width:1100px){.lp .nav nav{gap:18px}}
-@media(min-width:1001px){.lp .menu{display:none}}
-@media(max-width:1000px){.lp .nav nav{display:none}.lp .nav .nav-end{margin-left:auto}}
+@media(min-width:1101px){.lp .menu{display:none}}
+@media(max-width:1100px){.lp .nav nav{display:none}.lp .nav .nav-end{margin-left:auto}}
 @media(max-width:600px){
  .lp .hero{padding-top:24px}
  .lp .pill{font-size:10.5px}
