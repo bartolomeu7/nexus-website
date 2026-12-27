@@ -3,7 +3,7 @@ import { Page } from "@/components/Page";
 import { contact, owner } from "@/lib/site";
 
 // Rascunho: descreve o que o site e o app fazem hoje. Ao mudar coleta de dados, login ou provedores, atualize aqui.
-const updated = "26 de dezembro de 2026";
+const updated = "27 de dezembro de 2026";
 const email = contact ? (
   <a className="underline underline-offset-4" href={`mailto:${contact}`}>{contact}</a>
 ) : (
@@ -39,16 +39,16 @@ export function Terms() {
         <p>Este site é mantido pela {owner}, responsável pelo projeto Nexus QG Mobile. Contato: {email}.</p>
       </S>
       <S title="2. O que o site oferece">
-        <p>A apresentação do Nexus QG Mobile (um mapeador de teclado e mouse para jogos no Android), uma demonstração no navegador, o download do aplicativo e a conta usada nele.</p>
-        <p>O aplicativo tem regras de uso próprias, mostradas no primeiro acesso. A demonstração é uma ilustração: não é o aplicativo nem um jogo real.</p>
+        <p>A apresentação do Nexus QG Mobile (um mapeador de teclado e mouse para jogos no Android), o download do aplicativo, a venda dos planos e a conta usada nele.</p>
+        <p>O aplicativo tem regras de uso próprias, mostradas no primeiro acesso. As telas mostradas no site são ilustrações.</p>
       </S>
       <S title="3. Sua conta">
-        <p>Não é preciso ter conta para ver o site ou testar a demonstração. Para usar o aplicativo, é. Ao criar uma, informe dados verdadeiros, proteja sua senha e avise se notar uso indevido.</p>
+        <p>Não é preciso ter conta para ver o site. Para comprar um plano ou usar o aplicativo, é. Ao criar uma, informe dados verdadeiros, proteja sua senha e avise se notar uso indevido.</p>
         <p>O cadastro não é destinado a menores de 13 anos. Quem tem de 13 a 17 anos precisa da autorização dos pais ou responsáveis.</p>
       </S>
       <S title="4. Teste grátis, planos e pagamento">
         <p>O teste grátis dura 15 dias e vale para a primeira conta usada em cada aparelho. Depois dele, o aplicativo precisa de um plano ativo.</p>
-        <p>Os preços são os mostrados no aplicativo na hora da compra. O pagamento é por Pix, processado pela MisticPay. Não há renovação automática. Cada conta funciona em um aparelho por vez, e você pode trocar de aparelho 1 vez a cada 30 dias, no aplicativo ou em Minha conta.</p>
+        <p>Os preços são os mostrados no site ou no aplicativo na hora da compra. O pagamento é por Pix, processado pela MisticPay, e o plano fica na conta usada na compra. Não há renovação automática. Quem compra antes de o acesso acabar soma os dias novos aos que faltam. Cada conta funciona em um aparelho por vez, e você pode trocar de aparelho 1 vez a cada 30 dias, no aplicativo ou em Minha conta.</p>
         <p>Compras pela internet podem ser desfeitas em até 7 dias, com devolução do valor, como garante o artigo 49 do Código de Defesa do Consumidor. Peça pelo contato acima.</p>
         <p>Podemos enviar mensagens sobre a sua conta e as suas compras. Outros avisos, só se você aceitar, e você pode parar de receber quando quiser.</p>
       </S>
@@ -93,7 +93,6 @@ export function Privacy() {
             "Para segurança: sessões, aparelhos usados e tentativas de acesso.",
           ]}
         />
-        <p>A demonstração da página inicial funciona no seu navegador: as teclas e os movimentos não são enviados a nós.</p>
       </S>
       <S title="3. Para que usamos e com que base legal">
         <List

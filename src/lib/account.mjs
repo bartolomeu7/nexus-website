@@ -8,7 +8,7 @@ export function planText({ status, active, plan, endsAt }, now = Date.now()) {
   if (!active) {
     return status === "none"
       ? { title: "Sem plano", text: "Entre no aplicativo com esta conta. Se for a primeira deste celular, os 15 dias grátis começam na hora." }
-      : { title: "Acesso encerrado", text: `${status === "trial" ? "O teste grátis terminou" : "O seu plano terminou"}${endsAt ? ` em ${day(endsAt)}` : ""}. Para continuar, escolha um plano no aplicativo.` };
+      : { title: "Acesso encerrado", text: `${status === "trial" ? "O teste grátis terminou" : "O seu plano terminou"}${endsAt ? ` em ${day(endsAt)}` : ""}. Para continuar, escolha um plano.` };
   }
   const title = status === "trial" ? "Teste grátis" : `Plano ${plan ?? "ativo"}`;
   if (!endsAt) return { title, text: "Acesso completo, sem data para acabar." };

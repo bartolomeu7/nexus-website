@@ -25,7 +25,18 @@ export function readInfluencers(body) {
 // À mão, e não com Intl: o servidor e o navegador precisam gerar o mesmo texto.
 export const brl = (cents) => `R$ ${(cents / 100).toFixed(2).replace(".", ",")}`;
 
-export function planNote({ price_cents, duration_days }) {
-  const months = Math.round(duration_days / 30);
-  return months > 1 ? `${duration_days} dias · ${brl(Math.round(price_cents / months))} por mês` : `${duration_days} dias`;
+const months = (plan) => Math.max(1, Math.round(plan.duration_days / 30));
+export const perMonth = (plan) => Math.round(plan.price_cents / months(plan));
+
+export function planNote(plan) {
+  return `Acesso por ${plan.duration_days} dias.${months(plan) > 1 ? ` Sai a ${brl(perMonth(plan))} por mês.` : ""}`;
+}
+
+/** O de menor preço por mês: é o destacado na home e o que já vem marcado na compra. */
+export const bestPlan = (plans) => plans.reduce((best, p) => (best && perMonth(best) <= perMonth(p) ? best : p), undefined);
+
+/** Quanto se economiza em relação a pagar o plano de 1 mês pelo mesmo tempo (0 = nada a anunciar). */
+export function savings(plan, plans) {
+  const monthly = plans.find((p) => p.duration_days === 30);
+  return monthly ? Math.max(0, monthly.price_cents * months(plan) - plan.price_cents) : 0;
 }

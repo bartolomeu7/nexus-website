@@ -6,6 +6,8 @@ import { Layout } from "@/components/Layout";
 import Home from "@/pages/Home";
 import NotFound from "@/pages/NotFound";
 import Account from "@/pages/Account";
+import Checkout from "@/pages/Checkout";
+import Features from "@/pages/Features";
 import { Blog, Post } from "@/pages/Blog";
 import Help from "@/pages/Help";
 import Influencers from "@/pages/Influencers";
@@ -22,6 +24,8 @@ export default function App() {
       <Routes>
         <Route element={<Layout />}>
           <Route index element={<Home />} />
+          <Route path="recursos" element={<Features />} />
+          <Route path="comprar" element={<Checkout />} />
           <Route path="influenciadores" element={<Influencers />} />
           <Route path="ajuda" element={<Help />} />
           <Route path="blog" element={<Blog />} />

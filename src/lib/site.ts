@@ -14,14 +14,10 @@ export const owner = "NEXORA GROUP";
 export const contact: string = "";
 
 export const nav = [
-  { href: "/#como", label: "Como funciona" },
-  { href: "/#recursos", label: "Recursos" },
-  { href: "/#ativar", label: "Ativar" },
-  { href: "/#precos", label: "Preços" },
-  { href: "/#duvidas", label: "Dúvidas" },
+  { href: "/recursos", label: "Recursos" },
+  { href: "/#planos", label: "Planos" },
   { href: "/ajuda", label: "Ajuda" },
   { href: "/blog", label: "Blog" },
-  { href: "/influenciadores", label: "Influenciadores" },
 ];
 
 // Icones oficiais da Google Play (marcas dos respectivos donos).
@@ -32,9 +28,9 @@ export const games = [
 ];
 
 export const steps = [
-  { title: "Ligue a Depuração sem fio", text: "Conecte no Wi-Fi e ative a opção nas configurações de desenvolvedor do Android." },
-  { title: "Pareie uma vez", text: "Toque em Parear e digite o código de 6 números na notificação do app." },
-  { title: "Ative e jogue", text: "Depois de reiniciar o celular, é só ativar de novo." },
+  { title: "Ligue a Depuração sem fio", text: "A opção fica nas configurações de desenvolvedor. O app mostra o caminho." },
+  { title: "Pareie uma vez", text: "Digite o código de 6 números na notificação do aplicativo." },
+  { title: "Abra o jogo", text: "Reiniciou o celular? É só ativar de novo." },
 ];
 
 // Nomes iguais aos do app, para a pessoa achar a função na tela.

@@ -3,18 +3,15 @@ import { SignInButton, useAuth } from "@clerk/react";
 import { Page } from "@/components/Page";
 import { day, planText, type Account as Data } from "@/lib/account.mjs";
 import { brl } from "@/lib/appData.mjs";
-
-const OFFLINE = "Não foi possível falar com o servidor. Tente de novo em instantes.";
+import { OFFLINE, useApi } from "@/lib/useApi";
 
 export default function Account() {
-  const { isLoaded, isSignedIn, getToken } = useAuth();
+  const { isLoaded, isSignedIn } = useAuth();
+  const call = useApi();
   const [data, setData] = useState<Data | null>(null);
   const [error, setError] = useState("");
   const [asking, setAsking] = useState(false);
   const [busy, setBusy] = useState(false);
-
-  const call = useCallback(async (path: string, init?: RequestInit) =>
-    fetch(`/api/app/${path}`, { ...init, headers: { Authorization: `Bearer ${await getToken()}`, "Content-Type": "application/json" } }), [getToken]);
 
   const load = useCallback(async () => {
     setError("");
@@ -35,7 +32,7 @@ export default function Account() {
   const release = async () => {
     setBusy(true);
     try {
-      const r = await call("device", { method: "POST", body: JSON.stringify({ action: "unbind" }) });
+      const r = await call("device", { action: "unbind" });
       // 429 = limite de trocas: a conta recarregada já mostra a data.
       if (!r.ok && r.status !== 429) throw new Error(String(r.status));
       setAsking(false);
@@ -67,6 +64,9 @@ export default function Account() {
               <h2>Plano</h2>
               <p className="value">{plan.title}</p>
               <p>{plan.text}</p>
+              {(!data.active || data.endsAt) && (
+                <a className="btn" href="/comprar">{data.active && data.status !== "trial" ? "Renovar plano" : "Comprar plano"}</a>
+              )}
             </section>
 
             <section>
@@ -81,10 +81,10 @@ export default function Account() {
                     <div className="ask">
                       <p>O celular atual perde o acesso em até 6 horas. Depois disso, a próxima troca só abre em 30 dias.</p>
                       <button type="button" className="btn" disabled={busy} onClick={release}>{busy ? "Liberando..." : "Liberar aparelho"}</button>
-                      <button type="button" className="btn ghost" disabled={busy} onClick={() => setAsking(false)}>Cancelar</button>
+                      <button type="button" className="btn line" disabled={busy} onClick={() => setAsking(false)}>Cancelar</button>
                     </div>
                   ) : (
-                    <button type="button" className="btn ghost" onClick={() => setAsking(true)}>Trocar de celular</button>
+                    <button type="button" className="btn line" onClick={() => setAsking(true)}>Trocar de celular</button>
                   )}
                 </>
               ) : (
@@ -107,7 +107,7 @@ export default function Account() {
                   ))}
                 </ul>
               ) : (
-                <p>Você ainda não comprou nenhum plano. A compra é feita dentro do aplicativo, por Pix.</p>
+                <p>Você ainda não comprou nenhum plano.</p>
               )}
             </section>
           </>

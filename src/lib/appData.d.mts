@@ -6,3 +6,6 @@ export function readPlans(body: unknown): Plan[];
 export function readInfluencers(body: unknown): Influencer[];
 export function brl(cents: number): string;
 export function planNote(plan: Plan): string;
+export function perMonth(plan: Plan): number;
+export function bestPlan(plans: Plan[]): Plan | undefined;
+export function savings(plan: Plan, plans: Plan[]): number;

@@ -44,6 +44,10 @@
     {
       "source": "/api/app/:name(mobile|plans|influencers|account|device)",
       "destination": "https://api.nexusqg.tech/api/app/:name"
+    },
+    {
+      "source": "/api/app/billing/:name(create|verify)",
+      "destination": "https://api.nexusqg.tech/api/app/billing/:name"
     }
   ]
 }

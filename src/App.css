@@ -2,38 +2,38 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Nexus QG - identidade oficial. Escuro por padrao (e unico tema).
-   #05070B fundo | #12151A superficie | #F0F2F5 texto | #A0A6B0 muted | #22E4C0 verde-agua (roxo so dentro do icone do app) */
+/* Nexus QG: as mesmas cores do app. Escuro é o único tema.
+   #07090d fundo | #0f131a painel | #f2f5f8 texto | #b4bdcb apoio | #22d3ee ciano */
 @layer base {
   :root,
   .dark {
-    --background: 220 38% 3.1%;
-    --foreground: 216 22% 95%;
+    --background: 220 30% 4%;
+    --foreground: 210 30% 96%;
 
-    --card: 216 20% 8.5%;
-    --card-foreground: 216 22% 95%;
+    --card: 218 27% 8%;
+    --card-foreground: 210 30% 96%;
 
-    --popover: 216 20% 8.5%;
-    --popover-foreground: 216 22% 95%;
+    --popover: 218 27% 8%;
+    --popover-foreground: 210 30% 96%;
 
-    --primary: 168 77% 51%;
-    --primary-foreground: 165 80% 8%;
+    --primary: 188 86% 53%;
+    --primary-foreground: 191 73% 6%;
 
-    --secondary: 216 16% 12.5%;
-    --secondary-foreground: 216 22% 95%;
+    --secondary: 220 25% 12%;
+    --secondary-foreground: 210 30% 96%;
 
-    --muted: 216 16% 12.5%;
-    --muted-foreground: 218 10% 66%;
+    --muted: 220 25% 12%;
+    --muted-foreground: 217 18% 75%;
 
-    --accent: 168 100% 42%;
-    --accent-foreground: 216 22% 5.5%;
+    --accent: 188 86% 53%;
+    --accent-foreground: 191 73% 6%;
 
     --destructive: 0 72% 55%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 216 14% 16%;
-    --input: 216 14% 16%;
-    --ring: 168 77% 51%;
+    --border: 219 21% 19%;
+    --input: 219 21% 19%;
+    --ring: 188 86% 53%;
 
     --radius: 0.75rem;
   }
@@ -45,7 +45,7 @@
   }
   body {
     @apply bg-background text-foreground antialiased;
-    font-family: "Inter Variable", "Segoe UI", system-ui, sans-serif;
+    font-family: "Archivo Variable", "Segoe UI", system-ui, sans-serif;
   }
   ::selection {
     background: hsl(var(--primary) / 0.45);
@@ -53,22 +53,5 @@
   :focus-visible {
     outline: 2px solid hsl(var(--accent));
     outline-offset: 2px;
-  }
-}
-
-@layer utilities {
-  .bg-hero {
-    background: radial-gradient(60rem 30rem at 15% -10%, rgb(34 211 238 / 0.12), transparent 60%),
-      radial-gradient(50rem 28rem at 95% 10%, rgb(0 212 170 / 0.11), transparent 60%);
-  }
-  .card-lift {
-    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-  }
-  .card-lift:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 16px 40px -18px rgb(0 212 170 / 0.4);
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .card-lift, .card-lift:hover { transition: none; transform: none; }
   }
 }

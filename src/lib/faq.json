@@ -1,9 +1,7 @@
 [
-  { "q": "Posso levar ban?", "a": "Existe risco. Cada jogo tem as próprias regras e pode punir o uso de teclado e mouse. Leia as regras antes: o uso é por sua conta." },
-  { "q": "Precisa de root?", "a": "Não. No Android 11 ou mais novo a ativação é feita no próprio aparelho. Em versões anteriores, a partir do Android 7.1, use root ou ative por um computador." },
-  { "q": "Quanto custa?", "a": "Os primeiros 15 dias são grátis, para a primeira conta usada em cada aparelho. Depois, você escolhe um plano dentro do app e paga por Pix. Não há renovação automática." },
-  { "q": "Funciona com HUD personalizada?", "a": "Funciona. Os controles prontos seguem o HUD padrão do jogo. Com HUD personalizada, use Mapear a tela ou mova as teclas no editor." },
-  { "q": "Meu teclado ou mouse não aparece. E agora?", "a": "Confira o cabo, o adaptador ou o pareamento Bluetooth. O hub USB precisa ter suporte a OTG. A tela Testar, no app, mostra o que está chegando." },
-  { "q": "Posso trocar de celular?", "a": "Pode. O acesso vale para um aparelho por vez. No celular novo, entre com a mesma conta e toque em Desvincular o outro aparelho, ou libere em Minha conta, aqui no site. Você pode trocar 1 vez a cada 30 dias." },
-  { "q": "Por que o Android avisa ao instalar?", "a": "Porque o app não vem da Play Store. Autorize a instalação pelo seu navegador e baixe somente por este site." }
+  {"q": "Posso levar ban?", "a": "Existe risco. Cada jogo tem as próprias regras e pode punir o uso de teclado e mouse. Leia as regras antes: o uso é por sua conta."},
+  {"q": "Comprei no site. Como libero no celular?", "a": "Abra o aplicativo e entre com a mesma conta da compra. O plano aparece no seu perfil. Se você ainda tinha dias de teste ou de plano, eles são somados."},
+  {"q": "Precisa de root?", "a": "Não. No Android 11 ou mais novo a ativação é feita no próprio aparelho. Em versões anteriores, a partir do Android 7.1, use root ou ative por um computador."},
+  {"q": "Posso trocar de celular?", "a": "Pode, 1 vez a cada 30 dias. No celular novo, entre com a mesma conta e toque em Desvincular o outro aparelho, ou libere em Minha conta, aqui no site."},
+  {"q": "Por que o Android avisa ao instalar?", "a": "Porque o app não vem da Play Store. Autorize a instalação pelo seu navegador e baixe somente por este site."}
 ]

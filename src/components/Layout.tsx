@@ -5,59 +5,61 @@ import { Show, SignInButton, UserButton } from "@clerk/react";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Logo } from "@/components/Brand";
 import { nav } from "@/lib/site";
+import { useInfluencers } from "@/lib/useAppData";
+
+/** Influenciadores só entra no menu quando existe algum perfil publicado. */
+function useNav() {
+  const people = useInfluencers();
+  return people.length ? [...nav, { href: "/influenciadores", label: "Influenciadores" }] : nav;
+}
 
 function Navbar() {
   const [open, setOpen] = useState(false);
-  const link = "px-3 py-2 rounded-md text-[15px] text-muted-foreground transition-colors hover:text-foreground";
+  const items = useNav();
+  const link = "px-3 py-3 rounded-md text-lg text-muted-foreground transition-colors hover:text-foreground";
   return (
-    <header className="nav">
-      <Link to="/" aria-label="Nexus QG Mobile - início">
-        <Logo />
-      </Link>
+    <header className="top">
+      <div className="wrap">
+        <Link to="/" aria-label="Nexus QG Mobile - início">
+          <Logo />
+        </Link>
 
-      <nav aria-label="Principal">
-        {nav.map((n) => (
-          <a key={n.href} href={n.href}>{n.label}</a>
-        ))}
-      </nav>
+        <nav aria-label="Principal">
+          {items.map((n) => (
+            <a key={n.href} href={n.href}>{n.label}</a>
+          ))}
+        </nav>
 
-      <div className="nav-end">
-        <Show when="signed-out">
-          <SignInButton mode="modal">
-            <button type="button" className="sign-in">Entrar</button>
-          </SignInButton>
-        </Show>
-        <Show when="signed-in">
-          <a href="/conta" className="sign-in">Minha conta</a>
-          <UserButton />
-        </Show>
-        <a className="btn sm" href="/#baixar">Baixar</a>
+        <div className="end">
+          <Show when="signed-out">
+            <SignInButton mode="modal">
+              <button type="button" className="enter">Entrar</button>
+            </SignInButton>
+          </Show>
+          <Show when="signed-in">
+            <a href="/conta" className="enter">Minha conta</a>
+            <UserButton />
+          </Show>
+          <a className="btn sm" href="/#baixar">Baixar grátis</a>
 
-        <Sheet open={open} onOpenChange={setOpen}>
-          <SheetTrigger className="menu p-2.5" aria-label="Abrir menu">
-            <Menu className="h-6 w-6" aria-hidden="true" />
-          </SheetTrigger>
-          <SheetContent side="left">
-            <SheetHeader>
-              <SheetTitle>
-                <Logo />
-              </SheetTitle>
-            </SheetHeader>
-            <nav aria-label="Principal (celular)" className="mt-6 flex flex-col gap-1">
-              {nav.map((n) => (
-                <a key={n.href} href={n.href} onClick={() => setOpen(false)} className={link}>{n.label}</a>
-              ))}
-              <Show when="signed-out">
-                <SignInButton mode="modal">
-                  <button type="button" onClick={() => setOpen(false)} className={`${link} text-left`}>Entrar</button>
-                </SignInButton>
-              </Show>
-              <Show when="signed-in">
-                <a href="/conta" className={link}>Minha conta</a>
-              </Show>
-            </nav>
-          </SheetContent>
-        </Sheet>
+          <Sheet open={open} onOpenChange={setOpen}>
+            <SheetTrigger className="burger" aria-label="Abrir menu">
+              <Menu className="h-6 w-6" aria-hidden="true" />
+            </SheetTrigger>
+            <SheetContent side="left">
+              <SheetHeader>
+                <SheetTitle>
+                  <Logo />
+                </SheetTitle>
+              </SheetHeader>
+              <nav aria-label="Principal (celular)" className="mt-6 flex flex-col gap-1">
+                {[...items, { href: "/conta", label: "Minha conta" }, { href: "/#baixar", label: "Baixar grátis" }].map((n) => (
+                  <a key={n.href} href={n.href} onClick={() => setOpen(false)} className={link}>{n.label}</a>
+                ))}
+              </nav>
+            </SheetContent>
+          </Sheet>
+        </div>
       </div>
     </header>
   );
@@ -66,28 +68,18 @@ function Navbar() {
 function Footer() {
   return (
     <footer>
-      <div className="cols">
-        <div>
-          <Logo />
-          <p>Mobilador para Android: jogue no celular com teclado e mouse.</p>
-        </div>
+      <div className="wrap">
+        <Logo />
         <nav aria-label="Rodapé">
-          <h2>Produto</h2>
-          {nav.slice(0, 4).map((n) => (
+          {useNav().map((n) => (
             <a key={n.href} href={n.href}>{n.label}</a>
           ))}
-        </nav>
-        <div>
-          <h2>Projeto</h2>
-          {nav.slice(4).map((n) => (
-            <a key={n.href} href={n.href}>{n.label}</a>
-          ))}
+          <a href="/conta">Minha conta</a>
           <a href="/terms">Termos de Uso</a>
           <a href="/privacy">Privacidade</a>
-        </div>
+        </nav>
+        <small>© {new Date().getFullYear()} Nexus QG Mobile. Sem vínculo com as empresas dos jogos citados. As marcas pertencem aos respectivos donos.</small>
       </div>
-      <p className="giant" aria-hidden="true">NEXUS QG</p>
-      <p className="legal">© {new Date().getFullYear()} Nexus QG Mobile · Sem vínculo com as empresas dos jogos citados. As marcas pertencem aos respectivos donos.</p>
     </footer>
   );
 }

@@ -135,7 +135,7 @@ const topics: { id: string; title: string; body: ReactNode }[] = [
     title: "Conta e plano",
     body: (
       <>
-        <p>Os primeiros 15 dias são grátis, para a primeira conta usada em cada aparelho. A situação do seu acesso e as opções para assinar ficam no <strong>Perfil</strong>, em <strong>Virar Pro</strong> ou <strong>Plano</strong>, conforme a versão do app.</p>
+        <p>Os primeiros 15 dias são grátis, para a primeira conta usada em cada aparelho. A situação do seu acesso e as opções para assinar ficam no <strong>Perfil</strong>, em <strong>Virar Pro</strong> ou <strong>Plano</strong>, conforme a versão do app. Também dá para <a href="/comprar">comprar pelo site</a>, por Pix, com a mesma conta que você usa no aplicativo. Os dias que faltam são somados.</p>
         <p>O acesso vale para um aparelho por vez. A troca é liberada 1 vez a cada 30 dias, no app ou em <a href="/conta">Minha conta</a>.</p>
       </>
     ),
