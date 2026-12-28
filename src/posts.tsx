@@ -3,6 +3,55 @@ import type { ReactNode } from "react";
 // Corpo de cada texto do blog. Título, descrição e datas ficam em src/lib/seo-data.json, na rota de mesmo nome.
 // Só entra aqui o que o app faz ou o que a documentação do Android confirma. Nada de promessa sobre banimento.
 export const posts: Record<string, ReactNode> = {
+  "/blog/nexus-qg-2-5-modo-veiculo": (
+    <>
+      <p>A pé, o F abre a porta e o Shift corre. Dentro do carro, os botões da tela são outros, e as teclas de combate caem no lugar errado. A versão 2.5 do Nexus QG Mobile resolve isso com uma HUD separada, só para dirigir.</p>
+
+      <h2>Como montar o modo veículo</h2>
+      <ol>
+        <li>Abra o jogo pelo Nexus QG e entre no editor, com Ctrl + E ou pelo botão flutuante.</li>
+        <li>Toque em <strong>Veículo</strong>. Os botões de dirigir já aparecem na tela.</li>
+        <li>Arraste cada um para cima do botão do jogo e toque em <strong>Salvar</strong>.</li>
+      </ol>
+      <p>As posições iniciais seguem o Call of Duty Mobile. Em outro jogo, você só precisa arrastar mais. A sua HUD de combate não muda.</p>
+      <table>
+        <thead><tr><th scope="col">Tecla inicial</th><th scope="col">Ação</th></tr></thead>
+        <tbody>
+          <tr><td>J</td><td>Entrar e sair do veículo</td></tr>
+          <tr><td>W A S D</td><td>Direção</td></tr>
+          <tr><td>Shift</td><td>Acelerar</td></tr>
+          <tr><td>Espaço</td><td>Freio</td></tr>
+          <tr><td>C</td><td>Trocar de lugar</td></tr>
+          <tr><td>G</td><td>Buzina</td></tr>
+          <tr><td>E e Q</td><td>Subir e descer, no helicóptero</td></tr>
+        </tbody>
+      </table>
+      <p>Você pode trocar todas. Para entrar no veículo, prefira uma tecla que não usa a pé. Por isso ela vem no J, e não no F.</p>
+
+      <h2>Quando usar o F9</h2>
+      <p>O app não enxerga o jogo: ele só sabe qual tecla você apertou. Se o veículo explodir, ou se você entrar como passageiro, a HUD de dirigir continua ligada. Aperte F9 para voltar ao combate. Se apertar de novo, ela liga.</p>
+
+      <h2>Sua HUD agora fica na conta</h2>
+      <p>As HUDs e os macros que você monta são salvos na sua conta quando há internet. Trocou de celular ou reinstalou o app? Entre com a mesma conta e espere eles voltarem.</p>
+
+      <h2>Passe a HUD para um amigo</h2>
+      <p>Na aba Jogos, abra o jogo e toque em <strong>Compartilhar HUD com um amigo</strong>. O app cria um código curto, que leva a HUD, os macros e o modo veículo. Seu amigo abre o mesmo jogo no app dele, toca em <strong>Usar HUD de um amigo</strong> e digita o código.</p>
+      <p>Ele recebe uma cópia, ajustada à tela dele. Peça para conferir as teclas no treinamento antes de jogar.</p>
+
+      <h2>O que mais mudou</h2>
+      <ul>
+        <li><strong>Macros com nome:</strong> grave o gesto ou marque cada toque na tela e diga quanto esperar entre eles.</li>
+        <li><strong>Mesma tecla em dois botões:</strong> uma engrenagem aparece em cima da tecla. Nela você separa o aperto rápido do aperto longo.</li>
+        <li><strong>Mochila e mapa:</strong> o editor pergunta se essa tecla deve soltar o mouse.</li>
+        <li><strong>Aviso ao salvar:</strong> o app lembra você de revisar as teclas repetidas.</li>
+      </ul>
+
+      <h2>Como atualizar</h2>
+      <p>Abra o Nexus QG com internet: ele avisa quando há versão nova. Você também pode <a href="/#baixar">baixar pelo site</a>. O passo a passo de cada função está na <a href="/ajuda">Ajuda</a>.</p>
+      <p>Vale o lembrete de sempre: cada jogo tem as próprias regras e pode punir o uso de teclado, mouse, macro ou mapeador. Leia as regras antes de jogar.</p>
+    </>
+  ),
+
   "/blog/teclado-e-mouse-no-celular-sem-root": (
     <>
       <p>Dá para jogar com teclado e mouse no celular sem root, no Android 11 ou mais novo. Você liga os dois no aparelho e usa um aplicativo mapeador, que transforma cada tecla em um toque na tela. Muita gente chama esse conjunto de mobilador.</p>
