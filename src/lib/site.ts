@@ -40,7 +40,8 @@ export const features = [
     items: [
       ["Mapear a tela", "Toque nos botões do jogo, um por um, e o app monta o perfil. Para Free Fire, PUBG e Call of Duty."],
       ["Ajustar à minha tela", "Arraste 2 alvos e a HUD inteira se encaixa no seu celular."],
-      ["Código da HUD", "Envie a sua por mensagem. Ela se adapta à tela de quem recebe."],
+      ["Compartilhar HUD com um amigo", "Um código curto leva a HUD, os macros e o veículo, e se adapta à tela de quem recebe."],
+      ["HUD salva na sua conta", "Trocou de celular ou reinstalou? Entre na mesma conta e as HUDs e os macros voltam."],
       ["Tamanho de cada tecla", "Puxe a setinha no canto da tecla, com o dedo ou o mouse."],
       ["Espalhar os botões", "Cria uma cópia da HUD com mais distância entre eles. Depois, mova os botões do jogo para os mesmos lugares."],
     ],
@@ -57,7 +58,10 @@ export const features = [
   {
     title: "Na partida",
     items: [
-      ["Macros", "Grave toques e dispare uma vez, várias vezes ou enquanto segura a tecla."],
+      ["Macros", "Grave um gesto ou posicione os toques, dê um nome e escolha a tecla e quantas vezes repetir."],
+      ["Modo veículo", "Uma HUD só para dirigir. Entre e saia com o J, ou ligue e desligue com o F9."],
+      ["Tempo segurando a tecla", "A mesma tecla em dois botões: um toca no aperto rápido, o outro quando você segura."],
+      ["Soltar o mouse na mochila", "Marque a tecla da mochila ou do mapa e o mouse solta sozinho ao apertar."],
       ["Ctrl + P", "Pausa o mapeador e solta todos os toques."],
       ["Ctrl + End", "Solta ou prende o mouse."],
       ["Ctrl + H", "Mostra ou esconde o botão flutuante."],

@@ -3,5 +3,6 @@
   {"q": "Comprei no site. Como libero no celular?", "a": "Abra o aplicativo e entre com a mesma conta da compra. O plano aparece no seu perfil. Se você ainda tinha dias de teste ou de plano, eles são somados."},
   {"q": "Precisa de root?", "a": "Não. No Android 11 ou mais novo a ativação é feita no próprio aparelho. Em versões anteriores, a partir do Android 7.1, use root ou ative por um computador."},
   {"q": "Posso trocar de celular?", "a": "Pode, 1 vez a cada 30 dias. No celular novo, entre com a mesma conta e toque em Desvincular o outro aparelho, ou libere em Minha conta, aqui no site."},
+  {"q": "Perco minha HUD se trocar de celular?", "a": "Não. As HUDs e os macros que você monta ficam salvos na sua conta. No celular novo, entre com a mesma conta e espere eles voltarem."},
   {"q": "Por que o Android avisa ao instalar?", "a": "Porque o app não vem da Play Store. Autorize a instalação pelo seu navegador e baixe somente por este site."}
 ]

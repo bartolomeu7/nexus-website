@@ -48,7 +48,7 @@ export default function Home() {
           <div className="res">
             <article className="box big">
               <h3>Editor por cima do jogo</h3>
-              <p>Arraste cada tecla até o botão da tela. Dá para mudar o tamanho e enviar a sua HUD para um amigo.</p>
+              <p>Arraste cada tecla até o botão da tela. Ficou bom? Passe a sua HUD para um amigo com um código curto.</p>
               <Editor />
             </article>
             <article className="box">
@@ -58,7 +58,7 @@ export default function Home() {
             </article>
             <article className="box">
               <h3>Macros em uma tecla</h3>
-              <p>Grave os toques na tela e repita a sequência quando quiser.</p>
+              <p>Grave um gesto ou marque os toques, dê um nome e dispare quando quiser.</p>
               <div className="mac" aria-hidden="true">
                 {[[6, 14, 20], [22, 38, 12], [40, 14, 9], [46, 62, 28], [78, 38, 14]].map(([left, top, width]) => (
                   <i key={left} style={{ left: `${left}%`, top, width: `${width}%` }} />
@@ -69,8 +69,8 @@ export default function Home() {
           </div>
           <div className="extra">
             <div><h3>HUD e Sense</h3><p>HUDs e sensibilidades por jogo, prontas no app.</p></div>
-            <div><h3>Teste de teclado e mouse</h3><p>Mostra cada tecla que chega ao celular.</p></div>
-            <div><h3>Atalhos na partida</h3><p>Pause com Ctrl + P e solte o mouse com Ctrl + End.</p></div>
+            <div><h3>HUD salva na conta</h3><p>Trocou de celular? Entre na mesma conta e ela volta.</p></div>
+            <div><h3>Modo veículo</h3><p>Uma HUD só para dirigir, que liga e desliga com uma tecla.</p></div>
             <a className="btn line" href="/recursos">Ver todos os recursos</a>
           </div>
         </div>
@@ -101,7 +101,7 @@ export default function Home() {
             ))}
           </ul>
           <div className="note">
-            <span>Compre com a mesma conta Google que você usa no aplicativo.</span>
+            <span>Compre com a mesma conta que você usa no aplicativo.</span>
             <span>Cada conta funciona em um celular por vez.</span>
           </div>
         </div>

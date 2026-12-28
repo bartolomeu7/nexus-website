@@ -8,12 +8,12 @@
     },
     "/recursos": {
       "title": "Recursos do Nexus QG Mobile: editor, mira e macros",
-      "description": "Editor de teclas, sensibilidade da mira, macros, atalhos e HUDs prontas: veja tudo o que o Nexus QG Mobile faz no Android.",
+      "description": "Editor de teclas, mira, macros, modo veículo e HUD salva na conta: veja tudo o que o Nexus QG Mobile faz no Android.",
       "lastmod": "2026-12-27"
     },
     "/ajuda": {
       "title": "Ajuda: ativar e configurar o Nexus QG Mobile",
-      "description": "Como ativar sem root, ligar teclado e mouse, montar os controles, ajustar a mira e usar os atalhos do Nexus QG Mobile no Android.",
+      "description": "Como ativar sem root, ligar teclado e mouse, montar os controles, criar macros, dirigir e compartilhar a HUD no Nexus QG Mobile.",
       "lastmod": "2026-12-27"
     },
     "/blog": {
