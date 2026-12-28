@@ -9,17 +9,23 @@
     "/recursos": {
       "title": "Recursos do Nexus QG Mobile: editor, mira e macros",
       "description": "Editor de teclas, mira, macros, modo veículo e HUD salva na conta: veja tudo o que o Nexus QG Mobile faz no Android.",
-      "lastmod": "2026-12-27"
+      "lastmod": "2026-12-28"
     },
     "/ajuda": {
       "title": "Ajuda: ativar e configurar o Nexus QG Mobile",
-      "description": "Como ativar sem root, ligar teclado e mouse, montar os controles, criar macros, dirigir e compartilhar a HUD no Nexus QG Mobile.",
-      "lastmod": "2026-12-27"
+      "description": "Como ativar sem root, ligar teclado e mouse, montar os controles, dirigir, usar a roda de granadas e criar macros no Nexus QG Mobile.",
+      "lastmod": "2026-12-28"
     },
     "/blog": {
       "title": "Blog: teclado e mouse no celular – Nexus QG Mobile",
       "description": "Guias para jogar com teclado e mouse no celular: como ligar, ativar sem root e resolver os problemas mais comuns.",
-      "lastmod": "2026-12-26"
+      "lastmod": "2026-12-28"
+    },
+    "/blog/nexus-qg-2-6-roda-de-granadas": {
+      "title": "Nexus QG 2.6: roda de granadas com o mouse",
+      "description": "Segure a tecla, escolha a granada com o mouse e solte. Veja como montar e o que mudou na câmera do carro e no direcional.",
+      "published": "2026-12-28",
+      "lastmod": "2026-12-28"
     },
     "/blog/nexus-qg-2-5-modo-veiculo": {
       "title": "Nexus QG 2.5: modo veículo e HUD salva na conta",

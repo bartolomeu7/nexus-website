@@ -3,6 +3,47 @@ import type { ReactNode } from "react";
 // Corpo de cada texto do blog. Título, descrição e datas ficam em src/lib/seo-data.json, na rota de mesmo nome.
 // Só entra aqui o que o app faz ou o que a documentação do Android confirma. Nada de promessa sobre banimento.
 export const posts: Record<string, ReactNode> = {
+  "/blog/nexus-qg-2-6-roda-de-granadas": (
+    <>
+      <p>Alguns jogos, como o Call of Duty Mobile, abrem uma roda quando você segura o botão da granada. No teclado, a roda abria, mas não dava para escolher sem encostar o dedo na tela. A versão 2.6 do Nexus QG Mobile passa essa escolha para o mouse.</p>
+
+      <h2>Como montar a roda de granadas</h2>
+      <ol>
+        <li>Abra o jogo pelo Nexus QG e entre no treinamento, com o botão da granada na tela.</li>
+        <li>Toque no botão flutuante do Nexus QG e em <strong>Editar</strong>.</li>
+        <li>Se já houver uma tecla em cima da granada, apague no X dela.</li>
+        <li>Toque em <strong>Mais</strong> e em <strong>Segurar e escolher</strong>.</li>
+        <li>Aparece um botão com a tecla 4. Arraste ele para cima da granada do jogo.</li>
+        <li>Quer outra tecla? Toque no botão e aperte a nova no teclado.</li>
+        <li>Toque em <strong>Salvar</strong>.</li>
+      </ol>
+
+      <h2>Como usar na partida</h2>
+      <ol>
+        <li>Com o mouse preso na mira, segure a tecla até a roda abrir.</li>
+        <li>Sem soltar, leve o mouse até a granada que você quer.</li>
+        <li>Solte a tecla para escolher.</li>
+      </ol>
+      <p>Um aperto rápido continua sendo um toque normal no botão. Enquanto você segura, a câmera para, porque o mouse está na roda.</p>
+
+      <h2>Câmera presa ao entrar no carro</h2>
+      <p>Em algumas partidas, a câmera não girava logo depois de entrar no carro ou na moto. O jogo trocava de tela e ignorava o toque da mira que já estava lá. Agora o app encosta esse toque de novo logo depois que você entra.</p>
+      <p>No <a href="/ajuda#veiculo">modo veículo</a>, o ajuste já vem ligado. Se você dirige com a HUD de combate, avise o app qual é a tecla:</p>
+      <ol>
+        <li>No editor, segure o dedo na tecla que entra no carro.</li>
+        <li>Marque <strong>Esta tecla entra no carro ou na moto</strong> e toque em <strong>OK</strong>.</li>
+        <li>Toque em <strong>Salvar</strong>.</li>
+      </ol>
+
+      <h2>Direcional nas diagonais</h2>
+      <p>Também ajustamos o começo do movimento, para o boneco não ficar parado ao apertar W + D ou outra diagonal. Você não precisa configurar nada.</p>
+
+      <h2>Como atualizar</h2>
+      <p>Abra o Nexus QG com internet: ele avisa quando há versão nova. Você também pode <a href="/#baixar">baixar pelo site</a> e instalar por cima. Suas HUDs, macros e ajustes continuam como estão.</p>
+      <p>Teste no treinamento antes de jogar. E vale o lembrete de sempre: cada jogo tem as próprias regras e pode punir o uso de teclado, mouse, macro ou mapeador.</p>
+    </>
+  ),
+
   "/blog/nexus-qg-2-5-modo-veiculo": (
     <>
       <p>A pé, o F abre a porta e o Shift corre. Dentro do carro, os botões da tela são outros, e as teclas de combate caem no lugar errado. A versão 2.5 do Nexus QG Mobile resolve isso com uma HUD separada, só para dirigir.</p>

@@ -56,22 +56,34 @@ const topics: { id: string; title: string; body: ReactNode }[] = [
     title: "Montar e editar os controles",
     body: (
       <>
-        <p>Cada tecla do editor é um ponto da tela do jogo. Abra o editor com <strong>Ctrl + E</strong> ou pelo botão flutuante, em <strong>Editar controles</strong>.</p>
+        <p>Cada tecla do editor é um ponto da tela do jogo. Com o jogo aberto, aperte <strong>Ctrl + E</strong> ou toque no botão flutuante e em <strong>Editar</strong>.</p>
+        <ol>
+          <li>Toque no controle que você quer na lista à esquerda. Alguns ficam em <strong>Mais</strong>.</li>
+          <li>Arraste o controle para cima do botão do jogo.</li>
+          <li>Para trocar a tecla, toque nela e aperte a nova no teclado. Para apagar, toque no X.</li>
+          <li>Toque em <strong>Salvar</strong>.</li>
+        </ol>
         <table>
           <thead><tr><th>Controle</th><th>Para que serve</th></tr></thead>
           <tbody>
             <tr><td>Adicionar Tecla</td><td>Uma tecla do teclado toca em um ponto da tela.</td></tr>
             <tr><td>D-Pad</td><td>O direcional do jogo: anda com W, A, S e D.</td></tr>
             <tr><td>Mira</td><td>O mouse move a câmera a partir deste ponto.</td></tr>
-            <tr><td>Clique Esquerdo</td><td>O botão esquerdo do mouse atira neste ponto.</td></tr>
-            <tr><td>Clique direito</td><td>O botão direito do mouse toca neste ponto, como a mira da arma.</td></tr>
+            <tr><td>Clique Esquerdo, em Mais</td><td>O botão esquerdo do mouse atira neste ponto.</td></tr>
+            <tr><td>Clique direito, em Mais</td><td>O botão direito do mouse toca neste ponto, como a mira da arma.</td></tr>
             <tr><td>Tecla de Deslize</td><td>Uma tecla faz o dedo deslizar de um ponto ao outro.</td></tr>
             <tr><td>Macro</td><td>Uma tecla dispara vários toques. <a href="#macros">Veja como criar</a>.</td></tr>
             <tr><td>Veículo</td><td>Abre a HUD usada só para dirigir. <a href="#veiculo">Veja como usar</a>.</td></tr>
+            <tr><td>Segurar e escolher, em Mais</td><td>Abre a roda de granadas e escolhe com o mouse. <a href="#granadas">Veja como usar</a>.</td></tr>
+            <tr><td>Tecla Shift, em Mais</td><td>Duas teclas dividem um dedo só, que desliza de um ponto ao outro quando você troca de tecla.</td></tr>
+            <tr><td>Câmera, em Mais</td><td>Uma letra do teclado passa o mouse para outro ponto da tela, para olhar em volta.</td></tr>
+            <tr><td>Movimento do Mouse, em Mais</td><td>O clique direito liga, e o boneco anda na direção da seta do mouse.</td></tr>
+            <tr><td>Redefinir, em Mais</td><td>Volta os controles para como estavam quando você abriu o editor.</td></tr>
+            <tr><td>Compartilhar, em Mais</td><td>Mostra o código da HUD para copiar ou colar.</td></tr>
           </tbody>
         </table>
-        <p>Arraste para mudar o lugar. Para mudar o tamanho, puxe a setinha no canto da tecla. No fim, toque em <strong>Salvar</strong>. O app lembra você de revisar se alguma tecla ficou em dois lugares.</p>
-        <p><strong>Mochila e mapa:</strong> nas opções da tecla, marque <strong>Soltar o mouse quando eu apertar esta tecla</strong>. Apertar de novo prende o mouse.</p>
+        <p>Para mudar o tamanho, puxe a setinha no canto da tecla. Ao salvar, o app lembra você de revisar se alguma tecla ficou em dois lugares.</p>
+        <p><strong>Mochila e mapa:</strong> segure o dedo na tecla até abrir <strong>Opções da tecla</strong> e marque <strong>Soltar o mouse quando eu apertar esta tecla</strong>. Apertar de novo prende o mouse.</p>
       </>
     ),
   },
@@ -107,13 +119,61 @@ const topics: { id: string; title: string; body: ReactNode }[] = [
     body: (
       <>
         <p>É uma HUD separada, só para dirigir. A sua HUD de combate não muda.</p>
+        <h3>Montar, uma vez só</h3>
         <ol>
-          <li>No editor, toque em <strong>Veículo</strong>. Os botões já vêm na tela.</li>
-          <li>Arraste cada um para cima do botão do jogo e toque em <strong>Salvar</strong>.</li>
-          <li>Na partida, aperte <strong>J</strong> para entrar no veículo e <strong>J</strong> para sair. A HUD troca junto.</li>
+          <li>Com o jogo aberto, toque no botão flutuante e em <strong>Editar</strong>.</li>
+          <li>Toque em <strong>Veículo</strong>. Os botões de dirigir já vêm na tela.</li>
+          <li>Arraste cada um para cima do botão do jogo. Para trocar a tecla, toque no botão e aperte a nova no teclado.</li>
+          <li>Toque em <strong>Salvar</strong>. Para voltar à HUD de combate no editor, toque em <strong>Combate</strong>.</li>
         </ol>
-        <p>O <strong>F9</strong> liga e desliga o modo veículo na mão. Use se o veículo explodir ou se você entrar como passageiro, porque o app não enxerga o jogo.</p>
-        <p>Todas as teclas podem ser trocadas. Para entrar, prefira uma que você não usa a pé.</p>
+        <h3>Usar na partida</h3>
+        <p>Aperte <strong>J</strong> perto do veículo para entrar e <strong>J</strong> de novo para sair. A HUD troca junto. O <strong>F9</strong> liga e desliga o modo veículo na mão: use se o veículo explodir ou se você entrar como passageiro, porque o app não enxerga o jogo.</p>
+        <table>
+          <thead><tr><th>Botão</th><th>Tecla inicial</th></tr></thead>
+          <tbody>
+            <tr><td>Entrar e Sair</td><td>J</td></tr>
+            <tr><td>Direção</td><td>W, A, S e D</td></tr>
+            <tr><td>Acelerar</td><td>Shift</td></tr>
+            <tr><td>Freio</td><td>Espaço</td></tr>
+            <tr><td>Trocar lugar</td><td>C</td></tr>
+            <tr><td>Buzina</td><td>G</td></tr>
+            <tr><td>Subir e Descer, no helicóptero</td><td>E e Q</td></tr>
+          </tbody>
+        </table>
+        <p>Todas podem ser trocadas. Para entrar, prefira uma tecla que você não usa a pé.</p>
+        <h3>A câmera fica presa ao entrar</h3>
+        <p>Atualize para a versão 2.6. No modo veículo, o ajuste já vem ligado. Se você dirige com a HUD de combate:</p>
+        <ol>
+          <li>No editor, segure o dedo na tecla que entra no carro até abrir <strong>Opções da tecla</strong>.</li>
+          <li>Marque <strong>Esta tecla entra no carro ou na moto</strong> e toque em <strong>OK</strong>.</li>
+          <li>Confira se aparece <strong>Entra no carro</strong> embaixo da tecla e toque em <strong>Salvar</strong>.</li>
+        </ol>
+      </>
+    ),
+  },
+  {
+    id: "granadas",
+    title: "Roda de granadas",
+    body: (
+      <>
+        <p>Alguns jogos abrem uma roda quando você segura o botão da granada. Com <strong>Segurar e escolher</strong>, você abre essa roda pelo teclado e escolhe com o mouse. Precisa da versão 2.6.</p>
+        <h3>Montar, uma vez só</h3>
+        <ol>
+          <li>Entre no treinamento, com o botão da granada na tela.</li>
+          <li>Toque no botão flutuante e em <strong>Editar</strong>.</li>
+          <li>Se já houver uma tecla em cima da granada, apague no X dela.</li>
+          <li>Toque em <strong>Mais</strong> e em <strong>Segurar e escolher</strong>. Aparece um botão com a tecla 4.</li>
+          <li>Arraste o botão para cima da granada do jogo. Para trocar a tecla, toque nele e aperte a nova no teclado.</li>
+          <li>Toque em <strong>Salvar</strong>.</li>
+        </ol>
+        <h3>Usar na partida</h3>
+        <ol>
+          <li>Com o mouse preso na mira, segure a tecla até a roda abrir.</li>
+          <li>Sem soltar, leve o mouse até a granada.</li>
+          <li>Solte a tecla para escolher.</li>
+        </ol>
+        <p>Um aperto rápido continua sendo um toque normal no botão. Enquanto você segura, a câmera para, porque o mouse está escolhendo na roda.</p>
+        <p>Se o app avisar que a tecla já está em outro botão ou macro, troque uma das duas. As duas juntas podem impedir a roda de abrir.</p>
       </>
     ),
   },
@@ -227,23 +287,32 @@ const topics: { id: string; title: string; body: ReactNode }[] = [
   },
   {
     id: "novidades",
-    title: "O que há de novo na versão 2.5",
+    title: "O que há de novo",
     body: (
-      <ul>
-        <li><a href="#conta-hud">HUDs e macros salvos na sua conta</a>.</li>
-        <li><a href="#compartilhar">Código curto para passar a HUD a um amigo</a>, com macros e veículo.</li>
-        <li><a href="#macros">Macros com nome</a>, criados por gesto ou posicionando os toques.</li>
-        <li><a href="#tecla-repetida">A mesma tecla em dois botões</a>, separados pelo tempo que você segura.</li>
-        <li><a href="#veiculo">Modo veículo</a>, com uma HUD só para dirigir.</li>
-        <li>Aviso para revisar teclas repetidas ao salvar.</li>
-      </ul>
+      <>
+        <h3>Versão 2.6</h3>
+        <ul>
+          <li><a href="#granadas">Segurar e escolher</a>, para usar a roda de granadas com o mouse.</li>
+          <li><a href="#veiculo">Ajuste na câmera</a>, para não ficar presa ao entrar no carro ou na moto.</li>
+          <li>Ajuste no direcional, para W + D e as outras diagonais não travarem a pé.</li>
+        </ul>
+        <h3>Versão 2.5</h3>
+        <ul>
+          <li><a href="#conta-hud">HUDs e macros salvos na sua conta</a>.</li>
+          <li><a href="#compartilhar">Código curto para passar a HUD a um amigo</a>, com macros e veículo.</li>
+          <li><a href="#macros">Macros com nome</a>, criados por gesto ou posicionando os toques.</li>
+          <li><a href="#tecla-repetida">A mesma tecla em dois botões</a>, separados pelo tempo que você segura.</li>
+          <li><a href="#veiculo">Modo veículo</a>, com uma HUD só para dirigir.</li>
+          <li>Aviso para revisar teclas repetidas ao salvar.</li>
+        </ul>
+      </>
     ),
   },
 ];
 
 export default function Help() {
   return (
-    <Page title="Ajuda" lead="Como ativar, ligar o teclado e o mouse, montar seus controles, criar macros e compartilhar sua HUD.">
+    <Page title="Ajuda" lead="Como ativar, ligar o teclado e o mouse, montar seus controles, dirigir, usar a roda de granadas e criar macros.">
       <article className="post">
         <nav aria-label="Assuntos">
           <ul>
