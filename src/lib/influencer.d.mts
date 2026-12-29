@@ -4,7 +4,13 @@ export function commission(cents: number, percent: number): number;
 export function simulate(cents: number, first: number, renewals: number): number;
 export type PersonStatus = "trial" | "paying" | "ended" | "free" | "none";
 export const PEOPLE_STATUS: Record<PersonStatus, string>;
-export function checkApplication(f: { name: string; channel: string; phone: string }): string;
+/** Números: null = não tem, undefined = não respondeu. */
+export type Application = {
+  name: string; links: string[]; games: string; about: string; phone: string; agree: boolean;
+  live: number | null | undefined; group: number | null | undefined; broadcast: number | null | undefined;
+};
+export const MAX_LINKS: number;
+export function checkApplication(f: Application): string;
 export function checkPayout(f: { name: string; cpf: string; pix: string }): string;
 
 /** O que o servidor manda para quem está no programa. CPF e Pix chegam já mascarados. */

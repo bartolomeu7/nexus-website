@@ -13,6 +13,7 @@ import Features from "@/pages/Features";
 import { Blog, Post } from "@/pages/Blog";
 import Help from "@/pages/Help";
 import Influencers from "@/pages/Influencers";
+import Apply from "@/pages/Apply";
 import { InfluencerTerms, Privacy, Terms } from "@/pages/Legal";
 import "./App.css";
 import "./landing.css";
@@ -32,6 +33,7 @@ export default function App() {
           <Route path="recursos" element={<Features />} />
           <Route path="comprar" element={<Checkout />} />
           <Route path="influenciadores" element={<Influencers />} />
+          <Route path="influenciadores/inscricao" element={<Apply />} />
           <Route path="influenciadores/termos" element={<InfluencerTerms />} />
           {Demo && <Route path="demo/:tela" element={<Suspense><Demo /></Suspense>} />}
           <Route path="ajuda" element={<Help />} />

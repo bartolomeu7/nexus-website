@@ -190,7 +190,7 @@ export function Privacy() {
             "Ao compartilhar uma HUD: uma cópia dela, com os macros e a HUD de veículo, ligada a um código. Quem usa o código recebe a cópia sem saber de qual conta ela veio, mas vê os nomes que você deu.",
             "Na compra: plano, valor, data e situação do pagamento. O nome completo e o CPF que você digita são repassados à MisticPay para gerar o Pix e não ficam no nosso banco de dados.",
             "Se você for influenciador parceiro e autorizar: nome público, foto da conta, descrição e links das suas redes, mostrados neste site até você pedir para tirar.",
-            "Ao pedir para entrar no programa de influenciadores: nome e link do canal, WhatsApp e o que você contar sobre ele. Depois de aprovado: nome completo, CPF e chave Pix, guardados com criptografia e usados só para pagar as comissões.",
+            "Ao pedir para entrar no programa de influenciadores: nome do canal, links das suas redes, jogos, tamanho do seu público nas lives e no WhatsApp, telefone de contato e o que você contar sobre o canal. Depois de aprovado: nome completo, CPF e chave Pix, guardados com criptografia e usados só para pagar as comissões.",
             "Se você entrou pelo link ou código de um influenciador: qual foi ele e quando. Ele vê as duas primeiras letras do seu nome, a data, a situação do plano e a comissão, e não vê o seu e-mail.",
             "Para segurança: sessões, aparelhos usados e tentativas de acesso.",
           ]}

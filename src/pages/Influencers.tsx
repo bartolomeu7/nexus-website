@@ -1,12 +1,10 @@
-import { useState, type FormEvent } from "react";
-import { SignInButton, useAuth } from "@clerk/react";
+import { useState } from "react";
 import { brl } from "@/lib/appData.mjs";
-import { checkApplication, commission, FIRST, RENEWAL, simulate } from "@/lib/influencer.mjs";
-import { useApi, OFFLINE } from "@/lib/useApi";
+import { commission, FIRST, RENEWAL, simulate } from "@/lib/influencer.mjs";
 import { useAppData, useInfluencers } from "@/lib/useAppData";
 
 const steps = [
-  ["Envie o seu pedido", "Conte qual é o seu canal. Nós analisamos e respondemos pelo WhatsApp."],
+  ["Faça a sua inscrição", "Conte sobre o seu canal e o seu público. Nós analisamos e respondemos pelo WhatsApp."],
   ["Receba o seu link", "Aprovado, você ganha acesso ao aplicativo, um link e um código só seus."],
   ["Mostre o app do seu jeito", "Quem entra pelo seu link ou usa o seu código fica ligado a você."],
   ["Acompanhe e receba", "Em Minha conta, você vê os indicados e o valor do mês. O Pix cai no dia 30."],
@@ -54,55 +52,6 @@ function Simulator() {
   );
 }
 
-export type Send = (path: string, body: unknown) => Promise<{ ok: boolean; status: number }>;
-
-export function ApplicationForm({ send }: { send: Send }) {
-  const [f, setF] = useState({ name: "", channel: "", phone: "", about: "" });
-  const [error, setError] = useState("");
-  const [state, setState] = useState<"" | "busy" | "sent">("");
-  const set = (k: keyof typeof f) => (e: { target: { value: string } }) => setF({ ...f, [k]: e.target.value });
-
-  const submit = async (e: FormEvent) => {
-    e.preventDefault();
-    const problem = checkApplication(f);
-    setError(problem);
-    if (problem) return;
-    setState("busy");
-    const r = await send("influencer/apply", f).catch(() => null);
-    // 409 = já existe um pedido desta conta.
-    if (r?.ok || r?.status === 409) return setState("sent");
-    setState("");
-    setError(OFFLINE);
-  };
-
-  if (state === "sent") return <div className="buy" role="status"><h3>Pedido recebido</h3><p>Vamos olhar o seu canal e responder pelo WhatsApp que você informou.</p></div>;
-  return (
-    <form className="buy" onSubmit={submit}>
-      <label>Nome do canal<input required maxLength={40} value={f.name} onChange={set("name")} /></label>
-      <label>Link do canal principal<input required type="url" inputMode="url" maxLength={200} placeholder="https://youtube.com/@seucanal" value={f.channel} onChange={set("channel")} /></label>
-      <label>WhatsApp com DDD<input required type="tel" autoComplete="tel-national" maxLength={20} placeholder="(11) 90000-0000" value={f.phone} onChange={set("phone")} /></label>
-      <label>O que você joga e publica (opcional)<textarea rows={3} maxLength={400} value={f.about} onChange={set("about")} /></label>
-      <label className="check"><input type="checkbox" required /><span>Tenho 18 anos ou mais e li os <a href="/influenciadores/termos">termos do programa</a>.</span></label>
-      {error && <p role="alert">{error}</p>}
-      <button className="btn" disabled={state === "busy"}>{state === "busy" ? "Enviando..." : "Enviar pedido"}</button>
-    </form>
-  );
-}
-
-function Apply() {
-  const { isLoaded, isSignedIn } = useAuth();
-  const send = useApi();
-  if (isSignedIn) return <ApplicationForm send={send} />;
-  return (
-    <div className="buy">
-      <p>Entre com a conta Google que você usa, ou vai usar, no aplicativo. É nela que o seu painel aparece.</p>
-      <SignInButton mode="modal" forceRedirectUrl="/influenciadores#participar" signUpForceRedirectUrl="/influenciadores#participar">
-        <button type="button" className="btn" disabled={!isLoaded}>Entrar para pedir</button>
-      </SignInButton>
-    </div>
-  );
-}
-
 export default function Influencers() {
   const people = useInfluencers();
   return (
@@ -113,7 +62,7 @@ export default function Influencers() {
             <h1>Mostre o Nexus QG e ganhe por indicação</h1>
             <p>Você recebe {FIRST}% da primeira compra de cada pessoa que indicar e {RENEWAL}% de cada renovação dela.</p>
             <div className="acts">
-              <a className="btn" href="#participar">Quero participar</a>
+              <a className="btn" href="/influenciadores/inscricao">Quero participar</a>
               <a className="btn line" href="#ganhos">Calcular meus ganhos</a>
             </div>
           </div>
@@ -147,7 +96,7 @@ export default function Influencers() {
       <section className="s act" id="participar">
         <div className="wrap faq">
           <div><h2>Peça para participar</h2><p className="soft">Cada pedido é analisado por nós. Ninguém precisa pagar para entrar.</p></div>
-          <Apply />
+          <div className="buy"><p>São perguntas sobre o seu canal, as suas redes e o seu público. Você entra com a sua conta Google e responde em uns três minutos.</p><a className="btn" href="/influenciadores/inscricao">Formulário de inscrição</a></div>
         </div>
       </section>
 

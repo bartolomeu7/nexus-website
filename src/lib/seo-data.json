@@ -62,6 +62,11 @@
       "description": "Mostre o Nexus QG Mobile no seu canal e receba comissão pelas compras e renovações de quem você indicar. Veja as regras e peça para entrar.",
       "lastmod": "2026-12-28"
     },
+    "/influenciadores/inscricao": {
+      "title": "Inscrição de influenciador – Nexus QG Mobile",
+      "description": "Conte sobre o seu canal e o seu público para participar do programa de influenciadores do Nexus QG Mobile.",
+      "private": true
+    },
     "/influenciadores/termos": {
       "title": "Termos do programa de influenciadores – Nexus QG",
       "description": "Como contam as indicações, quanto é a comissão, quando o mês fecha e quando o Pix sai no programa do Nexus QG Mobile.",
@@ -75,7 +80,7 @@
     "/privacy": {
       "title": "Política de Privacidade – Nexus QG Mobile",
       "description": "Quais dados o site e o aplicativo Nexus QG Mobile tratam, para quê e como você controla isso.",
-      "lastmod": "2026-12-27"
+      "lastmod": "2026-12-28"
     },
     "/comprar": {
       "title": "Comprar plano – Nexus QG Mobile",

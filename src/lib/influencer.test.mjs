@@ -7,9 +7,13 @@ assert.deepEqual([2599, 6990, 25990].map((c) => commission(c, RENEWAL)), [129, 3
 assert.equal(simulate(2599, 10, 20), 7790 + 2580);
 assert.equal(simulate(2599, 0, 0), 0);
 
-const ok = { name: "Canal", channel: "https://youtube.com/@canal", phone: "(11) 91234-5678" };
+const ok = { name: "Canal", links: ["https://youtube.com/@canal"], games: "CoD", live: 120, group: null, broadcast: 0, about: "Faço lives de CoD todo dia.", phone: "(11) 91234-5678", agree: true };
 assert.equal(checkApplication(ok), "");
-for (const channel of ["youtube.com/@canal", "http://youtube.com", "javascript:alert(1)", "https://a:b@youtube.com"]) assert.match(checkApplication({ ...ok, channel }), /link completo/);
+for (const link of ["youtube.com/@canal", "http://youtube.com", "javascript:alert(1)", "https://a:b@youtube.com"]) assert.match(checkApplication({ ...ok, links: [...ok.links, link] }), /link completo/);
+assert.match(checkApplication({ ...ok, links: [] }), /link completo/);
+for (const live of [undefined, 1.5, -1, NaN]) assert.match(checkApplication({ ...ok, live }), /três perguntas/);
+assert.match(checkApplication({ ...ok, about: "curto" }), /um pouco mais/);
+assert.match(checkApplication({ ...ok, agree: false }), /18 anos/);
 assert.match(checkApplication({ ...ok, phone: "1234" }), /WhatsApp/);
 assert.equal(checkPayout({ name: "Maria Silva", cpf: "111.222.333-44", pix: "maria@exemplo.com" }), "");
 assert.match(checkPayout({ name: "Maria", cpf: "11122233344", pix: "maria@exemplo.com" }), /nome completo/);

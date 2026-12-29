@@ -18,11 +18,17 @@ const link = (text) => {
   }
 };
 
+export const MAX_LINKS = 6;
+
 /** Confere antes de enviar, para o erro aparecer ao lado do campo. O servidor confere de novo. */
-export function checkApplication({ name, channel, phone }) {
+export function checkApplication({ name, links, games, live, group, broadcast, about, phone, agree }) {
   if (name.trim().length < 2) return "Escreva o nome do seu canal.";
-  if (!link(channel.trim())) return "Cole o link completo do canal, começando com https://.";
+  if (!links.length || !links.every(link)) return "Cole o link completo de cada rede, começando com https://.";
+  if (games.trim().length < 2) return "Escreva quais jogos você joga.";
+  if (![live, group, broadcast].every((n) => n === null || (Number.isInteger(n) && n >= 0))) return "Responda as três perguntas sobre o seu público, com números inteiros.";
+  if (about.trim().length < 20) return "Conte um pouco mais sobre o seu canal.";
   if (!/^\d{10,11}$/.test(phone.replace(/\D/g, ""))) return "Confira o WhatsApp, com o DDD.";
+  if (!agree) return "Para participar, é preciso ter 18 anos ou mais e aceitar os termos.";
   return "";
 }
 

@@ -4,7 +4,7 @@ import { useParams } from "react-router-dom";
 import { AccountView } from "@/components/AccountView";
 import type { Account } from "@/lib/account.mjs";
 import type { InfluencerPanel } from "@/lib/influencer.mjs";
-import { ApplicationForm } from "@/pages/Influencers";
+import { ApplicationForm, ApplyView } from "@/pages/Apply";
 
 const user: Account = {
   status: "active", active: true, plan: "Mensal", endsAt: new Date(Date.now() + 24 * 86_400_000 - 3_600_000).toISOString(),
@@ -44,7 +44,7 @@ const screens: Record<string, Account> = {
 export default function Demo() {
   const { tela = "" } = useParams();
   const [data, setData] = useState(screens[tela]);
-  if (tela === "pedido") return <div className="wrap" style={{ paddingBlock: 60 }}><ApplicationForm send={async () => ({ ok: true, status: 200 })} /></div>;
+  if (tela === "pedido") return <ApplyView><ApplicationForm send={async () => ({ ok: true, status: 200 })} /></ApplyView>;
   if (!data) return null;
   return (
     <AccountView
