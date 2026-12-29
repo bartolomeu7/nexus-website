@@ -9,6 +9,9 @@ export type Application = {
   name: string; links: string[]; games: string; about: string; phone: string; agree: boolean;
   live: number | null | undefined; group: number | null | undefined; broadcast: number | null | undefined;
 };
+/** Arquivo para criação de conteúdo. `url` baixa; sem ela, o arquivo está fora do ar. */
+export type Material = { id: string; kind: string; title: string; notes: string; file: string; size: number; url: string | null; preview: string | null };
+export function fileSize(bytes: number): string;
 export const MAX_LINKS: number;
 export function checkApplication(f: Application): string;
 export function checkPayout(f: { name: string; cpf: string; pix: string }): string;

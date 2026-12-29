@@ -4,6 +4,7 @@ import { isReverificationCancelledError } from "@clerk/react/errors";
 import { AccountView } from "@/components/AccountView";
 import { Page } from "@/components/Page";
 import type { Account as Data } from "@/lib/account.mjs";
+import type { Material } from "@/lib/influencer.mjs";
 import { OFFLINE, useApi } from "@/lib/useApi";
 
 export default function Account() {
@@ -62,11 +63,17 @@ export default function Account() {
     return "";
   };
 
+  const loadMaterials = useCallback(async () => {
+    const r = await call("influencer/materials");
+    if (!r.ok) throw new Error(String(r.status));
+    return (await r.json()).materials as Material[];
+  }, [call]);
+
   const alert = error && <p role="alert">{error} <button type="button" onClick={load}>Tentar de novo</button></p>;
   if (data && user) {
     return (
       <AccountView
-        data={data} error={alert} busy={busy} release={release} savePayout={savePayout} manage={() => openUserProfile()}
+        data={data} error={alert} busy={busy} release={release} savePayout={savePayout} loadMaterials={loadMaterials} manage={() => openUserProfile()}
         person={{ name: user.fullName ?? "", email: user.primaryEmailAddress?.emailAddress ?? "", photo: user.hasImage ? user.imageUrl : undefined }}
       />
     );

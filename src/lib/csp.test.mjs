@@ -9,6 +9,8 @@ const csp = JSON.parse(read("../../vercel.json")).headers[0].headers.find((h) =>
 const rule = (name) => csp.split("; ").find((d) => d.startsWith(name + " ")).split(" ").slice(1);
 
 for (const name of ["script-src", "connect-src"]) assert.ok(rule(name).includes(host), `${name} sem ${host}`);
+// As prévias dos materiais vêm do mesmo armazenamento do APK.
+assert.ok(rule("img-src").some((s) => /^https:\/\/[a-z]+\.supabase\.co$/.test(s)), "img-src sem o armazenamento");
 assert.ok(!rule("connect-src").includes("https:"), "connect-src liberado para qualquer site");
 assert.ok(!rule("script-src").some((s) => s.startsWith("'unsafe-")), "script-src aceita script solto");
 console.log("csp: ok");

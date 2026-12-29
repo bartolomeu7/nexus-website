@@ -1,6 +1,6 @@
 // node src/lib/influencer.test.mjs — valor de comissão errado no site vira cobrança do influenciador.
 import assert from "node:assert/strict";
-import { checkApplication, checkPayout, commission, FIRST, RENEWAL, simulate } from "./influencer.mjs";
+import { checkApplication, checkPayout, commission, fileSize, FIRST, RENEWAL, simulate } from "./influencer.mjs";
 
 assert.deepEqual([2599, 6990, 25990].map((c) => commission(c, FIRST)), [779, 2097, 7797]);
 assert.deepEqual([2599, 6990, 25990].map((c) => commission(c, RENEWAL)), [129, 349, 1299]);
@@ -17,4 +17,5 @@ assert.match(checkApplication({ ...ok, agree: false }), /18 anos/);
 assert.match(checkApplication({ ...ok, phone: "1234" }), /WhatsApp/);
 assert.equal(checkPayout({ name: "Maria Silva", cpf: "111.222.333-44", pix: "maria@exemplo.com" }), "");
 assert.match(checkPayout({ name: "Maria", cpf: "11122233344", pix: "maria@exemplo.com" }), /nome completo/);
+assert.deepEqual([fileSize(100), fileSize(1572864)], ["1 KB", "1,5 MB"]);
 console.log("influenciador: ok");

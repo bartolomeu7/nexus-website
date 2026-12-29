@@ -1,8 +1,10 @@
 import { useState, type ReactNode } from "react";
 import { Smartphone } from "lucide-react";
 import { InfluencerPanel } from "@/components/InfluencerPanel";
+import { Materials } from "@/components/Materials";
 import { day, daysLeft, planText, type Account } from "@/lib/account.mjs";
 import { brl } from "@/lib/appData.mjs";
+import type { Material } from "@/lib/influencer.mjs";
 
 type Props = {
   data: Account;
@@ -13,6 +15,7 @@ type Props = {
   release: () => Promise<boolean>;
   manage: () => void;
   savePayout: (fields: { name: string; cpf: string; pix: string }) => Promise<string>;
+  loadMaterials: () => Promise<Material[]>;
 };
 
 function Device({ device, busy, release }: { device: Account["device"] } & Pick<Props, "busy" | "release">) {
@@ -84,8 +87,8 @@ function Overview({ data, busy, release, manage }: Props) {
 }
 
 export function AccountView(props: Props) {
-  const { data, person, error, savePayout } = props;
-  const [tab, setTab] = useState<"account" | "referrals">(data.influencer ? "referrals" : "account");
+  const { data, person, error, savePayout, loadMaterials } = props;
+  const [tab, setTab] = useState<"account" | "referrals" | "materials">(data.influencer ? "referrals" : "account");
   return (
     <div className="wrap acc">
       <header>
@@ -95,11 +98,14 @@ export function AccountView(props: Props) {
       {data.influencer && (
         <div className="tabs" role="group" aria-label="O que ver">
           <button type="button" aria-pressed={tab === "referrals"} onClick={() => setTab("referrals")}>Indicações</button>
+          <button type="button" aria-pressed={tab === "materials"} onClick={() => setTab("materials")}>Materiais</button>
           <button type="button" aria-pressed={tab === "account"} onClick={() => setTab("account")}>Minha conta</button>
         </div>
       )}
       {error}
-      {data.influencer && tab === "referrals" ? <InfluencerPanel data={data.influencer} save={savePayout} /> : <Overview {...props} />}
+      {data.influencer && tab === "referrals" ? <InfluencerPanel data={data.influencer} save={savePayout} />
+        : data.influencer && tab === "materials" ? <Materials load={loadMaterials} />
+        : <Overview {...props} />}
     </div>
   );
 }

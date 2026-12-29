@@ -18,6 +18,8 @@ const link = (text) => {
   }
 };
 
+export const fileSize = (bytes) => (bytes < 1048576 ? `${Math.max(1, Math.round(bytes / 1024))} KB` : `${(bytes / 1048576).toLocaleString("pt-BR", { maximumFractionDigits: 1 })} MB`);
+
 export const MAX_LINKS = 6;
 
 /** Confere antes de enviar, para o erro aparecer ao lado do campo. O servidor confere de novo. */

@@ -3,7 +3,7 @@ import { useState } from "react";
 import { useParams } from "react-router-dom";
 import { AccountView } from "@/components/AccountView";
 import type { Account } from "@/lib/account.mjs";
-import type { InfluencerPanel } from "@/lib/influencer.mjs";
+import type { InfluencerPanel, Material } from "@/lib/influencer.mjs";
 import { ApplicationForm, ApplyView } from "@/pages/Apply";
 
 const user: Account = {
@@ -34,6 +34,15 @@ const panel: InfluencerPanel = {
 const partner = { ...user, plan: "Influenciador", endsAt: null, payments: [] };
 const empty = { ...panel, people: [], months: [], next: { count: 0, cents: 0 }, payout: null, current: { ...panel.current, total_cents: 0, first: { count: 0, cents: 0 }, renewals: { count: 0, cents: 0 } } };
 
+const banner = (w: number, h: number) => `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}"><rect width="100%" height="100%" fill="#22d3ee"/><text x="50%" y="55%" text-anchor="middle" font-size="${h / 5}" font-family="sans-serif" font-weight="bold">Exemplo</text></svg>`)}`;
+const item = { notes: "", url: "#", preview: null };
+const materials: Material[] = [
+  { ...item, id: "1", kind: "Banner para TikTok", title: "Banner vertical", notes: "1080 x 1920. Coloque o seu código no espaço de baixo.", file: "banner-tiktok.png", size: 840_000, preview: banner(1080, 1920) },
+  { ...item, id: "2", kind: "Banner para YouTube", title: "Capa do canal", file: "capa-youtube.png", size: 1_900_000, preview: banner(2560, 1440) },
+  { ...item, id: "3", kind: "Layout para live no TikTok", title: "Layout com câmera em cima", notes: "Abra no OBS ou no TikTok Live Studio.", file: "layout-live-tiktok.zip", size: 18_300_000 },
+  { ...item, id: "4", kind: "Layout para live no TikTok", title: "Layout simples", file: "layout-simples.png", size: 400_000, preview: banner(1080, 1920) },
+];
+
 const screens: Record<string, Account> = {
   usuario: user,
   vencido: { ...user, status: "expired", active: false, endsAt: "2026-12-20T12:00:00Z", device: { bound: false, seenAt: null, nextSwapAt: null }, payments: [] },
@@ -50,6 +59,7 @@ export default function Demo() {
     <AccountView
       key={tela} data={data} busy={false} manage={() => {}} person={{ name: "Pessoa de Exemplo", email: "pessoa@exemplo.com" }}
       release={async () => { setData({ ...data, device: { bound: false, seenAt: null, nextSwapAt: null } }); return true; }}
+      loadMaterials={async () => materials}
       savePayout={async () => { setData({ ...data, influencer: { ...data.influencer!, payout: panel.payout } }); return ""; }}
     />
   );
