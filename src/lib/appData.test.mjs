@@ -13,6 +13,8 @@ const month = { id: "monthly", name: "Mensal", price_cents: 2599, duration_days:
 assert.deepEqual(readPlans({ plans: [month, { id: "influencer", name: "Influenciador", price_cents: 0, duration_days: null }] }), [month]);
 assert.deepEqual(readPlans("erro"), []);
 assert.equal(brl(2599), "R$ 25,99");
+assert.equal(brl(103950), "R$ 1.039,50");
+assert.equal(brl(123456789), "R$ 1.234.567,89");
 const year = { id: "annual", name: "Anual", price_cents: 25990, duration_days: 365 };
 assert.equal(planNote(month), "Acesso por 30 dias.");
 assert.equal(planNote(year), "Acesso por 365 dias. Sai a R$ 21,66 por mês.");

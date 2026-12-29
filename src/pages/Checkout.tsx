@@ -25,6 +25,7 @@ export default function Checkout() {
   const [paid, setPaid] = useState(false);
   const [name, setName] = useState("");
   const [cpf, setCpf] = useState("");
+  const [code, setCode] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [copied, setCopied] = useState(false);
@@ -89,6 +90,14 @@ export default function Checkout() {
     setBusy(true);
     setError("");
     try {
+      if (code.trim()) {
+        const invite = await api("referral", { code });
+        const why = await invite.json().catch(() => ({}));
+        if (!invite.ok && why.error !== "ja_indicado") {
+          setError(why.message ?? OFFLINE);
+          return setBusy(false);
+        }
+      }
       const r = await api("billing/create", { planId: plan!.id, payerName: name, payerDocument: cpf });
       const data = await r.json().catch(() => ({}));
       if (r.ok) {
@@ -184,6 +193,9 @@ export default function Checkout() {
                 {account?.status === "none" && <p>Ainda não usou o aplicativo? Dá para testar 15 dias grátis antes. O plano começa a contar hoje.</p>}
                 <label>Nome completo<input required minLength={3} maxLength={120} autoComplete="name" value={name} onChange={(e) => setName(e.target.value)} /></label>
                 <label>CPF<input required minLength={14} inputMode="numeric" autoComplete="off" placeholder="000.000.000-00" value={cpf} onChange={(e) => setCpf(maskCpf(e.target.value))} /></label>
+                {account?.referred === false && !account.payments.length && (
+                  <label>Código de convite (opcional)<input maxLength={20} autoComplete="off" autoCapitalize="characters" value={code} onChange={(e) => setCode(e.target.value)} /></label>
+                )}
                 <p className="small">Seu nome e CPF vão para a MisticPay gerar o Pix. Nós não guardamos o CPF.</p>
                 {error && <p role="alert">{error}</p>}
                 <button className="btn" disabled={busy}>{busy ? "Gerando o Pix..." : `Gerar Pix de ${brl(plan.price_cents)}`}</button>

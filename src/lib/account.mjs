@@ -4,6 +4,9 @@ const format = new Intl.DateTimeFormat("pt-BR", { timeZone: "America/Sao_Paulo",
 
 export const day = (iso) => format.format(new Date(iso));
 
+/** Dias que faltam, contando o de hoje. */
+export const daysLeft = (endsAt, now = Date.now()) => Math.max(0, Math.ceil((Date.parse(endsAt) - now) / DAY));
+
 export function planText({ status, active, plan, endsAt }, now = Date.now()) {
   if (!active) {
     return status === "none"
@@ -12,6 +15,6 @@ export function planText({ status, active, plan, endsAt }, now = Date.now()) {
   }
   const title = status === "trial" ? "Teste grátis" : `Plano ${plan ?? "ativo"}`;
   if (!endsAt) return { title, text: "Acesso completo, sem data para acabar." };
-  const left = Math.ceil((Date.parse(endsAt) - now) / DAY);
+  const left = daysLeft(endsAt, now);
   return { title, text: `Vai até ${day(endsAt)}. ${left === 1 ? "Falta 1 dia" : `Faltam ${left} dias`}.` };
 }

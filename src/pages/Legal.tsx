@@ -1,9 +1,10 @@
 import type { ReactNode } from "react";
 import { Page } from "@/components/Page";
+import { FIRST, RENEWAL } from "@/lib/influencer.mjs";
 import { contact, owner } from "@/lib/site";
 
 // Rascunho: descreve o que o site e o app fazem hoje. Ao mudar coleta de dados, login ou provedores, atualize aqui.
-const updated = "27 de dezembro de 2026";
+const updated = "28 de dezembro de 2026";
 const email = contact ? (
   <a className="underline underline-offset-4" href={`mailto:${contact}`}>{contact}</a>
 ) : (
@@ -105,6 +106,63 @@ export function Terms() {
   );
 }
 
+export function InfluencerTerms() {
+  return (
+    <Doc title="Termos do programa de influenciadores" lead="Como funcionam as indicações, as comissões e os pagamentos.">
+      <S title="1. Quem pode participar">
+        <p>Quem tem 18 anos ou mais, um canal próprio e CPF e conta com Pix no mesmo nome. Analisamos cada pedido e podemos recusar. Participar não cria emprego, sociedade nem exclusividade.</p>
+      </S>
+      <S title="2. O que conta como indicação">
+        <List
+          items={[
+            "A pessoa entrou na conta dela pelo seu link ou usou o seu código antes da primeira compra. O link vale por 30 dias no navegador em que foi aberto.",
+            "Cada pessoa conta para um influenciador só: o primeiro link ou código ligado à conta dela.",
+            "Não contam a sua própria conta, outras contas suas ou do mesmo aparelho e quem já tinha comprado um plano antes.",
+          ]}
+        />
+      </S>
+      <S title="3. Comissão">
+        <List
+          items={[
+            `Primeira compra do indicado: ${FIRST}% do valor pago, em qualquer plano.`,
+            `Cada compra seguinte da mesma pessoa: ${RENEWAL}% do valor pago, enquanto você estiver no programa.`,
+            "O teste grátis não gera comissão. O valor é arredondado para baixo, no centavo.",
+            "Se a compra for devolvida ou contestada, a comissão dela é cancelada. Se já tiver sido paga, o valor é descontado dos próximos pagamentos.",
+          ]}
+        />
+      </S>
+      <S title="4. Fechamento e pagamento">
+        <List
+          items={[
+            "Cada mês soma as compras confirmadas do dia 26 do mês anterior ao dia 25, no horário de Brasília. As compras a partir do dia 26 entram no mês seguinte.",
+            "O Pix sai no dia 30, ou no último dia de fevereiro. O valor de um mês fechado não muda.",
+            "O Pix só vai para uma chave no seu nome e CPF. Com dados errados ou faltando, o valor fica guardado até você corrigir.",
+            "A previsão mostrada no painel é uma conta de quanto pode entrar. Não é promessa de pagamento.",
+            "Os impostos sobre o que você recebe são de sua responsabilidade. Se a lei mandar reter algum valor, ele é descontado e informado.",
+          ]}
+        />
+      </S>
+      <S title="5. Como divulgar">
+        <List
+          items={[
+            "Diga sempre, de forma visível, que é publicidade.",
+            "Mostre só o que o aplicativo faz. Não prometa vantagem garantida nem que ninguém será punido pelo jogo.",
+            "Não mande spam, não compre anúncios com o nome Nexus QG sem combinar antes e não se passe por nós.",
+            "Não crie contas falsas e não ofereça dinheiro para alguém comprar pelo seu link.",
+          ]}
+        />
+      </S>
+      <S title="6. Saída do programa">
+        <p>Você pode sair quando quiser. Podemos encerrar a sua participação ou o programa. As comissões já confirmadas são pagas no fechamento seguinte, menos as que vierem de fraude ou de quebra destes termos.</p>
+        <p>Se a comissão ou as datas mudarem, avisamos antes no seu painel. A mudança vale só para compras feitas depois do aviso.</p>
+      </S>
+      <S title="7. Seus dados">
+        <p>Pedimos CPF e chave Pix só depois da aprovação, para pagar você. A <a className="underline underline-offset-4" href="/privacy">Política de Privacidade</a> explica como eles são guardados. Os <a className="underline underline-offset-4" href="/terms">Termos de Uso</a> também valem para o programa.</p>
+      </S>
+    </Doc>
+  );
+}
+
 export function Privacy() {
   return (
     <Doc title="Política de Privacidade" lead="Quais dados guardamos, para quê e como você controla isso.">
@@ -132,6 +190,8 @@ export function Privacy() {
             "Ao compartilhar uma HUD: uma cópia dela, com os macros e a HUD de veículo, ligada a um código. Quem usa o código recebe a cópia sem saber de qual conta ela veio, mas vê os nomes que você deu.",
             "Na compra: plano, valor, data e situação do pagamento. O nome completo e o CPF que você digita são repassados à MisticPay para gerar o Pix e não ficam no nosso banco de dados.",
             "Se você for influenciador parceiro e autorizar: nome público, foto da conta, descrição e links das suas redes, mostrados neste site até você pedir para tirar.",
+            "Ao pedir para entrar no programa de influenciadores: nome e link do canal, WhatsApp e o que você contar sobre ele. Depois de aprovado: nome completo, CPF e chave Pix, guardados com criptografia e usados só para pagar as comissões.",
+            "Se você entrou pelo link ou código de um influenciador: qual foi ele e quando. Ele vê as duas primeiras letras do seu nome, a data, a situação do plano e a comissão, e não vê o seu e-mail.",
             "Para segurança: sessões, aparelhos usados e tentativas de acesso.",
           ]}
         />
@@ -143,14 +203,14 @@ export function Privacy() {
       <S title="5. Para que usamos e com que base legal">
         <List
           items={[
-            "Criar e manter a sua conta, liberar o teste grátis e o plano, receber pagamentos, guardar as suas HUDs e macros e entregar as que você compartilha: execução do contrato (art. 7º, V).",
+            "Criar e manter a sua conta, liberar o teste grátis e o plano, receber pagamentos, guardar as suas HUDs e macros, entregar as que você compartilha e pagar as comissões de influenciador: execução do contrato (art. 7º, V).",
             "Mostrar o perfil de influenciador e enviar novidades: seu consentimento (art. 7º, I), que você pode retirar.",
             "Proteger o serviço, evitar abusos e cumprir a lei: legítimo interesse (art. 7º, IX) e obrigação legal (art. 7º, II).",
           ]}
         />
       </S>
       <S title="6. Cookies">
-        <p>Usamos apenas os cookies e o armazenamento do navegador necessários para o login, a segurança e a sua preferência de tema. Não usamos publicidade nem ferramentas de análise de audiência.</p>
+        <p>Usamos apenas os cookies e o armazenamento do navegador necessários para o login, a segurança, a sua preferência de tema e para lembrar por 30 dias o código do influenciador que indicou você. Não usamos publicidade nem ferramentas de análise de audiência.</p>
       </S>
       <S title="7. Com quem compartilhamos">
         <p>Com a Clerk (login e contas), a Vercel (hospedagem), a Supabase (banco de dados e arquivo do aplicativo) e os fornecedores delas; com a MisticPay, quando você compra um plano; e com o Google ou a Microsoft, se você escolher entrar por eles. Esses serviços podem tratar dados fora do Brasil, inclusive nos Estados Unidos (art. 33). Não vendemos dados.</p>
@@ -163,6 +223,7 @@ export function Privacy() {
             "Códigos compartilhados: não vencem sozinhos. Apagar a HUD não apaga o código; para isso, peça pelo contato acima.",
             "Conta: você pode excluir aqui no site. Entre, toque na sua foto e abra Gerenciar conta, Segurança, Excluir conta. Isso apaga o seu login.",
             "Antes de excluir a conta, exclua as suas HUDs e os seus macros no aplicativo. O que tiver ficado no nosso banco de dados, como códigos e dados do plano, é apagado quando você pedir pelo contato acima.",
+            "Dados de influenciador: CPF e chave Pix ficam enquanto você estiver no programa. Os registros do que foi pago ficam pelo prazo que a lei exige.",
             "Mesmo depois da exclusão, guardamos o que a lei manda, como registros de acesso e de pagamento, e a ligação entre o aparelho e a primeira conta usada nele, para o teste grátis não ser repetido.",
           ]}
         />

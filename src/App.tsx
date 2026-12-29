@@ -1,6 +1,8 @@
+import { lazy, Suspense } from "react";
 import { Route, Routes } from "react-router-dom";
 import { ClerkProvider } from "@clerk/react";
 import { ptBR } from "@clerk/localizations";
+import { Referral } from "@/components/Referral";
 import { RouteSeo } from "@/components/RouteSeo";
 import { Layout } from "@/components/Layout";
 import Home from "@/pages/Home";
@@ -11,22 +13,27 @@ import Features from "@/pages/Features";
 import { Blog, Post } from "@/pages/Blog";
 import Help from "@/pages/Help";
 import Influencers from "@/pages/Influencers";
-import { Privacy, Terms } from "@/pages/Legal";
+import { InfluencerTerms, Privacy, Terms } from "@/pages/Legal";
 import "./App.css";
 import "./landing.css";
 
+// Telas com dados inventados, só no computador: o build publicado não leva este arquivo.
+const Demo = import.meta.env.DEV ? lazy(() => import("@/pages/Demo")) : null;
 const clerkKey = import.meta.env.VITE_CLERK_PUBLISHABLE_KEY;
 
 export default function App() {
   return (
     <ClerkProvider publishableKey={clerkKey} localization={ptBR} telemetry={false}>
       <RouteSeo />
+      <Referral />
       <Routes>
         <Route element={<Layout />}>
           <Route index element={<Home />} />
           <Route path="recursos" element={<Features />} />
           <Route path="comprar" element={<Checkout />} />
           <Route path="influenciadores" element={<Influencers />} />
+          <Route path="influenciadores/termos" element={<InfluencerTerms />} />
+          {Demo && <Route path="demo/:tela" element={<Suspense><Demo /></Suspense>} />}
           <Route path="ajuda" element={<Help />} />
           <Route path="blog" element={<Blog />} />
           <Route path="blog/:slug" element={<Post />} />

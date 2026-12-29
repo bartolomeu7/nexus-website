@@ -1,16 +1,18 @@
 import { useCallback, useEffect, useState } from "react";
-import { SignInButton, useAuth } from "@clerk/react";
+import { SignInButton, useAuth, useClerk, useReverification, useUser } from "@clerk/react";
+import { isReverificationCancelledError } from "@clerk/react/errors";
+import { AccountView } from "@/components/AccountView";
 import { Page } from "@/components/Page";
-import { day, planText, type Account as Data } from "@/lib/account.mjs";
-import { brl } from "@/lib/appData.mjs";
+import type { Account as Data } from "@/lib/account.mjs";
 import { OFFLINE, useApi } from "@/lib/useApi";
 
 export default function Account() {
   const { isLoaded, isSignedIn } = useAuth();
+  const { user } = useUser();
+  const { openUserProfile } = useClerk();
   const call = useApi();
   const [data, setData] = useState<Data | null>(null);
   const [error, setError] = useState("");
-  const [asking, setAsking] = useState(false);
   const [busy, setBusy] = useState(false);
 
   const load = useCallback(async () => {
@@ -31,87 +33,55 @@ export default function Account() {
 
   const release = async () => {
     setBusy(true);
+    let done = false;
     try {
       const r = await call("device", { action: "unbind" });
       // 429 = limite de trocas: a conta recarregada já mostra a data.
       if (!r.ok && r.status !== 429) throw new Error(String(r.status));
-      setAsking(false);
       await load();
+      done = true;
     } catch {
       setError(OFFLINE);
     }
     setBusy(false);
+    return done;
   };
 
-  const plan = data && planText(data);
+  // O servidor recusa se o login não foi confirmado há pouco; o Clerk abre a confirmação e repete o envio.
+  const sendPayout = useReverification(async (fields: unknown): Promise<{ ok?: boolean; message?: string }> =>
+    (await call("influencer/payout", fields, true)).json());
+
+  const savePayout = async (fields: unknown) => {
+    try {
+      const r = await sendPayout(fields);
+      if (!r?.ok) return r?.message ?? OFFLINE;
+    } catch (e) {
+      return isReverificationCancelledError(e) ? "Confirme o login para salvar os dados." : OFFLINE;
+    }
+    await load();
+    return "";
+  };
+
+  const alert = error && <p role="alert">{error} <button type="button" onClick={load}>Tentar de novo</button></p>;
+  if (data && user) {
+    return (
+      <AccountView
+        data={data} error={alert} busy={busy} release={release} savePayout={savePayout} manage={() => openUserProfile()}
+        person={{ name: user.fullName ?? "", email: user.primaryEmailAddress?.emailAddress ?? "", photo: user.hasImage ? user.imageUrl : undefined }}
+      />
+    );
+  }
   return (
     <Page title="Minha conta" lead="Seu plano, seu aparelho e suas compras.">
       <div className="account">
-        {error && (
-          <p role="alert">{error} <button type="button" onClick={load}>Tentar de novo</button></p>
-        )}
+        {alert}
         {isLoaded && !isSignedIn && (
           <>
             <p>Entre com a mesma conta que você usa no aplicativo.</p>
             <SignInButton mode="modal"><button type="button" className="btn">Entrar</button></SignInButton>
           </>
         )}
-        {(!isLoaded || (isSignedIn && !data && !error)) && <p role="status">Carregando...</p>}
-
-        {data && plan && (
-          <>
-            <section>
-              <h2>Plano</h2>
-              <p className="value">{plan.title}</p>
-              <p>{plan.text}</p>
-              {(!data.active || data.endsAt) && (
-                <a className="btn" href="/comprar">{data.active && data.status !== "trial" ? "Renovar plano" : "Comprar plano"}</a>
-              )}
-            </section>
-
-            <section>
-              <h2>Aparelho</h2>
-              {data.device.bound ? (
-                <>
-                  <p className="value">1 aparelho vinculado</p>
-                  {data.device.seenAt && <p>Último uso em {day(data.device.seenAt)}.</p>}
-                  {data.device.nextSwapAt ? (
-                    <p>Você já trocou de aparelho há pouco. A próxima troca abre em {day(data.device.nextSwapAt)}.</p>
-                  ) : asking ? (
-                    <div className="ask">
-                      <p>O celular atual perde o acesso em até 6 horas. Depois disso, a próxima troca só abre em 30 dias.</p>
-                      <button type="button" className="btn" disabled={busy} onClick={release}>{busy ? "Liberando..." : "Liberar aparelho"}</button>
-                      <button type="button" className="btn line" disabled={busy} onClick={() => setAsking(false)}>Cancelar</button>
-                    </div>
-                  ) : (
-                    <button type="button" className="btn line" onClick={() => setAsking(true)}>Trocar de celular</button>
-                  )}
-                </>
-              ) : (
-                <>
-                  <p className="value">Nenhum aparelho vinculado</p>
-                  <p>Abra o aplicativo no celular que você vai usar e entre com esta conta. O primeiro que abrir fica vinculado.</p>
-                </>
-              )}
-            </section>
-
-            <section>
-              <h2>Compras</h2>
-              {data.payments.length ? (
-                <ul>
-                  {data.payments.map((p) => (
-                    <li key={p.id}>
-                      <span>{p.plan ?? "Plano"}{p.paidAt && <small>{day(p.paidAt)}</small>}</span>
-                      <span>{brl(p.amount_cents)}{p.status === "refunded" && <small>Devolvido</small>}</span>
-                    </li>
-                  ))}
-                </ul>
-              ) : (
-                <p>Você ainda não comprou nenhum plano.</p>
-              )}
-            </section>
-          </>
-        )}
+        {(!isLoaded || (isSignedIn && !error)) && <p role="status">Carregando...</p>}
       </div>
     </Page>
   );

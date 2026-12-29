@@ -42,8 +42,12 @@
   "installCommand": "npm ci",
   "rewrites": [
     {
-      "source": "/api/app/:name(mobile|plans|influencers|account|device)",
+      "source": "/api/app/:name(mobile|plans|influencers|account|device|referral)",
       "destination": "https://api.nexusqg.tech/api/app/:name"
+    },
+    {
+      "source": "/api/app/influencer/:name(apply|payout)",
+      "destination": "https://api.nexusqg.tech/api/app/influencer/:name"
     },
     {
       "source": "/api/app/billing/:name(create|verify)",

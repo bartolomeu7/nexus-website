@@ -23,7 +23,7 @@ export function readInfluencers(body) {
 }
 
 // À mão, e não com Intl: o servidor e o navegador precisam gerar o mesmo texto.
-export const brl = (cents) => `R$ ${(cents / 100).toFixed(2).replace(".", ",")}`;
+export const brl = (cents) => `R$ ${(cents / 100).toFixed(2).replace(".", ",").replace(/\B(?=(\d{3})+,)/g, ".")}`;
 
 const months = (plan) => Math.max(1, Math.round(plan.duration_days / 30));
 export const perMonth = (plan) => Math.round(plan.price_cents / months(plan));

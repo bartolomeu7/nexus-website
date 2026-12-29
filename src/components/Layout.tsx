@@ -5,17 +5,9 @@ import { Show, SignInButton, UserButton } from "@clerk/react";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Logo } from "@/components/Brand";
 import { nav } from "@/lib/site";
-import { useInfluencers } from "@/lib/useAppData";
-
-/** Influenciadores só entra no menu quando existe algum perfil publicado. */
-function useNav() {
-  const people = useInfluencers();
-  return people.length ? [...nav, { href: "/influenciadores", label: "Influenciadores" }] : nav;
-}
 
 function Navbar() {
   const [open, setOpen] = useState(false);
-  const items = useNav();
   const link = "px-3 py-3 rounded-md text-lg text-muted-foreground transition-colors hover:text-foreground";
   return (
     <header className="top">
@@ -25,7 +17,7 @@ function Navbar() {
         </Link>
 
         <nav aria-label="Principal">
-          {items.map((n) => (
+          {nav.map((n) => (
             <a key={n.href} href={n.href}>{n.label}</a>
           ))}
         </nav>
@@ -53,7 +45,7 @@ function Navbar() {
                 </SheetTitle>
               </SheetHeader>
               <nav aria-label="Principal (celular)" className="mt-6 flex flex-col gap-1">
-                {[...items, { href: "/conta", label: "Minha conta" }, { href: "/#baixar", label: "Baixar grátis" }].map((n) => (
+                {[...nav, { href: "/conta", label: "Minha conta" }, { href: "/#baixar", label: "Baixar grátis" }].map((n) => (
                   <a key={n.href} href={n.href} onClick={() => setOpen(false)} className={link}>{n.label}</a>
                 ))}
               </nav>
@@ -71,7 +63,7 @@ function Footer() {
       <div className="wrap">
         <Logo />
         <nav aria-label="Rodapé">
-          {useNav().map((n) => (
+          {[...nav, { href: "/influenciadores", label: "Influenciadores" }].map((n) => (
             <a key={n.href} href={n.href}>{n.label}</a>
           ))}
           <a href="/conta">Minha conta</a>

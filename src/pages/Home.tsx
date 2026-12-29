@@ -116,6 +116,13 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="s invite" id="influenciadores">
+        <div className="wrap">
+          <div><h2>Estamos em busca de influenciadores</h2><p>Você joga no celular e gosta de mostrar suas partidas? Venha apresentar o Nexus QG ao seu público e crescer com a gente.</p></div>
+          <a className="btn line" href="/influenciadores">Tenho interesse</a>
+        </div>
+      </section>
+
       <section className="close" id="baixar">
         <div className="wrap">
           <div><h2>Comece com 15 dias grátis</h2><p>Abra nexusqg.tech no celular, baixe o aplicativo e autorize a instalação. O teste vale para a primeira conta usada em cada aparelho.</p></div>
