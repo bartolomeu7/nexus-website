@@ -4,7 +4,7 @@ import { FIRST, RENEWAL } from "@/lib/influencer.mjs";
 import { contact, owner } from "@/lib/site";
 
 // Rascunho: descreve o que o site e o app fazem hoje. Ao mudar coleta de dados, login ou provedores, atualize aqui.
-const updated = "28 de dezembro de 2026";
+const updated = "29 de dezembro de 2026";
 const email = contact ? (
   <a className="underline underline-offset-4" href={`mailto:${contact}`}>{contact}</a>
 ) : (
@@ -51,7 +51,7 @@ export function Terms() {
         <List
           items={[
             "O teste grátis dura 15 dias e vale para a primeira conta usada em cada aparelho. Depois dele, o aplicativo precisa de um plano ativo.",
-            "O preço é o mostrado no site ou no aplicativo na hora da compra. O pagamento é por Pix, processado pela MisticPay, e o plano fica na conta usada na compra.",
+            "O preço é o mostrado no site ou no aplicativo na hora da compra. O pagamento é por Pix, processado pela MisticPay ou pela SyncPay, e o plano fica na conta usada na compra.",
             "Não há renovação automática. Quem compra antes de o acesso acabar soma os dias novos aos que faltam.",
             "Cada conta funciona em um aparelho por vez. Você pode trocar de aparelho 1 vez a cada 30 dias, no aplicativo ou em Minha conta.",
             "Você pode desistir da compra em até 7 dias e receber o valor de volta, como garante o artigo 49 do Código de Defesa do Consumidor. Peça pelo contato acima.",
@@ -171,7 +171,7 @@ export function Privacy() {
           items={[
             "O que você digita, a imagem da sua tela e os seus toques durante o jogo não são enviados a nós.",
             "A partir da versão 2.5 do aplicativo, as HUDs e os macros que você monta ficam guardados na sua conta.",
-            "O CPF da compra vai para a MisticPay gerar o Pix e não fica no nosso banco de dados.",
+            "O CPF da compra vai para a MisticPay ou a SyncPay gerar o Pix e não fica no nosso banco de dados.",
             "Não vendemos dados e não mostramos publicidade.",
           ]}
         />
@@ -188,7 +188,7 @@ export function Privacy() {
             "No aplicativo: o identificador do aparelho (Android ID), a data do último uso e da última troca de aparelho, a versão e a assinatura do aplicativo instalado.",
             "HUDs e macros, a partir da versão 2.5: o nome, a posição dos botões, as teclas, os ajustes, o jogo e os toques que você gravou ou posicionou em cada macro. A HUD de veículo entra junto.",
             "Ao compartilhar uma HUD: uma cópia dela, com os macros e a HUD de veículo, ligada a um código. Quem usa o código recebe a cópia sem saber de qual conta ela veio, mas vê os nomes que você deu.",
-            "Na compra: plano, valor, data e situação do pagamento. O nome completo e o CPF que você digita são repassados à MisticPay para gerar o Pix e não ficam no nosso banco de dados.",
+            "Na compra: plano, valor, data e situação do pagamento. O nome completo e o CPF que você digita são repassados à MisticPay ou à SyncPay, a que estiver em uso, para gerar o Pix. A SyncPay recebe também o e-mail da conta. O CPF e o nome digitados não ficam no nosso banco de dados.",
             "Se você for influenciador parceiro e autorizar: nome público, foto da conta, descrição e links das suas redes, mostrados neste site até você pedir para tirar.",
             "Ao pedir para entrar no programa de influenciadores: nome do canal, links das suas redes, jogos, tamanho do seu público nas lives e no WhatsApp, telefone de contato e o que você contar sobre o canal. Depois de aprovado: nome completo, CPF e chave Pix, guardados com criptografia e usados só para pagar as comissões.",
             "Se você entrou pelo link ou código de um influenciador: qual foi ele e quando. Ele vê as duas primeiras letras do seu nome, a data, a situação do plano e a comissão, e não vê o seu e-mail.",
@@ -213,7 +213,7 @@ export function Privacy() {
         <p>Usamos apenas os cookies e o armazenamento do navegador necessários para o login, a segurança, a sua preferência de tema e para lembrar por 30 dias o código do influenciador que indicou você. Não usamos publicidade nem ferramentas de análise de audiência.</p>
       </S>
       <S title="7. Com quem compartilhamos">
-        <p>Com a Clerk (login e contas), a Vercel (hospedagem), a Supabase (banco de dados e arquivo do aplicativo) e os fornecedores delas; com a MisticPay, quando você compra um plano; e com o Google ou a Microsoft, se você escolher entrar por eles. Esses serviços podem tratar dados fora do Brasil, inclusive nos Estados Unidos (art. 33). Não vendemos dados.</p>
+        <p>Com a Clerk (login e contas), a Vercel (hospedagem), a Supabase (banco de dados e arquivo do aplicativo) e os fornecedores delas; com a MisticPay ou a SyncPay, quando você compra um plano; e com o Google ou a Microsoft, se você escolher entrar por eles. Esses serviços podem tratar dados fora do Brasil, inclusive nos Estados Unidos (art. 33). Não vendemos dados.</p>
         <p>Pessoas autorizadas da {owner} veem nome, e-mail, datas, plano e aparelho vinculado das contas em um painel restrito. As HUDs e os macros não aparecem nesse painel, mas ficam no banco de dados que administramos.</p>
       </S>
       <S title="8. Por quanto tempo guardamos e como apagar">

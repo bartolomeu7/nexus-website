@@ -150,7 +150,7 @@ export default function Checkout() {
           {idle
             ? <button type="button" className="btn line" onClick={() => { setIdle(false); check(); }}>Já paguei</button>
             : <p className="wait" role="status">Aguardando o pagamento</p>}
-          <p className="small">Pode fechar esta página depois de pagar: o plano é liberado do mesmo jeito. O pagamento é processado pela MisticPay.</p>
+          <p className="small">Pode fechar esta página depois de pagar: o plano é liberado do mesmo jeito. O pagamento é processado pela MisticPay ou pela SyncPay.</p>
           <button type="button" className="text" onClick={() => setCharge(null)}>Voltar e trocar de plano</button>
         </div>
       </Page>
@@ -196,7 +196,7 @@ export default function Checkout() {
                 {account?.referred === false && !account.payments.length && (
                   <label>Código de convite (opcional)<input maxLength={20} autoComplete="off" autoCapitalize="characters" value={code} onChange={(e) => setCode(e.target.value)} /></label>
                 )}
-                <p className="small">Seu nome e CPF vão para a MisticPay gerar o Pix. Nós não guardamos o CPF.</p>
+                <p className="small">Seu nome e CPF vão para a MisticPay ou a SyncPay gerar o Pix. A SyncPay recebe também o e-mail da conta. Nós não guardamos o CPF.</p>
                 {error && <p role="alert">{error}</p>}
                 <button className="btn" disabled={busy}>{busy ? "Gerando o Pix..." : `Gerar Pix de ${brl(plan.price_cents)}`}</button>
               </>
