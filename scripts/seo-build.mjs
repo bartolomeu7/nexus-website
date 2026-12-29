@@ -76,6 +76,22 @@ function head(path, m) {
   return lines.join("\n    ");
 }
 
+// Padrão dos textos do blog, descrito em src/posts.tsx.
+function checkPost(path, m, html) {
+  const body = html.match(/<article class="post">([\s\S]*?)<aside>/)[1];
+  const size = body.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().length;
+  const rules = [
+    ["caracteres no texto", size, 2000, 6000],
+    ["subtítulos", body.split("<h2").length - 1, 4, 12],
+    ["links para o site", body.split('href="/').length - 1, 2, 20],
+    ["caracteres no título", m.title.length, 40, 60],
+    ["caracteres na descrição", m.description.length, 110, 155],
+  ];
+  const bad = rules.filter(([, n, min, max]) => n < min || n > max).map(([name, n, min, max]) => `${name}: ${n} (de ${min} a ${max})`);
+  if (bad.length) throw new Error(`[seo] ${path} fora do padrão: ${bad.join("; ")}`);
+  console.log(`[seo] ${size} caracteres em ${path}`);
+}
+
 const block = /<!--seo:start-->[\s\S]*?<!--seo:end-->/;
 const page = (seoHead, path) => base.replace(block, `<!--seo:start-->
     ${seoHead}
@@ -85,6 +101,7 @@ for (const [path, m] of Object.entries(seo.routes)) {
   const html = page(head(path, m), path);
   // Texto cadastrado sem corpo em src/posts.tsx sairia como página vazia.
   if (m.published && !/<article[\s\S]*<h2/.test(html)) throw new Error(`[seo] ${path} sem texto em src/posts.tsx`);
+  if (m.published) checkPost(path, m, html);
   if (path === "/") writeFileSync(join(dist, "index.html"), html);
   else {
     mkdirSync(join(dist, path), { recursive: true });

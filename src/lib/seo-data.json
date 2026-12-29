@@ -4,11 +4,11 @@
     "/": {
       "title": "Nexus QG Mobile: teclado e mouse no celular sem root",
       "description": "Mobilador para Android: jogue com teclado e mouse em Free Fire, PUBG Mobile e CoD Mobile. Sem root no Android 11 ou mais novo. Teste grátis por 15 dias.",
-      "lastmod": "2026-12-27"
+      "lastmod": "2026-12-28"
     },
     "/recursos": {
       "title": "Recursos do Nexus QG Mobile: editor, mira e macros",
-      "description": "Editor de teclas, mira, macros, modo veículo e HUD salva na conta: veja tudo o que o Nexus QG Mobile faz no Android.",
+      "description": "Editor de teclas, mira, macros, teclas de veículo e HUD salva na conta: veja tudo o que o Nexus QG Mobile faz no Android.",
       "lastmod": "2026-12-28"
     },
     "/ajuda": {
@@ -19,6 +19,12 @@
     "/blog": {
       "title": "Blog: teclado e mouse no celular – Nexus QG Mobile",
       "description": "Guias para jogar com teclado e mouse no celular: como ligar, ativar sem root e resolver os problemas mais comuns.",
+      "lastmod": "2026-12-28"
+    },
+    "/blog/dirigir-no-cod-mobile-com-teclado-e-mouse": {
+      "title": "Como dirigir no CoD Mobile com teclado e mouse no celular",
+      "description": "Monte as teclas de carro, moto e helicóptero no CoD Mobile. Na versão 2.6.1 do Nexus QG, elas funcionam junto com a HUD de combate.",
+      "published": "2026-12-28",
       "lastmod": "2026-12-28"
     },
     "/blog/nexus-qg-2-6-roda-de-granadas": {

@@ -1,8 +1,65 @@
 import type { ReactNode } from "react";
 
 // Corpo de cada texto do blog. Título, descrição e datas ficam em src/lib/seo-data.json, na rota de mesmo nome.
+// Padrão de cada texto (a montagem do site recusa fora disso, ver scripts/seo-build.mjs): 2.000 a 6.000 caracteres, 4 subtítulos
+// ou mais, 2 links para outras páginas do site ou mais, título de 40 a 60 e descrição de 110 a 155.
+// Título e subtítulos usam as palavras que a pessoa digita no Google. Faltou tamanho? Responda outra dúvida, não repita.
 // Só entra aqui o que o app faz ou o que a documentação do Android confirma. Nada de promessa sobre banimento.
 export const posts: Record<string, ReactNode> = {
+  "/blog/dirigir-no-cod-mobile-com-teclado-e-mouse": (
+    <>
+      <p>Para dirigir no Call of Duty Mobile com teclado e mouse, cada tecla precisa tocar no botão certo do jogo: entrar, trocar de lugar, frear e buzinar. A versão 2.6.1 do Nexus QG Mobile deixa isso mais simples. As teclas de veículo funcionam junto com as de combate, sem trocar de HUD no meio da partida.</p>
+
+      <h2>O que mudou na versão 2.6.1</h2>
+      <p>Antes, a tecla de entrar no carro trocava a HUD inteira. Se ela também abrisse portas, a HUD de combate sumia na hora errada. Agora:</p>
+      <ul>
+        <li><strong>A HUD não troca mais:</strong> a pé ou no carro, suas teclas são as mesmas.</li>
+        <li><strong>O F serve para tudo:</strong> a mesma tecla pode entrar, sair e abrir porta.</li>
+        <li><strong>O direcional dirige:</strong> o W, A, S e D do personagem também controla o veículo.</li>
+        <li><strong>O F9 saiu:</strong> ele ligava e desligava a HUD de veículo, e não é mais preciso.</li>
+      </ul>
+
+      <h2>Como configurar as teclas de carro, moto e helicóptero</h2>
+      <ol>
+        <li>Abra o jogo pelo Nexus QG, toque no botão flutuante e em <strong>Editar</strong>.</li>
+        <li>Toque em <strong>Veículo</strong>. Entrar, Sair e Trocar lugar já vêm na tela.</li>
+        <li>Arraste cada um para cima do botão do jogo.</li>
+        <li>Se quiser, adicione Acelerar, Freio, Buzina, Subir e Descer pela lista à esquerda.</li>
+        <li>Toque em <strong>Salvar</strong>.</li>
+      </ol>
+      <p>As posições iniciais seguem o Call of Duty Mobile. Em outro jogo, como PUBG Mobile ou Free Fire, você só precisa arrastar mais.</p>
+
+      <h2>Teclas de veículo que já vêm prontas</h2>
+      <table>
+        <thead><tr><th scope="col">Tecla inicial</th><th scope="col">Ação</th></tr></thead>
+        <tbody>
+          <tr><td>F</td><td>Entrar e sair</td></tr>
+          <tr><td>Alt esquerdo</td><td>Trocar de lugar</td></tr>
+          <tr><td>W A S D</td><td>Direção, se for o direcional da sua HUD</td></tr>
+          <tr><td>Shift</td><td>Acelerar, se você adicionar</td></tr>
+          <tr><td>Espaço</td><td>Freio, se você adicionar</td></tr>
+          <tr><td>G</td><td>Buzina, se você adicionar</td></tr>
+          <tr><td>E e Q</td><td>Subir e descer no helicóptero, se você adicionar</td></tr>
+        </tbody>
+      </table>
+      <p>Para trocar uma tecla, toque no botão e aperte a nova no teclado.</p>
+
+      <h2>Como usar a mesma tecla em vários botões</h2>
+      <p>A tecla toca em todos os botões em que ela está, ao mesmo tempo. Isso serve para entrar e sair, que não aparecem juntos no jogo. Se dois botões aparecem ao mesmo tempo, toque na engrenagem em cima da tecla e deixe um no aperto rápido e o outro no aperto longo. A Ajuda explica o <a href="/ajuda#tecla-repetida">tempo de segurar a tecla</a>.</p>
+
+      <h2>O freio ou o acelerador não funciona: o que fazer</h2>
+      <p>No jogo, alguns botões de dirigir ficam no mesmo lugar de botões de combate. Se os dois tocassem, frear a pé poderia atirar. Por isso, o app não toca no botão de veículo que está em cima de um botão de combate de outra tecla. Ao salvar, ele diz quais são.</p>
+      <p>Para usar esse botão, mude ele de lugar na HUD do próprio jogo e leve a tecla para o lugar novo, em <strong>Veículo</strong>.</p>
+
+      <h2>Quem já usava a HUD de veículo</h2>
+      <p>Suas teclas continuam como você deixou e passam a funcionar junto com o combate. Depois de atualizar, abra o editor e toque em <strong>Salvar</strong> para ver se algum botão precisa mudar de lugar.</p>
+
+      <h2>Como atualizar o Nexus QG</h2>
+      <p>Abra o app com internet: ele avisa quando há versão nova. Você também pode <a href="/#baixar">baixar pelo site</a> e instalar por cima. Se é a sua primeira vez, veja <a href="/blog/teclado-e-mouse-no-celular-sem-root">como jogar com teclado e mouse no celular sem root</a>. O passo a passo dos veículos também está na <a href="/ajuda#veiculo">Ajuda</a>.</p>
+      <p>Teste no treinamento antes de jogar. E vale o lembrete de sempre: cada jogo tem as próprias regras e pode punir o uso de teclado, mouse, macro ou mapeador.</p>
+    </>
+  ),
+
   "/blog/nexus-qg-2-6-roda-de-granadas": (
     <>
       <p>Alguns jogos, como o Call of Duty Mobile, abrem uma roda quando você segura o botão da granada. No teclado, a roda abria, mas não dava para escolher sem encostar o dedo na tela. A versão 2.6 do Nexus QG Mobile passa essa escolha para o mouse.</p>
@@ -26,9 +83,17 @@ export const posts: Record<string, ReactNode> = {
       </ol>
       <p>Um aperto rápido continua sendo um toque normal no botão. Enquanto você segura, a câmera para, porque o mouse está na roda.</p>
 
+      <h2>A roda não abre: o que conferir</h2>
+      <ul>
+        <li>O botão precisa estar em cima da granada do jogo. Se você mudou a HUD do jogo, arraste de novo.</li>
+        <li>A tecla não pode estar em outro botão ou macro. As duas juntas podem impedir a roda de abrir.</li>
+        <li>O mouse precisa estar preso na mira.</li>
+      </ul>
+      <p>O passo a passo completo está na <a href="/ajuda#granadas">Ajuda</a>.</p>
+
       <h2>Câmera presa ao entrar no carro</h2>
       <p>Em algumas partidas, a câmera não girava logo depois de entrar no carro ou na moto. O jogo trocava de tela e ignorava o toque da mira que já estava lá. Agora o app encosta esse toque de novo logo depois que você entra.</p>
-      <p>No <a href="/ajuda#veiculo">modo veículo</a>, o ajuste já vem ligado. Se você dirige com a HUD de combate, avise o app qual é a tecla:</p>
+      <p>Nas teclas da página <a href="/ajuda#veiculo">Veículo</a>, o ajuste já vem ligado. Se você entra com uma tecla da HUD de combate, avise o app qual é:</p>
       <ol>
         <li>No editor, segure o dedo na tecla que entra no carro.</li>
         <li>Marque <strong>Esta tecla entra no carro ou na moto</strong> e toque em <strong>OK</strong>.</li>
@@ -46,6 +111,7 @@ export const posts: Record<string, ReactNode> = {
 
   "/blog/nexus-qg-2-5-modo-veiculo": (
     <>
+      <p><strong>Mudou na versão 2.6.1:</strong> a HUD não troca mais ao entrar no veículo, e o F9 saiu. <a href="/blog/dirigir-no-cod-mobile-com-teclado-e-mouse">Veja como funciona agora</a>. As partes sobre veículo abaixo valem só para as versões 2.5 e 2.6.</p>
       <p>A pé, o F abre a porta e o Shift corre. Dentro do carro, os botões da tela são outros, e as teclas de combate caem no lugar errado. A versão 2.5 do Nexus QG Mobile resolve isso com uma HUD separada, só para dirigir.</p>
 
       <h2>Como montar o modo veículo</h2>
@@ -154,7 +220,7 @@ export const posts: Record<string, ReactNode> = {
 
   "/blog/ativar-depuracao-sem-fio": (
     <>
-      <p>A Depuração sem fio é uma opção do Android 11 ou mais novo que fica escondida nas Opções do desenvolvedor. É ela que permite ativar um mapeador de teclado e mouse sem root, direto no celular. Em alguns aparelhos o nome é Depuração por Wi-Fi.</p>
+      <p>A Depuração sem fio é uma opção do Android 11 ou mais novo que fica escondida nas Opções do desenvolvedor. É ela que permite <a href="/blog/teclado-e-mouse-no-celular-sem-root">usar teclado e mouse no celular sem root</a>, com o mapeador ativado direto no aparelho. Em alguns aparelhos o nome é Depuração por Wi-Fi.</p>
 
       <h2>1. Libere as Opções do desenvolvedor</h2>
       <p>Encontre o número da versão e toque nele 7 vezes seguidas. O celular pode pedir a senha da tela e depois avisa que deu certo.</p>
@@ -195,6 +261,7 @@ export const posts: Record<string, ReactNode> = {
         <li><strong>“Ainda não está pareado”:</strong> refaça o passo 3.</li>
         <li><strong>O código não foi aceito:</strong> ele muda cada vez que você abre a janela. Use o que está na tela agora.</li>
         <li><strong>A notificação não apareceu:</strong> permita as notificações do Nexus QG nas configurações do Android e toque em Parear de novo.</li>
+        <li><strong>Ativou, mas as teclas não respondem:</strong> veja <a href="/blog/teclado-ou-mouse-nao-funciona-no-celular">o que conferir no teclado e no mouse</a>.</li>
       </ul>
 
       <h2>É seguro deixar ligada?</h2>

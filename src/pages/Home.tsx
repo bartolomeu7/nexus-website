@@ -70,7 +70,7 @@ export default function Home() {
           <div className="extra">
             <div><h3>HUD e Sense</h3><p>HUDs e sensibilidades por jogo, prontas no app.</p></div>
             <div><h3>HUD salva na conta</h3><p>Trocou de celular? Entre na mesma conta e ela volta.</p></div>
-            <div><h3>Modo veículo</h3><p>Uma HUD só para dirigir, que liga e desliga com uma tecla.</p></div>
+            <div><h3>Teclas de veículo</h3><p>Entre, dirija e saia sem trocar de HUD.</p></div>
             <a className="btn line" href="/recursos">Ver todos os recursos</a>
           </div>
         </div>

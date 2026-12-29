@@ -73,7 +73,7 @@ const topics: { id: string; title: string; body: ReactNode }[] = [
             <tr><td>Clique direito, em Mais</td><td>O botão direito do mouse toca neste ponto, como a mira da arma.</td></tr>
             <tr><td>Tecla de Deslize</td><td>Uma tecla faz o dedo deslizar de um ponto ao outro.</td></tr>
             <tr><td>Macro</td><td>Uma tecla dispara vários toques. <a href="#macros">Veja como criar</a>.</td></tr>
-            <tr><td>Veículo</td><td>Abre a HUD usada só para dirigir. <a href="#veiculo">Veja como usar</a>.</td></tr>
+            <tr><td>Veículo</td><td>Abre a página com as teclas de carro, moto e helicóptero. <a href="#veiculo">Veja como usar</a>.</td></tr>
             <tr><td>Segurar e escolher, em Mais</td><td>Abre a roda de granadas e escolhe com o mouse. <a href="#granadas">Veja como usar</a>.</td></tr>
             <tr><td>Tecla Shift, em Mais</td><td>Duas teclas dividem um dedo só, que desliza de um ponto ao outro quando você troca de tecla.</td></tr>
             <tr><td>Câmera, em Mais</td><td>Uma letra do teclado passa o mouse para outro ponto da tela, para olhar em volta.</td></tr>
@@ -82,17 +82,18 @@ const topics: { id: string; title: string; body: ReactNode }[] = [
             <tr><td>Compartilhar, em Mais</td><td>Mostra o código da HUD para copiar ou colar.</td></tr>
           </tbody>
         </table>
-        <p>Para mudar o tamanho, puxe a setinha no canto da tecla. Ao salvar, o app lembra você de revisar se alguma tecla ficou em dois lugares.</p>
+        <p>Para mudar o tamanho, puxe a setinha no canto da tecla. Ao salvar, o app lembra você de conferir as teclas repetidas.</p>
         <p><strong>Mochila e mapa:</strong> segure o dedo na tecla até abrir <strong>Opções da tecla</strong> e marque <strong>Soltar o mouse quando eu apertar esta tecla</strong>. Apertar de novo prende o mouse.</p>
       </>
     ),
   },
   {
     id: "tecla-repetida",
-    title: "Uma tecla para dois botões",
+    title: "Uma tecla para vários botões",
     body: (
       <>
-        <p>Quando a mesma tecla está em mais de um botão, aparece uma engrenagem em cima dela no editor. Toque nela e escolha o <strong>Tempo segurando a tecla</strong>.</p>
+        <p>A mesma tecla pode ficar em vários botões. Sem ajuste nenhum, ela toca em todos ao mesmo tempo. Isso serve quando só um deles aparece por vez na tela do jogo, como entrar e sair do carro.</p>
+        <p>Se os botões aparecem juntos, separe pelo tempo: toque na engrenagem em cima da tecla e escolha o <strong>Tempo segurando a tecla</strong>.</p>
         <p>Exemplo com o F: um aperto rápido abre a porta, e segurar por meio segundo pega o item. Deixe um tempo diferente em cada botão. Com o mesmo tempo, os dois tocam juntos.</p>
         <p>O aperto rápido só toca quando você solta a tecla.</p>
       </>
@@ -115,36 +116,40 @@ const topics: { id: string; title: string; body: ReactNode }[] = [
   },
   {
     id: "veiculo",
-    title: "Modo veículo",
+    title: "Carro, moto e helicóptero",
     body: (
       <>
-        <p>É uma HUD separada, só para dirigir. A sua HUD de combate não muda.</p>
+        <p>Desde a versão 2.6.1, a HUD não troca mais quando você entra no veículo. As teclas de dirigir funcionam junto com as de combate, e o direcional do personagem também dirige.</p>
         <h3>Montar, uma vez só</h3>
         <ol>
           <li>Com o jogo aberto, toque no botão flutuante e em <strong>Editar</strong>.</li>
-          <li>Toque em <strong>Veículo</strong>. Os botões de dirigir já vêm na tela.</li>
+          <li>Toque em <strong>Veículo</strong>. Entrar, Sair e Trocar lugar já vêm na tela.</li>
           <li>Arraste cada um para cima do botão do jogo. Para trocar a tecla, toque no botão e aperte a nova no teclado.</li>
-          <li>Toque em <strong>Salvar</strong>. Para voltar à HUD de combate no editor, toque em <strong>Combate</strong>.</li>
+          <li>Se quiser mais botões, toque neles na lista à esquerda e arraste também.</li>
+          <li>Toque em <strong>Salvar</strong>. Para voltar às teclas de combate no editor, toque em <strong>Combate</strong>.</li>
         </ol>
-        <h3>Usar na partida</h3>
-        <p>Aperte <strong>J</strong> perto do veículo para entrar e <strong>J</strong> de novo para sair. A HUD troca junto. O <strong>F9</strong> liga e desliga o modo veículo na mão: use se o veículo explodir ou se você entrar como passageiro, porque o app não enxerga o jogo.</p>
         <table>
           <thead><tr><th>Botão</th><th>Tecla inicial</th></tr></thead>
           <tbody>
-            <tr><td>Entrar e Sair</td><td>J</td></tr>
-            <tr><td>Direção</td><td>W, A, S e D</td></tr>
-            <tr><td>Acelerar</td><td>Shift</td></tr>
-            <tr><td>Freio</td><td>Espaço</td></tr>
-            <tr><td>Trocar lugar</td><td>C</td></tr>
-            <tr><td>Buzina</td><td>G</td></tr>
-            <tr><td>Subir e Descer, no helicóptero</td><td>E e Q</td></tr>
+            <tr><td>Entrar e Sair</td><td>F</td></tr>
+            <tr><td>Trocar lugar</td><td>Alt esquerdo</td></tr>
+            <tr><td>Direção</td><td>A mesma do personagem</td></tr>
+            <tr><td>Acelerar, se você adicionar</td><td>Shift</td></tr>
+            <tr><td>Freio, se você adicionar</td><td>Espaço</td></tr>
+            <tr><td>Buzina, se você adicionar</td><td>G</td></tr>
+            <tr><td>Subir e Descer, se você adicionar</td><td>E e Q</td></tr>
           </tbody>
         </table>
-        <p>Todas podem ser trocadas. Para entrar, prefira uma tecla que você não usa a pé.</p>
+        <p>Você pode trocar todas e usar a mesma tecla em vários botões. O F, por exemplo, pode entrar, sair e abrir porta. <a href="#tecla-repetida">Veja como funciona</a>.</p>
+        <h3>Já usava a HUD de veículo</h3>
+        <p>Seus botões e teclas continuam como você deixou, e passam a funcionar junto com o combate. Abra o editor e toque em <strong>Salvar</strong> para o app conferir se algum ficou em cima de um botão de combate.</p>
+        <h3>O freio ou o acelerador não toca</h3>
+        <p>O botão está em cima de um botão de combate de outra tecla. O app não toca nele de propósito: a pé, frear poderia atirar. Ao salvar, ele diz quais ficaram assim.</p>
+        <p>Para resolver, mude o botão de lugar na HUD do próprio jogo e leve a tecla para o lugar novo, em <strong>Veículo</strong>.</p>
         <h3>A câmera fica presa ao entrar</h3>
-        <p>Atualize para a versão 2.6. No modo veículo, o ajuste já vem ligado. Se você dirige com a HUD de combate:</p>
+        <p>As teclas de Entrar, Sair e Trocar lugar da página <strong>Veículo</strong> já soltam a câmera sozinhas. Se você entra com uma tecla da HUD de combate:</p>
         <ol>
-          <li>No editor, segure o dedo na tecla que entra no carro até abrir <strong>Opções da tecla</strong>.</li>
+          <li>No editor, segure o dedo nessa tecla até abrir <strong>Opções da tecla</strong>.</li>
           <li>Marque <strong>Esta tecla entra no carro ou na moto</strong> e toque em <strong>OK</strong>.</li>
           <li>Confira se aparece <strong>Entra no carro</strong> embaixo da tecla e toque em <strong>Salvar</strong>.</li>
         </ol>
@@ -217,7 +222,6 @@ const topics: { id: string; title: string; body: ReactNode }[] = [
             <tr><td>Ctrl + H</td><td>Mostra ou esconde o botão flutuante</td></tr>
             <tr><td>Ctrl + End</td><td>Solta ou prende o mouse</td></tr>
             <tr><td>Ctrl + Delete</td><td>Encerra o mapeador</td></tr>
-            <tr><td>F9</td><td>Liga ou desliga o modo veículo</td></tr>
           </tbody>
         </table>
         <p>Você troca qualquer um deles em <strong>Perfil</strong>, <strong>Ajustes</strong>.</p>
@@ -290,6 +294,12 @@ const topics: { id: string; title: string; body: ReactNode }[] = [
     title: "O que há de novo",
     body: (
       <>
+        <h3>Versão 2.6.1</h3>
+        <ul>
+          <li><a href="#veiculo">Veículo sem troca de HUD</a>: as teclas de dirigir funcionam junto com as de combate.</li>
+          <li><a href="#tecla-repetida">A mesma tecla em vários botões</a>, como o F para entrar, sair e abrir porta.</li>
+          <li>O atalho F9 saiu, porque não há mais troca de HUD.</li>
+        </ul>
         <h3>Versão 2.6</h3>
         <ul>
           <li><a href="#granadas">Segurar e escolher</a>, para usar a roda de granadas com o mouse.</li>
@@ -302,7 +312,7 @@ const topics: { id: string; title: string; body: ReactNode }[] = [
           <li><a href="#compartilhar">Código curto para passar a HUD a um amigo</a>, com macros e veículo.</li>
           <li><a href="#macros">Macros com nome</a>, criados por gesto ou posicionando os toques.</li>
           <li><a href="#tecla-repetida">A mesma tecla em dois botões</a>, separados pelo tempo que você segura.</li>
-          <li><a href="#veiculo">Modo veículo</a>, com uma HUD só para dirigir.</li>
+          <li><a href="#veiculo">Teclas de veículo</a>, em uma página só para elas.</li>
           <li>Aviso para revisar teclas repetidas ao salvar.</li>
         </ul>
       </>

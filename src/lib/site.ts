@@ -59,9 +59,9 @@ export const features = [
     title: "Na partida",
     items: [
       ["Macros", "Grave um gesto ou posicione os toques, dê um nome e escolha a tecla e quantas vezes repetir."],
-      ["Modo veículo", "Uma HUD só para dirigir. Entre e saia com o J, ou ligue e desligue com o F9."],
+      ["Teclas de veículo", "Entre, dirija e saia sem trocar de HUD. O direcional do personagem também dirige."],
       ["Segurar e escolher", "Segure a tecla para abrir a roda de granadas do jogo, escolha com o mouse e solte."],
-      ["Tempo segurando a tecla", "A mesma tecla em dois botões: um toca no aperto rápido, o outro quando você segura."],
+      ["Tempo segurando a tecla", "A mesma tecla em vários botões: um toca no aperto rápido, o outro quando você segura."],
       ["Soltar o mouse na mochila", "Marque a tecla da mochila ou do mapa e o mouse solta sozinho ao apertar."],
       ["Ctrl + P", "Pausa o mapeador e solta todos os toques."],
       ["Ctrl + End", "Solta ou prende o mouse."],
