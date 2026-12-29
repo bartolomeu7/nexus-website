@@ -6,6 +6,59 @@ import type { ReactNode } from "react";
 // Título e subtítulos usam as palavras que a pessoa digita no Google. Faltou tamanho? Responda outra dúvida, não repita.
 // Só entra aqui o que o app faz ou o que a documentação do Android confirma. Nada de promessa sobre banimento.
 export const posts: Record<string, ReactNode> = {
+  "/blog/free-fire-com-teclado-e-mouse-no-celular": (
+    <>
+      <p>Jogar Free Fire com teclado e mouse no celular pede mais do que ligar uma tecla em cada botão. O gelo precisa sair rápido, o kit abre uma roda e a mira pode tremer quando você atira. A versão 2.7 do Nexus QG Mobile traz um editor com controles só para o Free Fire e o Free Fire MAX.</p>
+
+      <h2>Como configurar o Free Fire com teclado e mouse</h2>
+      <ol>
+        <li>Abra o Free Fire pelo Nexus QG e entre no treinamento.</li>
+        <li>Toque no botão flutuante e em <strong>Editar</strong>.</li>
+        <li>Na lista à esquerda, toque em <strong>Free Fire</strong> e escolha o controle.</li>
+        <li>Arraste ele para cima do botão do jogo. Para trocar a tecla, toque nele e aperte a nova no teclado.</li>
+        <li>Toque em <strong>Salvar</strong>.</li>
+      </ol>
+
+      <h2>Teclas do Free Fire que o app sugere</h2>
+      <table>
+        <thead><tr><th scope="col">Tecla</th><th scope="col">Controle</th></tr></thead>
+        <tbody>
+          <tr><td>Q</td><td>Gelo</td></tr>
+          <tr><td>4</td><td>Kit e inalador</td></tr>
+          <tr><td>5</td><td>Granada</td></tr>
+          <tr><td>B</td><td>Pegar itens da lista</td></tr>
+          <tr><td>T</td><td>Olhar livre</td></tr>
+          <tr><td>V</td><td>Compra rápida na loja</td></tr>
+          <tr><td>X</td><td>Recentralizar a mira</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Gelo rápido no Free Fire com uma tecla</h2>
+      <p>No modo simples, a tecla só pega o gelo. Ao adicionar o controle, você pode marcar mais três ações: agachar ao apertar, jogar o gelo ao soltar e voltar para a arma depois. O app cria um botão para cada uma, e você arrasta cada um para o lugar dele.</p>
+      <p>Se o jogo mostrar "localização inválida", aumente o <strong>Tempo do gelo</strong> em <strong>Ajustes</strong>. É a espera entre pegar e jogar.</p>
+
+      <h2>Kit, inalador e granada com o mouse</h2>
+      <p>Segure a tecla, leve o mouse até o item da roda e solte. Se a seta correr ou demorar demais, mude a velocidade da roda em <strong>Ajustes</strong>. Ela não mexe na sensibilidade da mira.</p>
+
+      <h2>Mira tremendo ao atirar: sensibilidade separada</h2>
+      <p>Em <strong>Ajustes</strong>, marque <strong>Usar outra sensibilidade ao atirar</strong> e digite dois números: um para os lados e outro para a altura. Eles só valem enquanto o tiro do mouse está apertado. Se a mira treme ou puxa para o lado, comece com os lados bem baixos e suba aos poucos.</p>
+      <p>No mesmo lugar, você escolhe mirar só enquanto segura o botão direito do mouse. Use se, no seu jogo, a mira abre com um toque e fecha com outro.</p>
+
+      <h2>O que ajustar nos controles do Free Fire</h2>
+      <ul>
+        <li><strong>Controle esquerdo:</strong> escolha Fixo, para o direcional travar menos.</li>
+        <li><strong>Direção:</strong> escolha Dirigir com uma mão. O carro anda com W, A, S e D.</li>
+        <li><strong>Espaço de arremessáveis:</strong> escolha Duplo, para separar o gelo da granada.</li>
+        <li><strong>Botão de correr:</strong> leve para a direita, longe do direcional.</li>
+      </ul>
+      <p>O editor guarda essa lista em <strong>Dicas</strong>. O passo a passo de cada controle está na <a href="/ajuda#free-fire">Ajuda do Free Fire</a>.</p>
+
+      <h2>Como baixar ou atualizar</h2>
+      <p>Abra o Nexus QG com internet: ele avisa quando há versão nova. Você também pode <a href="/#baixar">baixar pelo site</a> e instalar por cima. Suas HUDs, macros e ajustes continuam como estão, e nada muda no Call of Duty Mobile e no PUBG Mobile. Primeira vez? Veja <a href="/blog/teclado-e-mouse-no-celular-sem-root">como jogar com teclado e mouse no celular sem root</a>.</p>
+      <p>Teste no treinamento antes de jogar. E vale o lembrete de sempre: cada jogo tem as próprias regras e pode punir o uso de teclado, mouse, macro ou mapeador.</p>
+    </>
+  ),
+
   "/blog/dirigir-no-cod-mobile-com-teclado-e-mouse": (
     <>
       <p>Para dirigir no Call of Duty Mobile com teclado e mouse, cada tecla precisa tocar no botão certo do jogo: entrar, trocar de lugar, frear e buzinar. A versão 2.6.1 do Nexus QG Mobile deixa isso mais simples. As teclas de veículo funcionam junto com as de combate, sem trocar de HUD no meio da partida.</p>

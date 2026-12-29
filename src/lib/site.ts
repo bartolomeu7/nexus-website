@@ -70,6 +70,19 @@ export const features = [
     ],
   },
   {
+    title: "Só no Free Fire",
+    items: [
+      ["Gelo", "Uma tecla pega o gelo. Se quiser, ela também agacha, joga ao soltar e volta para a arma."],
+      ["Kit e Granada", "Segure a tecla, escolha na roda com o mouse e solte."],
+      ["Pegar itens", "A mesma tecla em várias linhas da lista de itens."],
+      ["Olhar livre", "Segure a tecla e olhe em volta com o mouse."],
+      ["Compra rápida", "Na loja, pare a seta no item e aperte a tecla."],
+      ["Recentralizar a mira", "Uma tecla para quando a mira travar ou puxar para o lado."],
+      ["Outra sensibilidade ao atirar", "Valores para os lados e a altura que só valem com o tiro apertado."],
+      ["Toque rápido", "Um toque curto, mesmo segurando a tecla. Em uma tecla ou em todas."],
+    ],
+  },
+  {
     title: "Antes de jogar",
     items: [
       ["HUD e Sense", "HUDs e sensibilidades por jogo, direto no app."],

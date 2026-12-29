@@ -74,6 +74,7 @@ const topics: { id: string; title: string; body: ReactNode }[] = [
             <tr><td>Tecla de Deslize</td><td>Uma tecla faz o dedo deslizar de um ponto ao outro.</td></tr>
             <tr><td>Macro</td><td>Uma tecla dispara vários toques. <a href="#macros">Veja como criar</a>.</td></tr>
             <tr><td>Veículo</td><td>Abre a página com as teclas de carro, moto e helicóptero. <a href="#veiculo">Veja como usar</a>.</td></tr>
+            <tr><td>Free Fire, só nesse jogo</td><td>Gelo, kit, granada, olhar livre e outros. <a href="#free-fire">Veja como usar</a>.</td></tr>
             <tr><td>Segurar e escolher, em Mais</td><td>Abre a roda de granadas e escolhe com o mouse. <a href="#granadas">Veja como usar</a>.</td></tr>
             <tr><td>Tecla Shift, em Mais</td><td>Duas teclas dividem um dedo só, que desliza de um ponto ao outro quando você troca de tecla.</td></tr>
             <tr><td>Câmera, em Mais</td><td>Uma letra do teclado passa o mouse para outro ponto da tela, para olhar em volta.</td></tr>
@@ -84,6 +85,58 @@ const topics: { id: string; title: string; body: ReactNode }[] = [
         </table>
         <p>Para mudar o tamanho, puxe a setinha no canto da tecla. Ao salvar, o app lembra você de conferir as teclas repetidas.</p>
         <p><strong>Mochila e mapa:</strong> segure o dedo na tecla até abrir <strong>Opções da tecla</strong> e marque <strong>Soltar o mouse quando eu apertar esta tecla</strong>. Apertar de novo prende o mouse.</p>
+      </>
+    ),
+  },
+  {
+    id: "free-fire",
+    title: "Free Fire",
+    body: (
+      <>
+        <p>Com o Free Fire ou o Free Fire MAX aberto, o editor mostra o botão <strong>Free Fire</strong> na lista à esquerda. Precisa da versão 2.7.</p>
+        <h3>Antes, ajuste o jogo</h3>
+        <p>No Free Fire, abra Configurações e depois Controles:</p>
+        <ul>
+          <li><strong>Controle esquerdo:</strong> escolha Fixo.</li>
+          <li><strong>Direção:</strong> escolha Dirigir com uma mão.</li>
+          <li><strong>Espaço de arremessáveis:</strong> escolha Duplo, para o gelo e a granada ficarem separados.</li>
+        </ul>
+        <p>Na HUD do jogo, leve o botão de correr para a direita, longe do direcional. O editor guarda essa lista em <strong>Dicas</strong>.</p>
+        <h3>Colocar os controles</h3>
+        <p>Toque em <strong>Free Fire</strong>, escolha o controle e arraste ele para cima do botão do jogo. Depois, toque em <strong>Salvar</strong>.</p>
+        <table>
+          <thead><tr><th>Controle</th><th>Tecla inicial</th><th>Como usar</th></tr></thead>
+          <tbody>
+            <tr><td>Gelo</td><td>Q</td><td>Aperte para pegar o gelo.</td></tr>
+            <tr><td>Kit</td><td>4</td><td>Segure, escolha kit ou inalador com o mouse e solte.</td></tr>
+            <tr><td>Granada</td><td>5</td><td>Segure, escolha com o mouse e solte.</td></tr>
+            <tr><td>Pegar itens</td><td>B</td><td>São três botões. Ponha cada um em uma linha da lista de itens.</td></tr>
+            <tr><td>Olhar livre</td><td>T</td><td>Segure e mova o mouse para olhar em volta.</td></tr>
+            <tr><td>Compra rápida</td><td>V</td><td>Ponha no botão de comprar. Com a loja aberta e o mouse solto, pare a seta no item e aperte.</td></tr>
+            <tr><td>Recentralizar a mira</td><td>X</td><td>Aperte quando a mira travar ou puxar para o lado. Deixe em um canto vazio.</td></tr>
+          </tbody>
+        </table>
+        <h3>Gelo em uma tecla</h3>
+        <p>Ao tocar em <strong>Gelo</strong>, o app pergunta o que mais a tecla faz. Marque o que quiser:</p>
+        <ul>
+          <li><strong>Agachar ao apertar:</strong> ponha o botão em cima do agachar do jogo.</li>
+          <li><strong>Jogar o gelo ao soltar:</strong> ponha no botão de atirar. O da esquerda é melhor, porque não atrapalha o mouse.</li>
+          <li><strong>Voltar para a arma depois:</strong> ponha na arma que você usa.</li>
+        </ul>
+        <p>Se trocar a tecla, use a mesma em todos. Se o jogo mostrar "localização inválida", aumente o <strong>Tempo do gelo</strong> em <strong>Ajustes</strong>.</p>
+        <h3>Ajustes do Free Fire</h3>
+        <p>Toque em <strong>Free Fire</strong> e em <strong>Ajustes</strong>:</p>
+        <ul>
+          <li><strong>Usar outra sensibilidade ao atirar:</strong> digite um valor para os lados e outro para a altura, de 0,01 a 5. Eles só valem com o tiro do mouse apertado.</li>
+          <li><strong>Mirar só enquanto seguro o botão direito:</strong> use se, no seu jogo, a mira abre com um toque e fecha com outro. Precisa do <strong>Clique direito</strong> em cima do botão de mirar.</li>
+          <li><strong>Velocidade da roda do kit e da granada:</strong> não muda a sensibilidade da mira.</li>
+          <li><strong>Tempo do gelo:</strong> a espera entre pegar e jogar o gelo.</li>
+        </ul>
+        <h3>Toque rápido</h3>
+        <p>A tecla dá um toque curto, mesmo se você continuar segurando. Para ligar em uma tecla, segure o dedo nela até abrir <strong>Opções da tecla</strong>. Para ligar em todas as teclas comuns, toque em <strong>Free Fire</strong> e em <strong>Toque rápido em todas</strong>.</p>
+        <p>Não use para atirar nem no que precisa ficar apertado. A tecla em cima do botão de atirar já fica de fora.</p>
+        <h3>Carro no Free Fire</h3>
+        <p>A página <strong>Veículo</strong> começa vazia nesse jogo. Toque em cada botão da lista e arraste para o lugar dele. Além de Entrar, Sair, Trocar lugar, Acelerar, Freio e Buzina, há o <strong>Nitro</strong>, na tecla E. Subir e Descer não aparecem.</p>
       </>
     ),
   },
@@ -123,7 +176,7 @@ const topics: { id: string; title: string; body: ReactNode }[] = [
         <h3>Montar, uma vez só</h3>
         <ol>
           <li>Com o jogo aberto, toque no botão flutuante e em <strong>Editar</strong>.</li>
-          <li>Toque em <strong>Veículo</strong>. Entrar, Sair e Trocar lugar já vêm na tela.</li>
+          <li>Toque em <strong>Veículo</strong>. Entrar, Sair e Trocar lugar já vêm na tela. No Free Fire, <a href="#free-fire">escolha na lista</a>.</li>
           <li>Arraste cada um para cima do botão do jogo. Para trocar a tecla, toque no botão e aperte a nova no teclado.</li>
           <li>Se quiser mais botões, toque neles na lista à esquerda e arraste também.</li>
           <li>Toque em <strong>Salvar</strong>. Para voltar às teclas de combate no editor, toque em <strong>Combate</strong>.</li>
@@ -162,6 +215,7 @@ const topics: { id: string; title: string; body: ReactNode }[] = [
     body: (
       <>
         <p>Alguns jogos abrem uma roda quando você segura o botão da granada. Com <strong>Segurar e escolher</strong>, você abre essa roda pelo teclado e escolhe com o mouse. Precisa da versão 2.6.</p>
+        <p>No Free Fire, use os controles <a href="#free-fire">Kit e Granada</a>, que ficam no lugar deste desde a versão 2.7.</p>
         <h3>Montar, uma vez só</h3>
         <ol>
           <li>Entre no treinamento, com o botão da granada na tela.</li>
@@ -294,6 +348,14 @@ const topics: { id: string; title: string; body: ReactNode }[] = [
     title: "O que há de novo",
     body: (
       <>
+        <h3>Versão 2.7</h3>
+        <ul>
+          <li><a href="#free-fire">Controles do Free Fire</a>: gelo, kit, granada, pegar itens, olhar livre, compra rápida e recentralizar a mira.</li>
+          <li>Outra sensibilidade ao atirar, mirar segurando e velocidade da roda, em Ajustes do Free Fire.</li>
+          <li>Toque rápido, em uma tecla ou em todas, no Free Fire.</li>
+          <li>Nitro nas teclas de veículo do Free Fire.</li>
+          <li>Nada muda no Call of Duty e no PUBG.</li>
+        </ul>
         <h3>Versão 2.6.1</h3>
         <ul>
           <li><a href="#veiculo">Veículo sem troca de HUD</a>: as teclas de dirigir funcionam junto com as de combate.</li>
@@ -322,7 +384,7 @@ const topics: { id: string; title: string; body: ReactNode }[] = [
 
 export default function Help() {
   return (
-    <Page title="Ajuda" lead="Como ativar, ligar o teclado e o mouse, montar seus controles, dirigir, usar a roda de granadas e criar macros.">
+    <Page title="Ajuda" lead="Como ativar, ligar o teclado e o mouse, montar seus controles, configurar o Free Fire, dirigir e criar macros.">
       <article className="post">
         <nav aria-label="Assuntos">
           <ul>
