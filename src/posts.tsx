@@ -10,6 +10,20 @@ export const posts: Record<string, ReactNode> = {
     <>
       <p>Jogar Free Fire com teclado e mouse no celular pede mais do que ligar uma tecla em cada botão. O gelo precisa sair rápido, o kit abre uma roda e a mira pode tremer quando você atira. A versão 2.7 do Nexus QG Mobile traz um editor com controles só para o Free Fire e o Free Fire MAX.</p>
 
+      <h2>O que veio de novo na versão 2.7</h2>
+      <ul>
+        <li><strong>Gelo em uma tecla:</strong> pega, agacha, joga e volta para a arma, do jeito que você escolher.</li>
+        <li><strong>Kit e Granada:</strong> a roda abre pela tecla e o mouse escolhe.</li>
+        <li><strong>Pegar itens:</strong> um aperto toca em três linhas da lista de itens.</li>
+        <li><strong>Olhar livre:</strong> segure a tecla e olhe em volta com o mouse.</li>
+        <li><strong>Compra rápida:</strong> na loja, pare a seta no item e aperte a tecla.</li>
+        <li><strong>Recentralizar a mira:</strong> uma tecla para quando a mira travar ou puxar para o lado.</li>
+        <li><strong>Sensibilidade ao atirar:</strong> outro valor enquanto o tiro está apertado.</li>
+        <li><strong>Mirar segurando:</strong> a mira abre ao apertar o botão direito e fecha ao soltar.</li>
+        <li><strong>Toque rápido:</strong> um toque curto, mesmo segurando a tecla, em uma ou em todas.</li>
+        <li><strong>Nitro no carro:</strong> entrou nas teclas de veículo do Free Fire.</li>
+      </ul>
+
       <h2>Como configurar o Free Fire com teclado e mouse</h2>
       <ol>
         <li>Abra o Free Fire pelo Nexus QG e entre no treinamento.</li>

@@ -102,39 +102,61 @@ const topics: { id: string; title: string; body: ReactNode }[] = [
           <li><strong>Espaço de arremessáveis:</strong> escolha Duplo, para o gelo e a granada ficarem separados.</li>
         </ul>
         <p>Na HUD do jogo, leve o botão de correr para a direita, longe do direcional. O editor guarda essa lista em <strong>Dicas</strong>.</p>
-        <h3>Colocar os controles</h3>
-        <p>Toque em <strong>Free Fire</strong>, escolha o controle e arraste ele para cima do botão do jogo. Depois, toque em <strong>Salvar</strong>.</p>
+        <h3>Colocar um controle</h3>
+        <ol>
+          <li>Com o jogo aberto, toque no botão flutuante e em <strong>Editar</strong>.</li>
+          <li>Toque em <strong>Free Fire</strong> e escolha o controle.</li>
+          <li>Arraste ele para cima do botão do jogo. Para trocar a tecla, toque nele e aperte a nova no teclado.</li>
+          <li>Toque em <strong>Salvar</strong>.</li>
+        </ol>
         <table>
-          <thead><tr><th>Controle</th><th>Tecla inicial</th><th>Como usar</th></tr></thead>
+          <thead><tr><th>Controle</th><th>Tecla inicial</th><th>Onde colocar</th></tr></thead>
           <tbody>
-            <tr><td>Gelo</td><td>Q</td><td>Aperte para pegar o gelo.</td></tr>
-            <tr><td>Kit</td><td>4</td><td>Segure, escolha kit ou inalador com o mouse e solte.</td></tr>
-            <tr><td>Granada</td><td>5</td><td>Segure, escolha com o mouse e solte.</td></tr>
-            <tr><td>Pegar itens</td><td>B</td><td>São três botões. Ponha cada um em uma linha da lista de itens.</td></tr>
-            <tr><td>Olhar livre</td><td>T</td><td>Segure e mova o mouse para olhar em volta.</td></tr>
-            <tr><td>Compra rápida</td><td>V</td><td>Ponha no botão de comprar. Com a loja aberta e o mouse solto, pare a seta no item e aperte.</td></tr>
-            <tr><td>Recentralizar a mira</td><td>X</td><td>Aperte quando a mira travar ou puxar para o lado. Deixe em um canto vazio.</td></tr>
+            <tr><td>Gelo</td><td>Q</td><td>No botão do gelo</td></tr>
+            <tr><td>Kit</td><td>4</td><td>No botão do kit</td></tr>
+            <tr><td>Granada</td><td>5</td><td>No botão de granada</td></tr>
+            <tr><td>Pegar itens</td><td>B</td><td>Nas linhas da lista de itens</td></tr>
+            <tr><td>Olhar livre</td><td>T</td><td>No botão do olho</td></tr>
+            <tr><td>Compra rápida</td><td>V</td><td>No botão de comprar da loja</td></tr>
+            <tr><td>Recentralizar a mira</td><td>X</td><td>Em um canto vazio</td></tr>
           </tbody>
         </table>
-        <h3>Gelo em uma tecla</h3>
-        <p>Ao tocar em <strong>Gelo</strong>, o app pergunta o que mais a tecla faz. Marque o que quiser:</p>
+        <h3>Gelo</h3>
+        <p>Aperte a tecla para pegar o gelo. Ao adicionar o controle, o app pergunta o que mais ela faz. Marque o que quiser, e aparece um botão para cada ação:</p>
         <ul>
           <li><strong>Agachar ao apertar:</strong> ponha o botão em cima do agachar do jogo.</li>
           <li><strong>Jogar o gelo ao soltar:</strong> ponha no botão de atirar. O da esquerda é melhor, porque não atrapalha o mouse.</li>
           <li><strong>Voltar para a arma depois:</strong> ponha na arma que você usa.</li>
         </ul>
         <p>Se trocar a tecla, use a mesma em todos. Se o jogo mostrar "localização inválida", aumente o <strong>Tempo do gelo</strong> em <strong>Ajustes</strong>.</p>
-        <h3>Ajustes do Free Fire</h3>
-        <p>Toque em <strong>Free Fire</strong> e em <strong>Ajustes</strong>:</p>
-        <ul>
-          <li><strong>Usar outra sensibilidade ao atirar:</strong> digite um valor para os lados e outro para a altura, de 0,01 a 5. Eles só valem com o tiro do mouse apertado.</li>
-          <li><strong>Mirar só enquanto seguro o botão direito:</strong> use se, no seu jogo, a mira abre com um toque e fecha com outro. Precisa do <strong>Clique direito</strong> em cima do botão de mirar.</li>
-          <li><strong>Velocidade da roda do kit e da granada:</strong> não muda a sensibilidade da mira.</li>
-          <li><strong>Tempo do gelo:</strong> a espera entre pegar e jogar o gelo.</li>
-        </ul>
+        <h3>Kit</h3>
+        <p>Segure a tecla até a roda abrir, leve o mouse até o kit ou o inalador e solte. Enquanto você segura, a câmera para, porque o mouse está escolhendo na roda.</p>
+        <h3>Granada</h3>
+        <p>Funciona como o kit: segure, escolha com o mouse e solte. Para o gelo não ficar na mesma roda, deixe o <strong>Espaço de arremessáveis</strong> do jogo em Duplo.</p>
+        <h3>Pegar itens</h3>
+        <p>São três botões na mesma tecla. Arraste cada um para uma linha da lista que aparece perto dos itens no chão. Um aperto toca nas três. A rodinha do mouse também serve de tecla.</p>
+        <h3>Olhar livre</h3>
+        <p>Segure a tecla e mova o mouse para olhar em volta sem virar o personagem. Solte para voltar à mira.</p>
+        <h3>Compra rápida</h3>
+        <p>Abra a loja, solte o mouse, pare a seta em cima do item e aperte a tecla. O app escolhe o item e toca em comprar.</p>
+        <h3>Recentralizar a mira</h3>
+        <p>Aperte quando a mira travar ou puxar para o lado. O app solta o toque da mira e encosta de novo. Esta tecla não toca em nenhum botão do jogo.</p>
         <h3>Toque rápido</h3>
-        <p>A tecla dá um toque curto, mesmo se você continuar segurando. Para ligar em uma tecla, segure o dedo nela até abrir <strong>Opções da tecla</strong>. Para ligar em todas as teclas comuns, toque em <strong>Free Fire</strong> e em <strong>Toque rápido em todas</strong>.</p>
+        <p>A tecla dá um toque curto, mesmo se você continuar segurando. Vem desligado.</p>
+        <ul>
+          <li><strong>Em uma tecla:</strong> segure o dedo nela até abrir <strong>Opções da tecla</strong> e marque <strong>Toque rápido</strong>.</li>
+          <li><strong>Em todas:</strong> toque em <strong>Free Fire</strong>, em <strong>Toque rápido em todas</strong> e em <strong>Ligar</strong>. No mesmo lugar, <strong>Desligar</strong> volta atrás.</li>
+        </ul>
         <p>Não use para atirar nem no que precisa ficar apertado. A tecla em cima do botão de atirar já fica de fora.</p>
+        <h3>Ajustes: sensibilidade ao atirar</h3>
+        <p>Toque em <strong>Free Fire</strong> e em <strong>Ajustes</strong>. Marque <strong>Usar outra sensibilidade ao atirar</strong> e digite um valor para os lados e outro para a altura, de 0,01 a 5. Eles só valem com o tiro do mouse apertado. Se a mira treme ou puxa para o lado, comece com os lados bem baixos e suba aos poucos.</p>
+        <h3>Ajustes: mirar segurando</h3>
+        <p>Marque <strong>Mirar só enquanto seguro o botão direito</strong> se, no seu jogo, a mira abre com um toque e fecha com outro. Precisa do <strong>Clique direito</strong>, que fica em <strong>Mais</strong>, em cima do botão de mirar.</p>
+        <h3>Ajustes: roda e tempo do gelo</h3>
+        <ul>
+          <li><strong>Velocidade da roda do kit e da granada:</strong> muda só a seta na roda, sem mexer na mira.</li>
+          <li><strong>Tempo do gelo:</strong> a espera entre pegar e jogar. Só vale com <strong>Jogar o gelo ao soltar</strong>.</li>
+        </ul>
         <h3>Carro no Free Fire</h3>
         <p>A página <strong>Veículo</strong> começa vazia nesse jogo. Toque em cada botão da lista e arraste para o lugar dele. Além de Entrar, Sair, Trocar lugar, Acelerar, Freio e Buzina, há o <strong>Nitro</strong>, na tecla E. Subir e Descer não aparecem.</p>
       </>
